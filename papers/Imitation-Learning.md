@@ -2,7 +2,7 @@
 
 > **77 papers** fetched from arXiv for the keyword **Imitation Learning**.
 
-> Last update: 2026-11-28
+> Last update: 2026-11-29
 
 [← Back to README](../README.md)
 
