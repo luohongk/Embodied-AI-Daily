@@ -630,7 +630,7 @@
                 <a href="Visual-Inertial-Odometry.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#14b8a6"></span>
                     <span class="nav-label">Visual Inertial Odometry</span>
-                    <span class="nav-count">78</span>
+                    <span class="nav-count">77</span>
                 </a>
                 <a href="Lidar-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#06b6d4"></span>
@@ -675,7 +675,7 @@
                 <a href="Kalman-Filter.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#8b5cf6"></span>
                     <span class="nav-label">Kalman Filter</span>
-                    <span class="nav-count">44</span>
+                    <span class="nav-count">43</span>
                 </a>
                 <a href="Loop-Closure-Detection.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#a855f7"></span>
@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">71</span>
+                    <span class="nav-count">68</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">78</span>
+                    <span class="nav-count">79</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -730,7 +730,7 @@
                 <a href="Model-Predictive-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#14b8a6"></span>
                     <span class="nav-label">Model Predictive Control</span>
-                    <span class="nav-count">49</span>
+                    <span class="nav-count">51</span>
                 </a>
                 <a href="Whole-Body-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#06b6d4"></span>
@@ -849,7 +849,7 @@
             <a href="Visual-Inertial-Odometry.html" class="nav-item">
                 <span class="nav-dot" style="background:#14b8a6"></span>
                 <span class="nav-label">Visual Inertial Odometry</span>
-                <span class="nav-count">78</span>
+                <span class="nav-count">77</span>
             </a>
             <a href="Lidar-SLAM.html" class="nav-item">
                 <span class="nav-dot" style="background:#06b6d4"></span>
@@ -894,7 +894,7 @@
             <a href="Kalman-Filter.html" class="nav-item">
                 <span class="nav-dot" style="background:#8b5cf6"></span>
                 <span class="nav-label">Kalman Filter</span>
-                <span class="nav-count">44</span>
+                <span class="nav-count">43</span>
             </a>
             <a href="Loop-Closure-Detection.html" class="nav-item">
                 <span class="nav-dot" style="background:#a855f7"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item active">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">71</span>
+                <span class="nav-count">68</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">78</span>
+                <span class="nav-count">79</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -949,7 +949,7 @@
             <a href="Model-Predictive-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#14b8a6"></span>
                 <span class="nav-label">Model Predictive Control</span>
-                <span class="nav-count">49</span>
+                <span class="nav-count">51</span>
             </a>
             <a href="Whole-Body-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#06b6d4"></span>
@@ -1025,9 +1025,141 @@
         <section class="topic-section">
             <div class="topic-header">
                 <span class="topic-badge" style="background:#ec4899">Deep Learning</span>
-                <span class="topic-count">71 papers</span>
+                <span class="topic-count">68 papers</span>
             </div>
             <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.35536v1" target="_blank" class="paper-title">Distilling Geometric Knowledge into Textual Representations via Modality Transformation for Efficient Catalytic Configuration Identification</a>
+                        <span class="paper-date">2026-11-26</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Discovering the optimal catalytic configuration with global minimal energy is central to catalyst design. Conventionally, this requires computationally expensive theoretical calculations across a large pool of candidates to identify the global minimum, creating a fundamental efficiency bottleneck. Recently, geometric deep learning has emerged as a promising alternative, yet its computational cost in processing complex atomic geometries remains an impediment to large-scale high-throughput screening. By contrast, language models operate directly on compact expert-crafted textual descriptors, offering faster inference but sacrificing prediction accuracy. In this work, we propose a cross-modal transformation framework that distills atomic geometry knowledge into compact textual representations. We formulate this distillation as a coarse-to-fine optimal transport problem: we first establish distribution-level correspondences between the two modalities and then refine instance-level relationships within them. Through this transformation, the framework operates directly on textual descriptors and bypasses expensive processing of atomic geometries during inference, improving efficiency while maintaining prediction accuracy. Experimental results demonstrate that the proposed model achieves a competitive mean absolute error (MAE) of 0.515 eV on the IS2RE task, outperforming both geometry-based and text-only baselines across most training scales. Furthermore, on the OC20Dense screening benchmark, it achieves a Top-1 hit rate of 15.52\%, with a median energy gap of only 0.10 eV relative to DFT-calculated energies, while maintaining an inference throughput of over 340 samples per second. These results highlight the model's ability to reconcile predictive accuracy with computational efficiency.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2607.17378v3" target="_blank" class="paper-title">Econometrics with Pre-Trained Embeddings for Unstructured Data</a>
+                        <span class="paper-date">2026-11-26</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Unstructured data, such as images and text, are increasingly used in empirical economics. Since training machine learning models on unstructured data is costly, economists often use off-the-shelf pre-trained deep learning models developed by computer scientists to extract potentially high-dimensional embeddings, which are then used as covariates in target economic analyses. Despite the popularity of this practice, its theoretical foundations remain limited. There are two main difficulties. First, pre-trained models are typically trained on different datasets and for different tasks, making it unclear when they can be used validly for the target task. Second, the embedding function is not uniquely identified, complicating the analysis of its estimation error and the effect of that error on the target task. We provide sufficient conditions to overcome these difficulties. A key condition, which we call transferability, governs the convergence rate we derive. To assess transferability, we develop a computationally feasible bootstrap test that does not require re-estimating the embeddings or nuisance functions. The transferability condition also provides practical guidance for applied researchers on selecting the source embedding function and target model classes. Our theory applies to a broad class of econometric analyses using double machine learning, including partially linear regression with unstructured controls, price elasticity estimation with product quality measured from images and text, missing-data imputation under selection on unstructured observables, and average treatment effect estimation with unstructured confounders. In an empirical application, we estimate the labor supply elasticity on Amazon Mechanical Turk, an online labor market platform, using embeddings of job descriptions as controls.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2506.07419v2" target="_blank" class="paper-title">Generating Realistic Test Scenes for V2X Communication Systems</a>
+                        <span class="paper-date">2026-11-26</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Accurately perceiving complex driving environments is essential for ensuring the safe operation of autonomous vehicles. With the tremendous progress in deep learning and communication technologies, cooperative perception with Vehicle-to-Everything (V2X) technologies has emerged as a solution to overcome the limitations of single-agent perception systems in perceiving distant objects and occlusions. Despite the considerable advancements, V2X cooperative perception systems require thorough testing and continuous enhancement of system performance. Given that V2X driving scenes entail intricate communications with multiple vehicles across various geographic locations, creating V2X test scenes for these systems poses a significant challenge. Moreover, current testing methodologies rely on manual data collection and labeling, which are both time-consuming and costly. In this paper, we design and implement V2XGen, an automated testing generation tool for V2X cooperative perception systems. V2XGen utilizes a high-fidelity approach to generate realistic cooperative object instances and strategically place them within the background data in crucial positions. Furthermore, V2XGen adopts a fitness-guided V2X scene generation strategy for the transformed scene generation process and improves testing efficiency. We conduct experiments on V2XGen using multiple cooperative perception systems with different fusion schemes to assess its performance on various tasks. The experimental results demonstrate that V2XGen is capable of generating realistic test scenes and effectively detecting erroneous behaviors in different V2X-oriented driving conditions. Furthermore, the results validate that retraining systems under test with the generated scenes can enhance average detection precision while reducing occlusion and long-range perception errors.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.35421v1" target="_blank" class="paper-title">Explaining Deep EEG Emotion Classifiers with Central Counterfactuals</a>
+                        <span class="paper-date">2026-11-26</span>
+                    </div>
+                                        <span class="paper-comment">📝 30 pages, 7 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Counterfactual explanations of electroencephalography (EEG) deep learning models may provide actionable insights for downstream applications. However, they can be incompatible with target-class distributions and may produce unrealistic EEG patterns. We propose a framework for generating counterfactual explanations under distributional and physiological constraints. A joint variational classifier-decoder combines affect prediction and EEG reconstruction with adversarial regularization to reduce subject-specific information. The counterfactual objective combines target-class prediction loss, class-conditional density regularization, proximity penalties in latent and reconstructed feature spaces, and physiological constraints on decoded EEG. Typicality optimization aims to generate counterfactual explanations central to the learned target-class distribution in latent space and express the corresponding changes in interpretable EEG frequency-band features. On DREAMER, we averaged ten window probabilities per trial. In leave-one-subject-out evaluation, EEG reconstruction achieved $R^2\simeq0.47$ and trial-level recognition of self-reported emotion was above chance. For eligible, correctly classified trials, we decoded counterfactuals and re-encoded the resulting EEG windows. Full counterfactual optimization (CFO) combined typicality regularization with additional refinement and achieved decoded target-class validity of 67.3% for arousal and 88.8% for valence, versus 24.4% and 48.6% for base CFO. At the 10th-percentile Gaussian discrepancy cutoff for source target-class recordings, full CFO achieved acceptance rates of 40.1% for arousal and 58.4% for valence. Our counterfactual explanations revealed that both models were sensitive to EEG window edges. Edits confined to the first and last 250 ms of each six-second window preserved all 202 tested prediction flips across valence and arousal.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.35330v1" target="_blank" class="paper-title">Diagnosing source-nested label confounding in pooled biological data</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                                        <span class="paper-comment">📝 46 pages, 6 figures, 1 table. Includes supplemental information with 6 supplemental figures. Supplemental Tables S1-S7 are provided as ancillary files</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Scientific collections increasingly pool data from independent studies, giving machine learning far more samples than any single study provides. Pooling, however, introduces a hazard. Contributing studies differ in many experimental or observational factors, including genetic background and acquisition protocol, and each typically examines only one or a few conditions, such as a gene mutation, a disease, or a treatment. A model that learns to recognize where a sample came from can then predict what it is without learning the biology. Accuracy and other metrics may suggest strong performance, and the model's errors can masquerade as biological insight. We demonstrate this with deep-learning classifiers trained on thousands of pooled micro-CT scans of mouse skulls. Landmark-based shape analysis shows the same pattern, indicating that the problem is inherent to how the data were collected and combined rather than to any particular method. We call this hazard source-nested label confounding. Changing the model alone cannot resolve it, because where labels are nested within sources, the data cannot show whether a prediction reflects the biology or the source. Instead, we recommend six diagnostic checks as an audit that requires only provenance metadata and model predictions. Together, these checks show when apparent performance reflects a sample's source and how much remains once the source is held fixed. The same nesting of labels within sites, cohorts, or batches can arise in other pooled data, such as radiographs, multi-site neuroimaging, and genomics. Beyond diagnosis, we encourage curators of pooled collections to publish provenance summary tables alongside their data, making source-label overlap visible before further analysis.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.35317v1" target="_blank" class="paper-title">GUIDE: Guided Unbiased Image Diffusion for Endoscopy</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                                        <span class="paper-comment">📝 28 pages, 6 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deep learning has shown strong promise in gastrointestinal (GI) imaging, but progress is often limited by scarce and imbalanced datasets, leading to poor generalization and potential diagnostic errors. To address these challenges, we propose GUIDE: Guided Unbiased Image Diffusion for Endoscopy, a targeted data augmentation framework that combines uncertainty-based sample selection with class- and image-conditioned diffusion-based generation to improve downstream classification using only sparse class labels. GUIDE is built on a class-conditioned latent diffusion model with class conditioning and a guided sampling strategy that injects a reference image at a tunable denoising extent to control the fidelity-diversity trade-off. An uncertainty-guided augmentation strategy identifies training samples where a baseline classifier is most uncertain, and generates multiple synthetic variations of these hard examples. We validate GUIDE on two datasets across complementary modalities: a public RGB colonoscopy dataset of colorectal polyps and a vision-tactile dataset of gastric cancer lesion phantoms. Three classifier architectures were evaluated under low-data regimes. Across both domains, GUIDE achieves high generative quality, preserves clinically relevant structures under limited data, and provides controllable diversity for augmentation. Uncertainty-guided augmentation yielded statistically significant improvements (p < 0.05) across multiple architectures, with gains of up to 9.8% in accuracy and 0.086 in F1-score, consistently outperforming real-only training, non-generative augmentation, and class-only guided synthetic data augmentation. GUIDE thus establishes a data-efficient and broadly applicable framework for generating diagnostically useful synthetic images, mitigating class imbalance and hard-example scarcity, and enhancing generalization in GI imaging.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2606.06881v2" target="_blank" class="paper-title">GlucoFM-Bench: Benchmarking Time-Series Foundation Models for Blood Glucose Forecasting</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Blood glucose forecasting models are foundational for modern diabetes management systems, as reliable short-term predictions can enable proactive interventions, support automated insulin delivery, and reduce the risk of hypo- and hyperglycemic events. From a modeling perspective, glucose forecasting poses unique challenges due to heterogeneous physiological dynamics across diabetes populations. Traditional machine learning and deep learning models have been extensively evaluated for glucose prediction, yet recent time-series foundation models (TSFMs) remain much less studied in this setting. To bridge this gap, we present GlucoFM-Bench, a comprehensive benchmark evaluating state-of-the-art TSFMs alongside supervised deep learning models for blood glucose forecasting. We assess eight representative architectures, including pre-trained TSFMs, time-series large language models, and task-specific deep learning models, across 15 publicly available diabetes-relevant datasets comprising 1,117 individuals with type 1 diabetes, type 2 diabetes, prediabetes, and no diabetes. Models are evaluated under zero-shot, few-shot, and full-shot protocols, with systematic variation in context length and prediction horizon. Across datasets, pre-trained TSFMs, especially Chronos-2 and TimesFM, show strong zero-shot and few-shot transfer, with the best zero-shot model performing within 5% of the best full-shot supervised model. Yet, when task-specific data are abundant, a lightweight LSTM remains strongest, outperforming TSFMs by 4--21% under full-shot training. Stratified analyses reveal persistent challenges in T1D cohorts and hypo-/hyperglycemic ranges, highlighting the need for evaluation beyond aggregate error metrics. Together, GlucoFM-Bench provides a standardized and reproducible foundation for evaluating, comparing, and improving foundation models for blood glucose forecasting.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.35265v1" target="_blank" class="paper-title">From Confidence Scores to Decision Consequences: A Decision-Theoretic Approach to Communicating Uncertainty for Atrial-Fibrillation Detection</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at the NeurIPS 2026 Workshop on Responsible Communication of Machine Learning Research in Biomedicine. (https://openreview.net/forum?id=nU56Q18Mvs)(https://neurips.cc/virtual/2026/loc/sydney/workshop/137503)</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>While deep learning models have significant potential to improve treatment outcomes, the risk of poor performance on previously unseen data hinders their deployment in practical settings. Uncertainty quantification (UQ) in deep learning may provide an indication of the trustworthiness of model predictions. However, the practical utility of uncertainties for detecting outputs that may negatively impact clinical workflows is often unclear given common UQ evaluation frameworks do not convey the consequences of acting on a model prediction. We investigate decision-theoretic uncertainty as a mechanism for communicating the consequences of using a model's atrial fibrillation classification prediction. Rather than treating confidence scores as an indicator of accuracy, we express Venn-Abers recalibrated confidence scores as expected costs under a toy decision-cost model inspired by screening pathways for wearable devices. We then evaluate when this decision-theoretic representation supports prediction filtering, how its utility changes with asymmetric error costs, and whether its relationship with realised decision-cost remains reliable under synthetic noise-induced domain shift. Cost-aware filtering generally achieved lower realised decision cost at higher retain fractions when the costs of false-positive and false-negative decisions were highly asymmetric; however, its benefit varies with shift severity. This work supports a distinction between communicating predictive doubt from decision consequences.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2608.11744v2" target="_blank" class="paper-title">Harnessing LLMs for Document-Guided Fuzzing of Python Libraries</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Python libraries provide the foundation for deep learning, scientific computing, data analysis, and computer vision, and their reliability is critical for downstream applications. This paper introduces VISTAFUZZ, a document-guided fuzzing technique for Python library APIs. VISTAFUZZ uses a locally served open-sourced large language model (LLM) to parse heterogeneous API documentation into standardized parameter specifications, validates them against runtime signatures, and normalizes recurring inter-parameter dependencies into executable relationships for valid test-input generation. We evaluate VISTAFUZZ on 7,718 APIs across twelve Python libraries. VISTAFUZZ reports 74 issues, of which 47 have been confirmed by developers as real bugs and 38 have already been fixed. On PyTorch and TensorFlow, we compare VISTAFUZZ with API-level fuzzers, an LLM-based fuzzer, and the same LLM prompted to generate test inputs directly, and report API applicability, effectiveness on the commonly supported APIs under the same per-API budget, and bug detection under the same oracles separately.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2509.07123v3" target="_blank" class="paper-title">Alternative Graph Neural Networks: Synergizing GEV Models and Deep Learning for Travel Mode Choice Modeling</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Generalized extreme value models capture dependence among choice alternatives in discrete choice modeling, but require this dependence to be predefined, symmetric, and shared uniformly across individuals. Recent efforts to synergize discrete choice models with deep neural networks have improved predictive performance but still cannot explicitly represent alternative dependence within neural architectures. To address these gaps, we introduce the alternative graph -- a graph in which nodes represent choice alternatives and edges encode their dependence -- and propose Alternative Graph Neural Networks (Alt-GNNs), a family of GNN-based discrete choice models that embed alternative dependence within a unified framework. Theoretically, Alt-GNNs incorporate multinomial logit, nested logit, and ASU-DNN as special cases and enable innovative model designs, including Nested Alt-GNN, Complete Alt-GNN, and Attention Alt-GNN. Alt-GNNs are consistent with random utility maximization theory, enforce behavioral constraints through alternative graphs, and offer a novel graph-based interpretation of utility functions. Empirically, on two travel mode choice datasets from London and Chicago, Alt-GNNs significantly improve predictive performance over all benchmark models in mode choice modeling because of their flexible alternative graph design and vast hyperparameter space. Even the simplest Alt-GNN variant -- Nested Alt-GNN -- generalizes the nested logit model while preserving its unique two-layer substitution properties, enabling graph-based behavioral constraints over otherwise unconstrained behavioral patterns from deep neural networks.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2605.04230v2" target="_blank" class="paper-title">Layerwise LQR for Geometry-Aware Optimization of Deep Networks</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Geometry-aware optimizers such as Newton and natural gradient can improve conditioning in deep learning, but scalable variants such as K-FAC, Shampoo, and related preconditioners usually impose structural approximations early, often discarding cross-layer interactions induced by the network computation. We introduce Layerwise LQR (LLQR), a framework for learning structured inverse preconditioners under a global layerwise optimal-control objective. The starting point is an exact equivalence: the steepest-descent step under a broad class of divergence-induced quadratic models--including Newton, Gauss-Newton, Fisher/natural-gradient, and intermediate-layer metrics--can be written as a finite-horizon Linear Quadratic Regulator (LQR) problem. This formulation serves as a reference that exposes the layerwise dynamics and cost matrices encoding the original dense geometry. We then derive a scalable relaxation that learns diagonal, (E-)Kronecker-factored, or other structured inverse preconditioners by minimizing the LQR objective and reusing them across iterations. The resulting optimizer wraps standard methods while retaining a principled connection to second-order geometry, without forming or inverting the global curvature matrix. Experiments on ResNets and Transformers show that LLQR improves optimization dynamics and often translates these gains into improved final test performance, while adding only modest wall-clock overhead. It establishes LLQR as a practical framework for geometry-aware second-order methods and a reference for evaluating scalable approximations.</p>
+                    </details>
+                </div>
                 <div class="paper-card">
                     <div class="paper-header">
                         <a href="https://arxiv.org/abs/2405.09707v2" target="_blank" class="paper-title">Point2SSM++: Self-Supervised Learning of Anatomical Shape Models from Point Clouds</a>
@@ -1098,6 +1230,30 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Accurate and efficient chip thermal prediction is essential for advanced packaging design. In recent years, deep learning-based thermal predictors have made significant progress, achieving high prediction accuracy while substantially reducing computational costs. However, differences in datasets, simulators, and evaluation protocols hinder direct comparison of existing methods and systematic assessment of their generalization across design variations and cross-package transfer scenarios. We introduce OpenTherm, an open benchmark combining 32,000 established 3D-IC samples with 50,000 new 2.5D chiplet samples generated with the open-source HotSpot simulator. It provides fixed data splits, a common input representation, and shared evaluation tools. Five deployment-aligned Generalization Scopes cover fixed-design workload prediction, within-family layout, material, and cooling exploration, and cross-package out-of-distribution (OOD) transfer with few-shot adaptation. Under a shared protocol, eight model configurations show gradual error growth within known package families. The best MAE increases by 13.7x from the broadest within-family scope to zero-shot cross-package transfer. Larger models do not consistently generalize better, and ten labeled fields per unseen package reduce MAE by 76-93%. Project site: https://github.com/Day333/OpenTherm.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.35064v1" target="_blank" class="paper-title">Interactive Compiler Scheduling by Navigation</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Compiler scheduling languages enable productive programming by separating high-level algorithms from schedules that determine how they are optimized. In current domain-specific compilers, programmers mainly choose between manual scheduling, which can reach any schedule but demands complex reasoning, and autoscheduling, which often restricts the scheduling space and falls short of expert performance. These approaches impose a tradeoff between performance and productivity, whereas programmers ideally want the benefits of both. We present Voya, an interactive synthesis tool that enables programmers to compose manual and autoscheduling approaches, with strong validity and reachability guarantees for both final schedules and the interactive process. Voya lets programmers build schedules one decision at a time, using existing handwritten and autoscheduler-generated schedules as sources of hints. We instantiate Voya for two domain-specific compilers: Halide on CPUs and FuseFlow for sparse deep-learning models on dataflow accelerators. Schedules authored with Voya can outperform the fastest existing expert-written or autoscheduler-generated schedules by up to 1.8x in Halide and 7.7x in FuseFlow. LLM agents using Voya match the performance of agents writing FuseFlow schedules directly with 2.3x fewer output tokens on average. Our results suggest that any compiler with a scheduling language can support interactive scheduling with strong guarantees.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.35058v1" target="_blank" class="paper-title">An Ensemble Machine Learning Approach for Detecting Intrusion using Advance Feature Selection Technique</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The growing number of cyberattacks has increased the demand for effective Network Intrusion Detection Systems (NIDSs). Existing detection systems use traditional machine learning algorithms with low detection rates and limited capability to detect new and unknown network attacks. In this paper, we use a bagging-based ensemble machine learning algorithm to achieve a higher detection rate in some cases and reduce the number of features using a feature selection method. Compared with traditional and deep learning classifiers, ensemble machine learning classifiers provide effective detection of network attacks. The main focus of this work is to improve the detection rate of network attacks using a reduced number of features. We use the NSL-KDD training and test datasets to train and evaluate the classifier, respectively. This work consists of two parts. In the first part, after preprocessing, we investigate how the detection rate changes with an increasing number of selected features. In the second part, we evaluate the multiclass performance of the proposed method and compare the results with conventional machine learning and deep learning classifiers in the literature. Existing methods show lower detection rates for attack classes with fewer samples in an imbalanced dataset. To further evaluate the multiclass performance, the proposed classifier is evaluated using precision-recall curves.</p>
                     </details>
                 </div>
                 <div class="paper-card">
@@ -1438,6 +1594,18 @@
                 </div>
                 <div class="paper-card">
                     <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.35032v1" target="_blank" class="paper-title">ADD-Net+: A Leakage-Free and Explainable Deep Learning Framework for Alzheimer's Disease Staging from MRI</a>
+                        <span class="paper-date">2026-11-24</span>
+                    </div>
+                                        <span class="paper-comment">📝 31 pages, 10 figures, 7 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Alzheimer's disease (AD) staging from MRI is often benchmarked against ADD-Net, whose evaluation protocol applies SMOTETomek resampling before train/validation/test partitioning. This ordering creates a risk of information leakage across splits that may lead to optimistic estimates of model generalisation. We introduce ADD-Net+, a leakage-free, attention-enhanced, explainable convolutional framework that enforces stratified partitioning before any resampling, embeds Squeeze-and-Excitation attention, and integrates Grad-CAM, t-SNE, Expected Calibration Error (ECE), and Brier score as intrinsic evaluation components rather than post-hoc additions. On a four-class MRI benchmark, ADD-Net+ achieves 89.69% accuracy, 98.75% macro-AUC, perfect ModerateDemented recall, an ECE of 0.0841, and a Brier score of 0.1531. A four-arm ablation shows this gain stems chiefly from the optimisation regime rather than attention alone (55.73% versus 55.62%), and that replicating the original resample-before-split protocol reaches only 64.01%, well below the originally reported 98.63%. Rather than claiming one decisive improvement, ADD-Net+ offers a transparently decomposed, reproducible, and interpretable benchmark for reliable computer-aided AD staging.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
                         <a href="https://arxiv.org/abs/2604.19233v2" target="_blank" class="paper-title">Adaptive Slicing-Assisted Hyper Inference for Enhanced Small Object Detection in High-Resolution Imagery</a>
                         <span class="paper-date">2026-11-24</span>
                     </div>
@@ -1674,210 +1842,6 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Coronary computed tomography angiography (CCTA) depicts coronary anatomy and cardiac fat, but segmentation alone does not ensure anatomically consistent measurements. We propose an automated framework that combines deep learning with anatomical reasoning for quantitative cardiac phenotyping. Its anatomical measurement module uses graph geometry, branch identity, and surrounding structures to define vessel-specific pericoronary adipose tissue (PCAT) sampling and a surrogate epicardial adipose tissue (EAT) compartment. The latter also generates training targets without requiring expert pericardium contours. A companion module quantifies coronary calcium on non-contrast CT. Component-wise benchmarking was conducted on five public datasets: ImageCAS, ImageCAS-X, COCA, Visual Lab, and MultiD4CAD. On ImageCAS-X Test-160, lumen segmentation with validation-selected post-processing achieved a Dice score of 0.9133 and a clDice score of 0.940, exceeding the corresponding published CAS-Net point estimates. In the four-split ImageCAS evaluation, the four-member ensemble outperformed the single ResEnc-L model. Analysis of 800 paired scans showed that PCAT attenuation measurements differed between whole-vessel and lumen references. External EAT evaluation showed strong volume correlation and good spatial overlap. Explicit anatomical rules make the resulting measurements interpretable and inspectable. In practice, the framework provides a standardized pipeline for processing cardiac CT cohorts and quantifying coronary calcium, PCAT, and EAT for population-level analysis and comparison across studies. The source code is publicly available at https://github.com/HarryTRAN207/CardiacCT-Research</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.31989v1" target="_blank" class="paper-title">Reconstructing Natural Images from Brain Activity during Natural Vision</a>
-                        <span class="paper-date">2026-11-24</span>
-                    </div>
-                                        <span class="paper-comment">📝 40 pages, 18 figures, 4 tables. Includes supplementary material</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Reconstructing images from brain activity has two broad goals. The first is to build brain-computer interfaces. The second is to understand how the brain sees. The eyes deliver incomplete, noisy input, so the brain must fill in the gaps with its expectations of what natural scenes look like. This filling-in relies on the brain's prior over natural images. Image reconstruction lets us test which natural image prior best matches the brain's natural image prior. However, most previous work on image reconstruction relies on an unnatural condition: subjects must hold their eyes still. In reality, primates constantly move their eyes to see the world. We introduce a framework for reconstructing images from neural activity while a primate freely views a static natural scene. We record from five monkeys with high-density electrode arrays in the lateral geniculate nucleus (LGN) and primary visual cortex (V1). The recorded receptive fields cover only a small part of the image. Thus, we combine neural activity across eye movements, trials, and sessions to reconstruct the full image. We first present a simple linear method with a 1/f prior. We then scale this approach up with modern deep learning. We train a decoder by tokenizing spiking activity and measured gaze; these tokens are fed into a transformer and diffusion model to reconstruct the full scene. Three factors determine reconstruction quality: the amount of neural evidence combined over viewing time, the accuracy of eye tracking, and the choice of image prior. Our method sets a new state-of-the-art performance in reconstructing natural images from brain activity, across brain recording modalities: fMRI, EEG, MEG and electrophysiology.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.31884v1" target="_blank" class="paper-title">HEAR, SEE, SPIKE ONCE: Highly Efficient NeuroAI Temporal Neural Networks for Low-Precision Multimodal Audio-Visual Classification and Online Learning</a>
-                        <span class="paper-date">2026-11-24</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Spiking neural networks for multimodal audio-visual classification reach high accuracy by adopting deep-learning machinery: multi-stage convolutional or transformer encoders trained end-to-end with surrogate-gradient backpropagation through time. These prior works typically rely on full-precision (32-bit) parameters and do not treat hardware efficiency as a primary design objective. In this paper, we propose NeuTNN-AV, a much simpler hardware-amenable multimodal substrate built on the recently proposed NeuroAI Temporal Neural Network (NeuTNN) and demonstrate that it can match or outperform state-of-the-art SNN baselines with a fraction of their synapse counts. NeuTNN neurons carry multiple active dendritic segments. Each input line spikes at most once (temporal coding) and every weight is learned via a local reward-modulated spike-timing dependent plasticity (STDP) rule. All weights are 4-bit integers and inference uses only comparisons and additions. On CREMA-D, it reaches 78.6% with 2.34M synapses establishing a new state-of-the-art SNN accuracy, against 77.14% for MISNet-XL (31M parameters). On UrbanSound8K-AV, NeuTNN reaches 98.82% with 1.38M synapses, against 96.85% for SMMT (9.99M parameters) and 98.96% for MISNet-XL (31M parameters). Weight memory is 23-106x smaller than the spiking baselines, and the measured synaptic energy per inference is two to three orders of magnitude lower. Furthermore, the proposed NeuTNN learns CREMA-D in a single pass with 73.8% accuracy and demonstrates rapid online continual learning by adapting to unseen actors from a few dozen clips.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.31855v1" target="_blank" class="paper-title">Explainable Deep Learning for Malaria Parasite Detection and Species Differentiation in Thick Blood Smear Images: A Pilot Feasibility Study</a>
-                        <span class="paper-date">2026-11-24</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Species-level differentiation of Plasmodium falciparum (PF) and P. vivax (PV) determines treatment, yet deep learning detectors rarely test whether their explanations are reliable. In this pilot feasibility study of TRACE-Mal, a research prototype combining YOLOv8n-seg detection and a six-model soft-voting ensemble, we examined whether agreement among three post-hoc explanation methods (Grad-CAM, LIME and SHAP) is associated with the correctness of species calls. the study analysed 2,847 parasite crops from 250 thick smears within publicly available Lacuna Malaria Datasets. The model achieved an mAP50 score of 0.79 and the ensemble had a macro F1 of 0.84 (PF recall 0.86; PV recall 0.74). Unadjusted analyses of crops revealed that predictions explained by greather than or equal to 2 methods were more accurate (86.2% vs 78.9%; difference 7.3 percentage points; 95% CI 3.5-11.1) compared to those explained by less than 2 methods. As the number of explanatory methods increased so did prediction accuracy (from 73.8% for no methods to 89.5% for all three methods). When performing a cluster-bootstrap analysis of 60 test images, again there was a positive consensus difference (7.3 percentage points; 95% CI 2.9-11.8). Further, incorporating explanation information into a model's prediction confidence enhanced its error differentiation ability (AUROC 0.024; 95% CI 0.008-0.041). PF and PV parasite crops have distinct morphologies. Although based on one unvalidated public data source, these findings demonstrate proof-of-concept and should not be taken as a measure of diagnostic capability.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2501.04794v3" target="_blank" class="paper-title">A Steerable Deep Network for Model-Free Diffusion MRI Registration</a>
-                        <span class="paper-date">2026-11-24</span>
-                    </div>
-                                        <span class="paper-comment">📝 Accepted at NeurIPS 2026</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Nonrigid registration is vital to medical image analysis but remains challenging for diffusion MRI (dMRI) due to its high-dimensional, spatio-angular dependence. We present a novel, geometric deep learning framework for model-free, nonrigid registration of raw dMRI data. We formulate registration in the native spatio-angular acquisition space under the joint action of 3D roto-translations, $\mathrm{SE}(3)$. Central to our framework is the equivalence between equivariant spatio-angular convolutions and 3D steerable convolutions on spherical-harmonic coefficient fields, which we exploit to construct an $\mathrm{SE}(3)$-equivariant U-Net. A by-product of this design choice is freedom from having to augment the data with roto-translated versions of itself. We also formulate a maximum mean discrepancy (MMD) loss between water-displacement distributions, evaluated in Fourier space as a weighted sum of squared signal differences, and extend it with a local contrast correction that reduces to a local correlation. In controlled comparisons, including a known deformation of real tissue, the raw signal yields markedly more accurate alignment than fractional anisotropy under the same optimizer. On held-out HCP subjects and on a held-out clinical-grade cohort (AOMIC) from a different scanner, our method improves anatomical overlap over ANTs SyN on fractional anisotropy, mrregister on fODFs, DDMReg and SynthMorph, without estimating any derived representation, and the steerable network matches a conventional U-Net with fewer parameters while being unaffected by grid rotations of its inputs. This work establishes a foundation for data-driven, geometry-aware dMRI registration directly in the acquisition space.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2303.06705v5" target="_blank" class="paper-title">Retinexformer: One-stage Retinex-based Transformer for Low-light Image Enhancement</a>
-                        <span class="paper-date">2026-11-24</span>
-                    </div>
-                                        <span class="paper-comment">📝 ICCV 2023 top-10 most cited; NTIRE 2024-2026 winning solutions; The first Transformer-based method for low-light image enhancement</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>When enhancing low-light images, many deep learning algorithms are based on the Retinex theory. However, the Retinex model does not consider the corruptions hidden in the dark or introduced by the light-up process. Besides, these methods usually require a tedious multi-stage training pipeline and rely on convolutional neural networks, showing limitations in capturing long-range dependencies. In this paper, we formulate a simple yet principled One-stage Retinex-based Framework (ORF). ORF first estimates the illumination information to light up the low-light image and then restores the corruption to produce the enhanced image. We design an Illumination-Guided Transformer (IGT) that utilizes illumination representations to direct the modeling of non-local interactions of regions with different lighting conditions. By plugging IGT into ORF, we obtain our algorithm, Retinexformer. Comprehensive quantitative and qualitative experiments demonstrate that our Retinexformer significantly outperforms state-of-the-art methods on thirteen benchmarks. The user study and application on low-light object detection also reveal the latent practical values of our method. Code, models, and results are available at https://github.com/caiyuanhao1998/Retinexformer . Our project page at https://caiyuanhao1998.github.io/project/Retinexformer/ shows more visual results. An online Gradio demo is available on Hugging Face at https://huggingface.co/spaces/CaiYuanhao/Retinexformer</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2601.12169v2" target="_blank" class="paper-title">Learning Legged MPC with Smooth Neural Surrogates</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Deep learning and model predictive control (MPC) can play complementary roles in legged robotics. However, integrating learned models with online planning remains challenging. When dynamics are learned with neural networks, three key difficulties arise: (1) stiff transitions from contact events may be inherited from the data; (2) additional non-physical local nonsmoothness can occur; and (3) training datasets can induce non-Gaussian model errors due to rapid state changes. We address (1) and (2) by introducing the smooth neural surrogate, a neural network with tunable smoothness designed to provide informative predictions and derivatives for trajectory optimization through contact. To address (3), we train these models using a heavy-tailed likelihood that better matches the empirical error distributions observed in legged-robot dynamics. Together, these design choices substantially improve the reliability, scalability, and generalizability of learned legged MPC. Across zero-shot locomotion tasks of increasing difficulty, smooth neural surrogates with robust learning yield consistent reductions in cumulative cost on simple, well-conditioned behaviors (typically 10-50%), while providing substantially larger gains in regimes where standard neural dynamics often fail outright. In these regimes, smoothing enables reliable execution (from 0/5 to 5/5 success) and produces about 2-50x lower cumulative cost, reflecting orders-of-magnitude absolute improvements in robustness rather than incremental performance gains.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.31524v1" target="_blank" class="paper-title">Fast Anatomy-Aware Diffeomorphic Augmentation for Brain MRI</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Data augmentation is essential for training deep learning models that are generalizable, particularly when training data are limited. In brain MRI, augmentation methods that synthesize anatomically diverse images without relying on large cohorts are particularly attractive, especially when training supervised models for scans with a specific resolution or MRI contrast. While conventional random nonlinear fields offer a simple means of achieving such diversity, they fail to capture the underlying spatial dependencies among morphological changes across brain regions. To address this limitation, we introduce BrainAug, an anatomy-aware augmentation framework that generates diverse, anatomically coordinated deformations without relying on population imaging data. BrainAug constructs an anatomical graph encoding spatial proximity and bilateral correspondence between brain regions, then incorporates these relationships into a probabilistic model designed to sample correlated regional volume changes. These sampled variations are translated into diffeomorphic transformations, enabling substantial structural changes while preserving anatomical topology. Combined with contrast-agnostic image synthesis, BrainAug generates training images with independently varying anatomy and appearance. Evaluations across eight brain MRI datasets demonstrate stronger segmentation generalization across diverse populations, while registration experiments show improved alignment under substantial morphological differences.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.31506v1" target="_blank" class="paper-title">HyMTS: A Multiscale Tensor Factorization-Based Network for Hyperspectral Image Restoration</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Hyperspectral image (HSI) restoration has been explored using deep learning techniques recently. Because hyperspectral images have strong spectral and spatial redundancy, the underlying clean signal is usually represented in a low-dimensional spectral subspace and locally low-rank spatial structures. Existing methods primarily explore dense attention or feature mixing across spectral bands. In this work, we propose HyMTS, a hyperspectral restoration network with a backbone built on the Multi-scale Tensorial Summation (MTS) factorization operator. HyMTS provides a natural architectural mechanism for exploiting a low-rank prior, embedded directly in the network operator rather than imposed via an auxiliary loss or a constraint on the reconstructed output. Specifically, HyMTS stacks a unified block that couples factorized layers with input-adaptive layers, capturing both local and global dependencies across the spectral and spatial dimensions. Extensive experiments without auxiliary data on standard benchmarks for Gaussian and real-noise denoising and single-image super-resolution show that HyMTS efficiently achieves superior or comparable performance to various state-of-the-art approaches.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.31227v1" target="_blank" class="paper-title">How Far Can Linear Go? BiPert, a Unified Framework for Single-Cell Perturbation Modelling</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Understanding how genetic perturbations affect cellular behaviour is essential for studying gene function and regulatory mechanisms. Large-scale CRISPR screens measure these effects across thousands of genes, but cover relatively few cellular contexts. Predicting perturbation responses in unseen cell types and identifying perturbed genes from their transcriptional effects therefore remain challenging. Here, we show that both tasks can be addressed through a common linear decomposition of transcriptional responses into shared and perturbation-specific components. Building on this principle, we introduce BiPert, a simple linear framework for both forward perturbation prediction and inverse identification. For forward prediction, BiPert outperforms existing methods that use no external biological knowledge when predicting gene expression changes in unseen cell lines. Its few-shot extension, BiPert-FS, adapts to new cell lines using as few as ten measured perturbations. For inverse identification, BiPert-ID identifies perturbed genes from single-cell expression profiles, outperforming deep-learning methods in unseen cell lines and donors. We further show that perturbations whose effects transfer more consistently across cellular contexts are also easier to identify, even after controlling for perturbation effect size. Together, these results establish a connection between perturbation transfer and identification, and demonstrate that simple linear models provide strong, interpretable baselines for both tasks.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2507.20311v2" target="_blank" class="paper-title">SWIFT: A General Sensitive Weight Identification Framework for Fast Sensor-Transfer Pansharpening</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                                        <span class="paper-comment">📝 Accepted by AAAI 2026; code: https://github.com/Zeyuxia/SWIFT</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Pansharpening aims to fuse high-resolution panchromatic (PAN) images with low-resolution multispectral (LRMS) images to generate high-resolution multispectral (HRMS) images. Although deep learning-based methods have achieved promising performance, they generally suffer from severe performance degradation when applied to data from unseen sensors. Adapting these models through full-scale retraining or designing more complex architectures is often prohibitively expensive and impractical for real-world deployment. To address this critical challenge, we propose a fast and general-purpose framework for cross-sensor adaptation, SWIFT (Sensitive Weight Identification for Fast Transfer). Specifically, SWIFT employs an unsupervised sampling strategy based on data manifold structures to balance sample selection while mitigating the bias of traditional Farthest Point Sampling, efficiently selecting only 3\% of the most informative samples from the target domain. This subset is then used to probe a source-domain pre-trained model by analyzing the gradient behavior of its parameters, allowing for the quick identification and subsequent update of only the weight subset most sensitive to the domain shift. As a plug-and-play framework, SWIFT can be applied to various existing pansharpening models. Extensive experiments demonstrate that SWIFT reduces the adaptation time from hours to approximately one minute on a single NVIDIA RTX 4090 GPU. The adapted models not only substantially outperform direct-transfer baselines but also achieve performance competitive with, and in some cases superior to, full retraining, establishing a new state-of-the-art on cross-sensor pansharpening tasks for the WorldView-2 and QuickBird datasets.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.30938v1" target="_blank" class="paper-title">SIAMBA: A Pseudo-Siamese Mamba-based Deep Learning Network for Multimodal Flood Change Detection</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                                        <span class="paper-comment">📝 9 pages, 3 figures, presented at SPIE Environmental Remote Sensing, 2026</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Flood change detection from bi-temporal multispectral and synthetic aperture radar (SAR) images is essential for rapid disaster response. In this context, Sentinel-2 multispectral imagery provides discriminative spectral observations, whereas Sentinel-1 SAR provides weather-independent structural information. Using these modalities jointly requires modelling temporal evidence while accounting for cross-modal heterogeneity. In particular, change detection is complicated by cloud contamination, illumination variability, acquisition geometry and speckle, and heterogeneous land-cover responses. To address these challenges, we propose SIAMBA, a pseudo-siamese Mamba-based network for bi-temporal flood change detection from paired Sentinel-1 and Sentinel-2 observations. SIAMBA uses dedicated modality-specific encoders with dual-pooling squeeze-and-excitation recalibration and selective state-space processing for long-range spatial context. A gated cross-modal change module derives absolute, signed, and relative log-ratio differences at multiple semantic levels, and attention-refined skip connections support progressive multi-scale decoding. Experiments are carried out on OMBRIA benchmark, which includes an independent test set and geographically diverse subsets in France, Albania, Guyana, and Timor. SIAMBA achieves 81.98% IoU, and 93.57% OA on the independent test set, reaching the highest values in the considered comparison. It also provides the highest unweighted average IoU and OA across four regional subsets spatially disjuncted. These results indicate that combining selective state-space contextual modelling with gated multiscale discrepancy learning effectively improves flood change mapping across the evaluated geographic settings.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2605.03144v2" target="_blank" class="paper-title">NucEval: Revisiting and Extending Evaluation Metrics for Nuclear Instance Segmentation</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                                        <span class="paper-comment">📝 42 pages</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>In computational pathology, nuclear instance segmentation is a fundamental task with many downstream clinical applications. With the advent of deep learning, many approaches, including convolutional neural networks (CNNs) and vision transformers (ViTs), have been proposed for this task, along with both machine learning-based and non-machine learning-based pre- and post-processing techniques to further boost performance. However, one fundamental aspect that has received less attention is the evaluation pipeline. In this study, we identify four key issues associated with nuclear instance segmentation evaluation and propose corresponding solutions. Our proposed modifications, namely handling vague regions, score normalization, overlapping instances, and border uncertainty, are integrated into a unified framework called NucEval, which extends commonly used metrics for evaluating nuclear instance segmentation. We evaluate this framework on the NuInsSeg dataset, which provides unique characteristics that make it particularly suitable for this study, as well as two additional external datasets, using three CNN- and ViT-based nuclear instance segmentation models. Beyond its effect on the metrics, we show that NucEval increases inter- and intra-observer agreement between expert annotations and can change the ranking of closely competing methods on an external benchmark, indicating that the choice of evaluation protocol can affect model selection. The code, along with complete guidelines and illustrative examples, is publicly available at: https://github.com/masih4/nuc_eval.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2311.08908v2" target="_blank" class="paper-title">Robust Brain MRI Image Classification with SIBOW-SVM</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Primary Central Nervous System tumors in the brain are among the most aggressive diseases affecting humans. Early detection and classification of brain tumor types, whether benign or malignant, glial or non-glial, is critical for cancer prevention and treatment, ultimately improving human life expectancy. Magnetic Resonance Imaging (MRI) is the most effective technique for brain tumor detection, generating comprehensive brain scans. However, human examination can be error-prone and inefficient due to the complexity, size, and location variability of brain tumors. Recently, automated classification techniques using machine learning methods, such as Convolutional Neural Networks (CNNs), have demonstrated significantly higher accuracy than manual screening. However, deep learning-based image classification methods, including CNNs, face challenges in estimating class probabilities without proper model calibration. In this paper, we propose a novel brain tumor image classification method called SIBOW-SVM, which integrates the Bag-of-Features model with SIFT feature extraction and weighted Support Vector Machines. This new approach can effectively extract hidden image features, enabling differentiation of various tumor types, provide accurate label predictions, and estimate probabilities of images belonging to each class, offering high-confidence classification decisions. We have also developed scalable and parallelable algorithms to facilitate the practical implementation of SIBOW-SVM for massive image datasets. To benchmark our method, we apply SIBOW-SVM to a public dataset of brain tumor MRI images containing four classes: glioma, meningioma, pituitary, and normal. Our results demonstrate that the new method outperforms state-of-the-art techniques, including CNNs, in terms of uncertainty quantification, classification accuracy, computational efficiency, and data robustness.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2505.13122v4" target="_blank" class="paper-title">When majority rules, minority loses: bias amplification of gradient descent</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Despite growing empirical evidence of bias amplification in machine learning, its theoretical foundations remain poorly understood. We develop a formal framework for majority-minority learning tasks, showing how standard training can favor majority groups and produce stereotypical predictors that neglect minority-specific features. Assuming population and variance imbalance, our analysis reveals three key findings: (i) the close proximity between ``full-data'' and stereotypical predictors, (ii) the dominance of a region where training the entire model tends to merely learn the majority traits, and (iii) a lower bound on the additional training required. Our results are illustrated through experiments in deep learning for tabular and image classification tasks.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2601.05227v2" target="_blank" class="paper-title">Stochastic Deep Learning: A Probabilistic Framework for Modeling Uncertainty in Structured Temporal Data</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                                        <span class="paper-comment">📝 20 pages, 6330 words</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>I propose a novel framework that integrates stochastic differential equations (SDEs) with deep generative models to improve uncertainty quantification in machine learning applications involving structured and temporal data. This approach, termed Stochastic Latent Differential Inference (SLDI), embeds an Itô SDE in the latent space of a variational autoencoder, allowing for flexible, continuous-time modeling of uncertainty while preserving a principled mathematical foundation. The drift and diffusion terms of the SDE are parameterized by neural networks, enabling data-driven inference and generalizing classical time series models to handle irregular sampling and complex dynamic structure. A central theoretical contribution is the co-parameterization of the adjoint state with a dedicated neural network, forming a coupled forward-backward system that captures not only latent evolution but also gradient dynamics. I introduce a pathwise-regularized adjoint loss and analyze variance-reduced gradient flows through the lens of stochastic calculus, offering new tools for improving training stability in deep latent SDEs. My paper unifies and extends variational inference, continuous-time generative modeling, and control-theoretic optimization, providing a rigorous foundation for future developments in stochastic probabilistic machine learning.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.30736v1" target="_blank" class="paper-title">Object-Centric Differentiable Logic Networks for Abstract Visual Reasoning</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                                        <span class="paper-comment">📝 This work has been submitted to the IEEE for possible publication. Copyright may be transferred without notice, after which this version may no longer be accessible</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Human visual intelligence enables efficient reasoning capabilities on abstract visual problems with bounded cognitive resources and minimal experience, and yields remarkable generalization to novel problems with its ability to draw relational analogies and modular abstractions. In contrast, deep learning models require exhaustive task-specific training on large datasets, making them prone to exploiting visual shortcuts and resulting in poor generalization. While neuro-symbolic approaches attempt to bridge this gap by decoupling perception from reasoning with dedicated computation units, existing solutions rely either on explicit rule supervision or parameter-heavy transformer architectures that reintroduce the computational inefficiencies they aim to solve. We introduce Slot-Dwn to address these limitations, a novel neuro-symbolic architecture that unifies unsupervised object-centric perception with logic-based symbolic reasoning. Our model utilizes a Multi-Head Differentiable Weightless Network (MH-DWN) that performs efficient reasoning entirely in Boolean space using look-up tables (LUTs). Our framework reduces visual perception complexity and introduces a LUT-based relational bottleneck with sparse input routing to minimize computational overhead. We evaluate Slot-Dwn across various abstract visual reasoning benchmark tasks targeting systematic rule generalization, sample-efficient anomaly detection, and multi-relational reasoning. We demonstrate that Slot-Dwn yields competitive performance with respect to the state-of-the-art, under extreme out-of-distribution regimes, while requiring up to 52% fewer trainable parameters, with significantly faster convergence.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2511.10296v2" target="_blank" class="paper-title">Fault Detection in Solar Thermal Systems using Probabilistic Reconstructions</a>
-                        <span class="paper-date">2026-11-23</span>
-                    </div>
-                                        <span class="paper-comment">📝 26 pages, 20 figures, 7 tables; revised version</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Solar thermal systems (STS) present a promising avenue for low-carbon heat generation, with a well-running system providing heat at minimal cost and carbon emissions. However, STS can exhibit faults due to improper installation, maintenance, or operation, often resulting in a substantial reduction in efficiency or even damage to the system. As monitoring at the individual level is economically prohibitive for small-scale systems, automated monitoring and fault detection should be used to address such issues. Recent advances in data-driven anomaly detection, particularly in time series analysis, offer a cost-effective solution by leveraging existing sensors to identify abnormal system states. Here, we apply probabilistic reconstruction-based anomaly detection to the publicly available PaSTS dataset of operational domestic STS, which features real-world complexities and diverse fault types. We combine an LSTM-based Variational Autoencoder with heteroscedastic uncertainty estimation and evaluate it exclusively on systems unseen during training. Our experiments show that reconstruction-based methods detect faults in domestic STS both qualitatively and quantitatively. Our model achieves the best generalisation to unseen systems among all evaluated methods, while a rescaled PCA reconstruction baseline remains competitive on pooled threshold-free metrics. An ablation shows that heteroscedastic uncertainty estimation drives the gain in cross-system generalisation. Finally, we discuss the engineering overhead required to unlock these improvements and make a case for simple deep learning models.</p>
                     </details>
                 </div>
             </div>

@@ -630,7 +630,7 @@
                 <a href="Visual-Inertial-Odometry.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#14b8a6"></span>
                     <span class="nav-label">Visual Inertial Odometry</span>
-                    <span class="nav-count">78</span>
+                    <span class="nav-count">77</span>
                 </a>
                 <a href="Lidar-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#06b6d4"></span>
@@ -675,7 +675,7 @@
                 <a href="Kalman-Filter.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#8b5cf6"></span>
                     <span class="nav-label">Kalman Filter</span>
-                    <span class="nav-count">44</span>
+                    <span class="nav-count">43</span>
                 </a>
                 <a href="Loop-Closure-Detection.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#a855f7"></span>
@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">71</span>
+                    <span class="nav-count">68</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">78</span>
+                    <span class="nav-count">79</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -730,7 +730,7 @@
                 <a href="Model-Predictive-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#14b8a6"></span>
                     <span class="nav-label">Model Predictive Control</span>
-                    <span class="nav-count">49</span>
+                    <span class="nav-count">51</span>
                 </a>
                 <a href="Whole-Body-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#06b6d4"></span>
@@ -849,7 +849,7 @@
             <a href="Visual-Inertial-Odometry.html" class="nav-item">
                 <span class="nav-dot" style="background:#14b8a6"></span>
                 <span class="nav-label">Visual Inertial Odometry</span>
-                <span class="nav-count">78</span>
+                <span class="nav-count">77</span>
             </a>
             <a href="Lidar-SLAM.html" class="nav-item">
                 <span class="nav-dot" style="background:#06b6d4"></span>
@@ -894,7 +894,7 @@
             <a href="Kalman-Filter.html" class="nav-item">
                 <span class="nav-dot" style="background:#8b5cf6"></span>
                 <span class="nav-label">Kalman Filter</span>
-                <span class="nav-count">44</span>
+                <span class="nav-count">43</span>
             </a>
             <a href="Loop-Closure-Detection.html" class="nav-item">
                 <span class="nav-dot" style="background:#a855f7"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">71</span>
+                <span class="nav-count">68</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">78</span>
+                <span class="nav-count">79</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -949,7 +949,7 @@
             <a href="Model-Predictive-Control.html" class="nav-item active">
                 <span class="nav-dot" style="background:#14b8a6"></span>
                 <span class="nav-label">Model Predictive Control</span>
-                <span class="nav-count">49</span>
+                <span class="nav-count">51</span>
             </a>
             <a href="Whole-Body-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#06b6d4"></span>
@@ -1025,9 +1025,36 @@
         <section class="topic-section">
             <div class="topic-header">
                 <span class="topic-badge" style="background:#14b8a6">Model Predictive Control</span>
-                <span class="topic-count">49 papers</span>
+                <span class="topic-count">51 papers</span>
             </div>
             <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2607.25337v3" target="_blank" class="paper-title">Progress-JEPA: Plan-Aware Representation Learning for Latent World Model Predictive Control</a>
+                        <span class="paper-date">2026-11-26</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted by KDD-2027</span>
+                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：现有JEPA世界模型在规划时依赖嵌入空间的欧氏距离作为目标进度度量，但该度量是表征学习的副产品，未能从离线数据中挖掘出有向的时间进度成本，导致训练与规划之间存在差距。&#10;&#10;🛠 **方法**：提出TD-JEPA，保留LeWM的编码器-预测器结构，从无奖励轨迹中挖掘有向时间成本：利用同轨迹步序作为正样本、跨轨迹对作为启发式负样本，并引入滚动一致性项匹配规划器视野，同时将挖掘的成本作为规划度量与表征学习信号。&#10;&#10;✨ **主要贡献**：在锁定评估下，TD-JEPA在Two-Room任务中成功率提升至100.0%（LeWM为97.4%），在OGB-Cube上提升14.2个百分点，在Push-T任务中也有改进；消融实验验证了有向头、跨轨迹负样本和滚动一致性各自的有效性，缩小了JEPA世界模型训练与规划之间的差距。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Joint-Embedding Predictive Architectures (JEPAs) learn world models by predicting in representation space rather than reconstructing pixels, making them a natural backbone for latent model predictive control from offline demonstration logs. JEPA-style training optimizes short-horizon latent prediction, whereas planning requires a multi-step ranking of imagined futures by goal progress. Prior JEPA planners often inherit that ranking from embedding geometry, typically latent Euclidean distance, which arises as a byproduct of representation learning rather than as a progress cost mined from the logs. We propose Progress-JEPA, which retains the LeWM encoder-predictor backbone and mines a directed temporal cost from reward-free trajectories: same-trajectory step order supplies positive targets, cross-trajectory pairs act as heuristic negatives, and a rollout-consistency term matches the planner horizon.The mined supervision serves two roles: as the deployed planning cost when progress is topological, and as a representation signal that improves Euclidean planning when contact geometry dominates. Under locked evaluation, deploying the mined cost raises Two-Room success to 100.0% versus LeWM's 97.4%, while shared Euclidean planning on the same temporally trained checkpoint raises OGB-Cube by 14.2 points over LeWM and improves Push-T. Against LeWM and the concurrent RC-aux baseline under locked evaluation, Progress-JEPA matches or exceeds both methods on every environment. Ablations show that the directed head, cross-trajectory negatives, and rollout consistency each contribute. Progress-JEPA narrows the train-plan gap for JEPA world-model planners by discovering temporal progress structure in offline logs and co-designing cost form with plan-time deployment. Code is available at https://github.com/HKBU-KnowComp/Progress-JEPA.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2507.13491v2" target="_blank" class="paper-title">Model-Free Learning of Model-Based Policies: A Policy Optimization Perspective on Safe, Interpretable, and Sample-Efficient Control</a>
+                        <span class="paper-date">2026-11-26</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Controlling engineered systems requires sequential decisions that optimize long-term performance and satisfy operating constraints despite uncertainty in the system and environment. Policy optimization addresses such problems by parameterizing a feedback policy and adjusting its parameters to optimize a closed-loop performance objective. These methods are conventionally divided into model-based and model-free approaches. Model-based methods derive the policy from a system model, exploiting prior knowledge but losing performance and constraint guarantees under model inaccuracies. Model-free methods learn the policy directly from data, avoiding model bias but requiring many samples and yielding black-box policies without constraint guarantees. This perspective argues for model-free learning of model-based policies: policies defined by parametric optimization problems, such as model predictive control, whose dynamics, cost, and constraint parameters are tuned directly from data. The prior model provides interpretable structure, modularity, and a basis for constraint satisfaction, while model-free updates correct for model inaccuracies to improve closed-loop performance. Related ideas have been developed separately in control, process systems engineering, and machine learning with distinct terminology and assumptions, obscuring shared principles. Through this lens, we frame Bayesian optimization, reinforcement learning, and behavioral cloning as distinct routes to model-free learning of model-based policies, each with its own strengths and limitations. We identify research directions, including learning schemes that preserve control-theoretic safety guarantees, scalable computation for high-dimensional systems, and learning beyond Markov decision processes. This perspective aims to lay a common foundation for sample-efficient, safe, and interpretable decision-making under uncertainty.</p>
+                    </details>
+                </div>
                 <div class="paper-card">
                     <div class="paper-header">
                         <a href="https://arxiv.org/abs/2611.34597v1" target="_blank" class="paper-title">$μ$MPC: Microsecond-Scale Nonlinear and World Model Control from Edge to GPU via Koopman-Linearized Precompilation</a>
