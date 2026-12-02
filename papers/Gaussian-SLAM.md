@@ -2,7 +2,7 @@
 
 > **34 papers** fetched from arXiv for the keyword **Gaussian SLAM**.
 
-> Last update: 2026-12-01
+> Last update: 2026-12-02
 
 [← Back to README](../README.md)
 
