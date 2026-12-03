@@ -784,7 +784,7 @@
         <div class="sidebar-header">
             <h1><a href="../index.html" style="background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🚀 Embodied AI Daily</a></h1>
             <div class="update">by <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:500;">Hongkun Luo</a> (罗宏昆)</div>
-            <div class="update" style="margin-top:2px">Last update: 2026-12-02</div>
+            <div class="update" style="margin-top:2px">Last update: 2026-12-03</div>
         </div>
             <a href="Continuous-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#6366f1"></span>
@@ -1028,6 +1028,18 @@
                 <span class="topic-count">80 papers</span>
             </div>
             <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.02807v1" target="_blank" class="paper-title">RACE: Real-Time Adaptive Camera Calibration via Control Theory</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                                        <span class="paper-comment">📝 18 pages</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Accurate camera intrinsics are fundamental to embodied perception systems, including autonomous robots, AR platforms, localization, 3D reconstruction, visual odometry, and manipulation. However, most systems rely on static offline calibration that assumes fixed camera parameters. In practice, intrinsics can deviate due to thermal effects, mechanical disturbances, zoom or focus changes, or imperfect factory calibration, degrading perception performance over time. This paper presents RACE, a framework for continuous online calibration of camera intrinsics from streaming visual observations. RACE updates intrinsic parameters through a Lyapunov-stable adaptive law that guarantees global exponential convergence and recovers the true parameters under known geometry, noise-free observations, and persistent excitation. Unlike conventional batch optimization based calibration, heuristic self-calibration, or learning-based approaches, RACE operates directly on streaming data without requiring training data, bundle adjustment, or finetuning. This work formulates online camera calibration as an adaptive estimation problem with rigorous stability and convergence guarantees. For practical real-world deployment, we integrate RACE with a Visual-SLAM (ORB-SLAM3), yielding a coupled system (RACE+VSLAM) whose stability is characterized through a small-gain input-output analysis. Extensive experiments in simulation and public benchmarks including EuRoC, TUM RGB-D, and EuRoC-Raw, demonstrates rapid convergence, robustness to intrinsic drift, and continuous real-time calibration. On EuRoC, coupled system reduces the median ATE by up to 23.58% under initial perturbations and 47.18% under mid-flight perturbations compared with the Baseline. These results highlight RACE's potential for long-term autonomous operation through continuous intrinsic adaptation without manual recalibration.</p>
+                    </details>
+                </div>
                 <div class="paper-card">
                     <div class="paper-header">
                         <a href="https://arxiv.org/abs/2611.13528v2" target="_blank" class="paper-title">GEMOR-GS: Global Extrinsic-calibration-refined Mapping and Online Relocalization for 3D Gaussian-Splatting SLAM</a>
@@ -1979,25 +1991,13 @@
                         <p>We present ViSTA-SLAM as a real-time monocular visual SLAM system that operates without requiring camera intrinsics, making it broadly applicable across diverse camera setups. At its core, the system employs a lightweight symmetric two-view association (STA) model as the frontend, which simultaneously estimates relative camera poses and regresses local pointmaps from only two RGB images. This design reduces model complexity significantly, the size of our frontend is only 35\% that of comparable state-of-the-art methods, while enhancing the quality of two-view constraints used in the pipeline. In the backend, we construct a specially designed Sim(3) pose graph that incorporates loop closures to address accumulated drift. Extensive experiments demonstrate that our approach achieves superior performance in both camera tracking and dense 3D reconstruction quality compared to current methods. Github repository: https://github.com/zhangganlin/vista-slam</p>
                     </details>
                 </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2601.02723v1" target="_blank" class="paper-title">Loop Closure using AnyLoc Visual Place Recognition in DPV-SLAM</a>
-                        <span class="paper-date">2026-01-06</span>
-                    </div>
-                                        <span class="paper-comment">📝 Accepted at IEEE/SICE International Symposium on System Integration(SII) 2026. 6 pages, 14 figures</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Loop closure is crucial for maintaining the accuracy and consistency of visual SLAM. We propose a method to improve loop closure performance in DPV-SLAM. Our approach integrates AnyLoc, a learning-based visual place recognition technique, as a replacement for the classical Bag of Visual Words (BoVW) loop detection method. In contrast to BoVW, which relies on handcrafted features, AnyLoc utilizes deep feature representations, enabling more robust image retrieval across diverse viewpoints and lighting conditions. Furthermore, we propose an adaptive mechanism that dynamically adjusts similarity threshold based on environmental conditions, removing the need for manual tuning. Experiments on both indoor and outdoor datasets demonstrate that our method significantly outperforms the original DPV-SLAM in terms of loop closure accuracy and robustness. The proposed method offers a practical and scalable solution for enhancing loop closure performance in modern SLAM systems.</p>
-                    </details>
-                </div>
             </div>
         </section>
 
         <footer class="footer">
             <p>👤 <strong>Hongkun Luo (罗宏昆)</strong> · <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent)">Academic Page</a> · <a href="https://github.com/luohongk" target="_blank" style="color:var(--accent)">GitHub</a></p>
             <p style="margin-top:8px">🤖 Generated automatically from <a href="https://arxiv.org" style="color:var(--accent)">arXiv</a> · <a href="https://github.com/luohongk/Embodied-AI-Daily" style="color:var(--accent)">GitHub Repo</a></p>
-            <p style="margin-top:4px">Last update: 2026-12-02 (Beijing Time)</p>
+            <p style="margin-top:4px">Last update: 2026-12-03 (Beijing Time)</p>
         </footer>
     </main>
 

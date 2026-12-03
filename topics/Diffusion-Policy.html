@@ -784,7 +784,7 @@
         <div class="sidebar-header">
             <h1><a href="../index.html" style="background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🚀 Embodied AI Daily</a></h1>
             <div class="update">by <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:500;">Hongkun Luo</a> (罗宏昆)</div>
-            <div class="update" style="margin-top:2px">Last update: 2026-12-02</div>
+            <div class="update" style="margin-top:2px">Last update: 2026-12-03</div>
         </div>
             <a href="Continuous-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#6366f1"></span>
@@ -1028,6 +1028,30 @@
                 <span class="topic-count">79 papers</span>
             </div>
             <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.02746v1" target="_blank" class="paper-title">CHORD: Rollout-Free Off-Policy Replay of the Denoising Chain for Sample-Efficient Diffusion-Policy Reinforcement Learning</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at AAAI 2027. 27 pages</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Diffusion Policy Policy Optimization (DPPO) treats the denoising chain as an inner MDP, but its on-policy updates discard every chain after one iteration. This is costly when environment interaction is scarce: on robomimic TRANSPORT with 10 parallel environments, DPPO collapses to 0.05 success. We introduce CHORD (Chain-Held Off-policy Replay for DPPO), which retains the last $H$ iterations of denoising-chain transitions, uses stored per-step log-probabilities as the behavior policy, re-baselines their advantages with the current critic, and stops updates at a KL threshold. CHORD adds no environment interaction or denoising-rollout value estimation. With one fixed configuration across four domains, it reaches 0.52 success on TRANSPORT, improves both scarce SQUARE cells, and raises mean Kitchen-COMPLETE performance at the scarcest budget from 2.02 to 4.00 of 4 subtasks; all three scarce robomimic cells replicate on pre-registered fresh seeds. The remaining completed comparisons show no statistically resolved difference, including dense locomotion. For an ideal importance-weighted estimator, the MSE bound has a roughly $1/H$ variance term and an $(H-1)^2$ squared-staleness term; its large-$H$ stationary approximation gives $H^\star \propto (Nδ)^{-1/3}$ in batch size $N$ and policy drift $δ$. This ordering is qualitatively supported by depth ablations and diagnostics. CHORD costs $1.24\times$ DPPO wall-clock on TRANSPORT while using identical environment data.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.02664v1" target="_blank" class="paper-title">Knowing When to Yield: An Anatomy of Runtime Failure Alarms for Chunked Diffusion Policies</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at AAAI 2027. 30 pages, including 20 pages of supplementary material</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Runtime failure alarms for generative robot policies are often evaluated separately from the decisions they support. We audit training-free alarms for frozen, chunked diffusion policies under duration-aware evaluation and downstream decision use. On early-terminating manipulation benchmarks, episode length alone achieves AUROC at least 0.997, and max-aggregated scores often sit near a length-preserving permutation null. We use this null as a diagnostic and evaluate eventual-outcome prediction among episodes still running at a fixed decision time, using landmarking from survival analysis. Across Push-T and robomimic Square and Can, the useful signal family depends on the evaluated regime. Strong Push-T shows limited discrimination at replan 8; strong Can has higher rollout-level coherence discrimination but weak replan-8 prediction, improving at later tested horizons. Retrospective selective deferral enriches retained success and can occur earlier than timeouts, without establishing realized fallback success. Alarm-triggered naive resampling changes success by +0.25 percentage points in 2,000 paired episodes (95% CI [-2.4,+2.9]), providing no statistically detectable benefit for the tested rule. The study separates retrospective discrimination, decision-time prediction, and downstream use.</p>
+                    </details>
+                </div>
                 <div class="paper-card">
                     <div class="paper-header">
                         <a href="https://arxiv.org/abs/2612.00926v1" target="_blank" class="paper-title">TickTac: Long-Context Tactile Diffusion Policy</a>
@@ -1955,37 +1979,13 @@
                         <p>Recent robot manipulation policies commonly predict continuous action chunks directly from observations, without explicitly modeling reusable structure in the action space. However, manipulation demonstrations often contain recurring short-horizon motion patterns that are shared across tasks. We introduce \textsc{RoboCode}, which learns these patterns through a shared soft-gated primitive action interface. Rather than assigning each action chunk to a single discrete code, \textsc{RoboCode} represents it as a soft composition of multiple learned primitives, providing a flexible intermediate representation of short-horizon actions. The primitive interface is learned from action chunks pooled across multiple tasks and then frozen while task-specific state encoders are trained to map current state inputs into the shared latent space. Experiments on five ManiSkill manipulation tasks address three questions. First, the learned primitive interface reconstructs action chunks with an average reconstruction MSE of 0.0187. Second, analysis of code activations reveals structured code reuse across tasks. Third, \textsc{RoboCode} achieves the highest or tied closed-loop success rate on all evaluated tasks, with an average success rate of 75.6%, compared with 68.8% for ACT and 41.6% for the larger Diffusion Policy baseline. These results suggest that soft-gated primitive codebooks provide an effective and interpretable intermediate action representation for robot manipulation.</p>
                     </details>
                 </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2610.31472v1" target="_blank" class="paper-title">VecTile: A Low-Cost Flexible Tactile Array for 3-DoF Force Sensing</a>
-                        <span class="paper-date">2026-10-22</span>
-                    </div>
-                                        <span class="paper-comment">📝 8 pages, 8 figures. Submitted to IEEE International Conference on Robotics and Automation (ICRA) 2027</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Tactile sensing provides robots with contact information difficult to obtain from vision alone. Shear force is particularly important for understanding tangential contact, guiding corrective motions, and maintaining grasp stability, yet flexible and low-cost tactile arrays often measure only normal force. We introduce VecTile, a low-cost, 6 mm thin, flexible tactile array capable of three-axis force sensing. VecTile combines a piezoresistive layer with passive silicone nubs that convert normal and shear forces into distinguishable pressure patterns. The sensor can be fabricated in-house without specialized equipment. The complete system costs less than 35 USD for a 4x4 array. We validate the sensing mechanism through finite element analysis and hardware experiments. In controlled single-taxel tests over 1-5 N normal force and up to 1.5 N shear force, VecTile achieves root-mean-square errors of 0.39 N and 0.16 N for normal and shear forces. A VecTile calibrated while flat retains accuracy when curved, while a five-minute manual calibration is sufficient for practical use. Two applications demonstrate its utility. First, shear readings are sensitive enough to stop a sharp scalpel from puncturing a balloon after contact. Second, the sensor substantially improves Diffusion Policy-guided power-plug insertion. All designs and code will be released upon paper acceptance. Project website: https://jiannnh.github.io/VecTile/.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2605.15705v2" target="_blank" class="paper-title">Feedback World Model Enables Precise Guidance of Diffusion Policy</a>
-                        <span class="paper-date">2026-10-21</span>
-                    </div>
-                                        <span class="paper-comment">📝 Accepted by NeurIPS 2026</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>World models aim to improve robotic decision making by predicting the consequences of actions. However, in practice, their predictions often become unreliable once the robot encounters states outside the training distribution, limiting their effectiveness at deployment. We observe that execution itself provides a natural but underutilized signal: after each action, the robot directly observes the true next state, revealing the mismatch between predicted and actual outcomes. Building on this insight, we propose feedback world model, an inference-time mechanism that closes the loop between prediction and observation at inference time. Instead of treating the world model as a static open-loop predictor, our method maintains a lightweight feedback state that is updated online to iteratively correct future predictions, compensating for model errors using real-time observations without additional training data or parameter updates. We show that this process can be interpreted as a latent-space observer and admits convergence guarantees under bounded, asymptotically convergent dynamics residuals and a stable feedback gain. We further introduce action-aware guidance to better translate corrected predictions into control by emphasizing action-controllable components while suppressing irrelevant variations. Experiments on LIBERO-Plus, Robomimic, and real-world manipulation tasks demonstrate that our method substantially improves both prediction accuracy and policy performance under distribution shift, reducing world model prediction error by up to 76.4%. The same feedback mechanism improves the predictions of the pretrained foundation model Fast-WAM-Joint without updating its parameters, demonstrating its plug-and-play applicability. These results show that incorporating real-time feedback at inference time provides a simple yet powerful alternative to static world modeling.</p>
-                    </details>
-                </div>
             </div>
         </section>
 
         <footer class="footer">
             <p>👤 <strong>Hongkun Luo (罗宏昆)</strong> · <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent)">Academic Page</a> · <a href="https://github.com/luohongk" target="_blank" style="color:var(--accent)">GitHub</a></p>
             <p style="margin-top:8px">🤖 Generated automatically from <a href="https://arxiv.org" style="color:var(--accent)">arXiv</a> · <a href="https://github.com/luohongk/Embodied-AI-Daily" style="color:var(--accent)">GitHub Repo</a></p>
-            <p style="margin-top:4px">Last update: 2026-12-02 (Beijing Time)</p>
+            <p style="margin-top:4px">Last update: 2026-12-03 (Beijing Time)</p>
         </footer>
     </main>
 
