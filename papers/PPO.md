@@ -2,7 +2,7 @@
 
 > **76 papers** fetched from arXiv for the keyword **PPO**.
 
-> Last update: 2026-12-03
+> Last update: 2026-12-04
 
 [← Back to README](../README.md)
 
