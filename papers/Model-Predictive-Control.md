@@ -2,7 +2,7 @@
 
 > **52 papers** fetched from arXiv for the keyword **Model Predictive Control**.
 
-> Last update: 2026-12-04
+> Last update: 2026-12-05
 
 [← Back to README](../README.md)
 

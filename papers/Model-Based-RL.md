@@ -2,7 +2,7 @@
 
 > **77 papers** fetched from arXiv for the keyword **Model-Based RL**.
 
-> Last update: 2026-12-04
+> Last update: 2026-12-05
 
 [← Back to README](../README.md)
 
