@@ -2,7 +2,7 @@
 
 > **80 papers** fetched from arXiv for the keyword **Feed Forward Reconstruction**.
 
-> Last update: 2026-12-05
+> Last update: 2026-12-06
 
 [← Back to README](../README.md)
 
