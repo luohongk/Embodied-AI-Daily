@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Predictive Control — Embodied AI Daily</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --accent: #6366f1;
+            --sidebar-width: 280px;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --surface: #1e293b;
+                --text: #e2e8f0;
+                --text-secondary: #94a3b8;
+                --border: #334155;
+                --shadow: 0 1px 3px rgba(0,0,0,.3);
+                --shadow-md: 0 4px 12px rgba(0,0,0,.4);
+            }
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 24px 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .sidebar-header {
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+        .sidebar-header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+        .sidebar-header h1 a { text-decoration: none; }
+        .sidebar-header .update {
+            font-size: .75rem;
+            color: var(--text-secondary);
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: .85rem;
+            transition: all .15s;
+        }
+        .nav-item:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+        .nav-item.active {
+            background: var(--bg);
+            color: var(--text);
+            font-weight: 600;
+        }
+        .nav-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .nav-label {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nav-count {
+            font-size: .72rem;
+            background: var(--bg);
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Main content */
+        .main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 40px 48px;
+            max-width: calc(100% - var(--sidebar-width));
+        }
+        .hero {
+            text-align: center;
+            padding: 40px 0 48px;
+        }
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .hero .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+        .author-line {
+            margin-top: 14px;
+            font-size: .88rem;
+            color: var(--text-secondary);
+        }
+        .author-line a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .author-line a:hover {
+            text-decoration: underline;
+        }
+        .author-sep {
+            color: var(--border);
+            margin: 0 8px;
+        }
+        .badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badges img {
+            height: 20px;
+        }
+
+        /* Topic directory grid (index page) */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .topic-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: var(--shadow);
+            transition: box-shadow .2s, transform .15s;
+        }
+        .topic-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .topic-card-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .topic-card-count {
+            font-size: .8rem;
+            color: var(--text-secondary);
+        }
+        .topic-card-go {
+            margin-top: 4px;
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Topic page header */
+        .topic-section {
+            margin-bottom: 48px;
+        }
+        .topic-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .topic-badge {
+            display: inline-block;
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: .85rem;
+            font-weight: 600;
+            letter-spacing: .01em;
+        }
+        .topic-count {
+            font-size: .82rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 18px;
+            font-size: .85rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+
+        /* Paper cards */
+        .paper-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .paper-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            box-shadow: var(--shadow);
+            transition: box-shadow .2s, transform .15s;
+        }
+        .paper-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .paper-title {
+            font-weight: 600;
+            font-size: .95rem;
+            color: var(--text);
+            text-decoration: none;
+            flex: 1;
+            min-width: 0;
+        }
+        .paper-title:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        .paper-date {
+            font-size: .78rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .paper-comment {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: .78rem;
+            color: var(--text-secondary);
+            background: var(--bg);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+        .paper-abstract {
+            margin-top: 10px;
+            font-size: .85rem;
+            color: var(--text-secondary);
+        }
+        .paper-abstract summary {
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--accent);
+            font-size: .82rem;
+            user-select: none;
+        }
+        .paper-abstract summary:hover {
+            text-decoration: underline;
+        }
+        .paper-abstract p {
+            margin-top: 8px;
+            line-height: 1.7;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        /* AI Summary */
+        .ai-summary {
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.07), rgba(168,85,247,0.07));
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+        .ai-label {
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--accent);
+            cursor: pointer;
+            user-select: none;
+            letter-spacing: .02em;
+        }
+        .ai-label:hover {
+            text-decoration: underline;
+        }
+        .ai-content {
+            font-size: .85rem;
+            color: var(--text);
+            line-height: 1.75;
+            margin-top: 10px;
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+        /* Rendered markdown inside AI summary */
+        .markdown-body h2 {
+            font-size: 1rem;
+            margin: 14px 0 6px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        .markdown-body h3 {
+            font-size: .9rem;
+            margin: 10px 0 4px;
+            color: var(--accent);
+        }
+        .markdown-body p { margin: 6px 0; }
+        .markdown-body ul, .markdown-body ol { margin: 6px 0 6px 20px; }
+        .markdown-body li { margin: 3px 0; }
+        .markdown-body strong { color: var(--text); }
+        .markdown-body code {
+            background: var(--bg);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: .82em;
+        }
+        .markdown-body pre {
+            background: var(--bg);
+            padding: 10px 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: .8em;
+        }
+        .markdown-body table {
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: .82em;
+        }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 4px 8px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: var(--text-secondary);
+            font-size: .82rem;
+            border-top: 1px solid var(--border);
+            margin-top: 20px;
+        }
+
+        /* Sponsor banner */
+        .sponsor {
+            margin: 0 auto 8px;
+            max-width: 640px;
+            background: linear-gradient(135deg, rgba(16,185,129,0.10), rgba(99,102,241,0.10));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            text-align: center;
+        }
+        .sponsor-title {
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .sponsor-desc {
+            font-size: .82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .sponsor details { margin-top: 4px; }
+        .sponsor summary {
+            cursor: pointer;
+            display: inline-block;
+            background: #07c160;
+            color: #fff;
+            font-size: .82rem;
+            font-weight: 600;
+            padding: 7px 18px;
+            border-radius: 20px;
+            user-select: none;
+            list-style: none;
+        }
+        .sponsor summary::-webkit-details-marker { display: none; }
+        .sponsor summary:hover { opacity: .9; }
+        .sponsor-qr {
+            margin-top: 14px;
+        }
+        .sponsor-qr img {
+            width: 220px;
+            max-width: 80%;
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Mobile top bar */
+        .mobile-bar {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 52px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            z-index: 200;
+            padding: 0 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .mobile-bar .mobile-title {
+            font-weight: 700;
+            font-size: .95rem;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text);
+            padding: 4px 8px;
+            border-radius: 6px;
+            line-height: 1;
+            transition: background .15s;
+        }
+        .menu-toggle:hover {
+            background: var(--bg);
+        }
+
+        /* Mobile nav overlay */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 52px; left: 0; right: 0; bottom: 0;
+            background: var(--surface);
+            z-index: 199;
+            overflow-y: auto;
+            padding: 8px 16px 24px;
+            flex-direction: column;
+        }
+        .mobile-nav-overlay.open {
+            display: flex;
+        }
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 4px;
+            font-weight: 600;
+            font-size: .85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+        .mobile-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: .88rem;
+            border-bottom: 1px solid var(--border);
+            transition: background .1s;
+        }
+        .mobile-nav-item:active {
+            background: var(--bg);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .mobile-bar {
+                display: flex;
+            }
+            .main {
+                margin-left: 0;
+                max-width: 100%;
+                padding: 68px 16px 20px;
+            }
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+            .hero {
+                padding: 20px 0 32px;
+            }
+            .paper-header {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+    </style>
+    <!-- MathJax for rendering LaTeX math in AI summaries -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+    <!-- Mobile top bar -->
+    <div class="mobile-bar">
+        <span class="mobile-title">🚀 Embodied AI Daily</span>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+    </div>
+
+    <!-- Mobile nav overlay -->
+    <div class="mobile-nav-overlay" id="mobileNav">
+        <div class="mobile-nav-header">
+            <span>Topics</span>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Close menu">✕</button>
+        </div>
+                <a href="Continuous-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Continuous Learning</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Feed-Forward-Reconstruction.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Feed Forward Reconstruction</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Vision-and-Language-Navigation.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Vision and Language Navigation</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Vision-Language-Action.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Vision Language Action</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="World-Model.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ec4899"></span>
+                    <span class="nav-label">World Model</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="3D-Foundation-Model.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f43f5e"></span>
+                    <span class="nav-label">3D Foundation Model</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="LLM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ef4444"></span>
+                    <span class="nav-label">LLM</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="VLM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f97316"></span>
+                    <span class="nav-label">VLM</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="World-Action-Model.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f59e0b"></span>
+                    <span class="nav-label">World Action Model</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Gaussian-Splatting.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#84cc16"></span>
+                    <span class="nav-label">Gaussian Splatting</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Visual-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#22c55e"></span>
+                    <span class="nav-label">Visual SLAM</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Visual-Inertial-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#10b981"></span>
+                    <span class="nav-label">Visual Inertial SLAM</span>
+                    <span class="nav-count">78</span>
+                </a>
+                <a href="Visual-Inertial-Odometry.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#14b8a6"></span>
+                    <span class="nav-label">Visual Inertial Odometry</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Lidar-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#06b6d4"></span>
+                    <span class="nav-label">Lidar SLAM</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="LiDAR-Odometry.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#0ea5e9"></span>
+                    <span class="nav-label">LiDAR Odometry</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="GNSS.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#3b82f6"></span>
+                    <span class="nav-label">GNSS</span>
+                    <span class="nav-count">39</span>
+                </a>
+                <a href="Graph-Optimization.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Graph Optimization</span>
+                    <span class="nav-count">74</span>
+                </a>
+                <a href="Dynamic-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Dynamic SLAM</span>
+                    <span class="nav-count">51</span>
+                </a>
+                <a href="Semantic-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Semantic SLAM</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Gaussian-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Gaussian SLAM</span>
+                    <span class="nav-count">34</span>
+                </a>
+                <a href="Autonomous-Driving.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Autonomous Driving</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Kalman-Filter.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Kalman Filter</span>
+                    <span class="nav-count">51</span>
+                </a>
+                <a href="Loop-Closure-Detection.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Loop Closure Detection</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Visual-Place-Recognition.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Visual Place Recognition</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ec4899"></span>
+                    <span class="nav-label">Deep Learning</span>
+                    <span class="nav-count">61</span>
+                </a>
+                <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f43f5e"></span>
+                    <span class="nav-label">Reinforcement Learning</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ef4444"></span>
+                    <span class="nav-label">PPO</span>
+                    <span class="nav-count">76</span>
+                </a>
+                <a href="Hierarchical-Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f97316"></span>
+                    <span class="nav-label">Hierarchical Reinforcement Learning</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Model-Based-RL.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f59e0b"></span>
+                    <span class="nav-label">Model-Based RL</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Imitation-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#84cc16"></span>
+                    <span class="nav-label">Imitation Learning</span>
+                    <span class="nav-count">78</span>
+                </a>
+                <a href="Behavior-Cloning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#22c55e"></span>
+                    <span class="nav-label">Behavior Cloning</span>
+                    <span class="nav-count">78</span>
+                </a>
+                <a href="Diffusion-Policy.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#10b981"></span>
+                    <span class="nav-label">Diffusion Policy</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Model-Predictive-Control.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#14b8a6"></span>
+                    <span class="nav-label">Model Predictive Control</span>
+                    <span class="nav-count">52</span>
+                </a>
+                <a href="Whole-Body-Control.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#06b6d4"></span>
+                    <span class="nav-label">Whole-Body Control</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Motion-Planning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#0ea5e9"></span>
+                    <span class="nav-label">Motion Planning</span>
+                    <span class="nav-count">76</span>
+                </a>
+                <a href="Path-Planning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#3b82f6"></span>
+                    <span class="nav-label">Path Planning</span>
+                    <span class="nav-count">73</span>
+                </a>
+                <a href="Multimodal-Fusion.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Multimodal Fusion</span>
+                    <span class="nav-count">76</span>
+                </a>
+                <a href="Scene-Understanding.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Scene Understanding</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Domain-Randomization.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Domain Randomization</span>
+                    <span class="nav-count">74</span>
+                </a>
+                <a href="Bipedal-Locomotion.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Bipedal Locomotion</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Dexterous-Manipulation.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Dexterous Manipulation</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Mobile-Manipulation.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Mobile Manipulation</span>
+                    <span class="nav-count">80</span>
+                </a>
+    </div>
+
+    <!-- Desktop sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1><a href="../index.html" style="background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🚀 Embodied AI Daily</a></h1>
+            <div class="update">by <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:500;">Hongkun Luo</a> (罗宏昆)</div>
+            <div class="update" style="margin-top:2px">Last update: 2026-12-06</div>
+        </div>
+            <a href="Continuous-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Continuous Learning</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Feed-Forward-Reconstruction.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Feed Forward Reconstruction</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Vision-and-Language-Navigation.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Vision and Language Navigation</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Vision-Language-Action.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Vision Language Action</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="World-Model.html" class="nav-item">
+                <span class="nav-dot" style="background:#ec4899"></span>
+                <span class="nav-label">World Model</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="3D-Foundation-Model.html" class="nav-item">
+                <span class="nav-dot" style="background:#f43f5e"></span>
+                <span class="nav-label">3D Foundation Model</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="LLM.html" class="nav-item">
+                <span class="nav-dot" style="background:#ef4444"></span>
+                <span class="nav-label">LLM</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="VLM.html" class="nav-item">
+                <span class="nav-dot" style="background:#f97316"></span>
+                <span class="nav-label">VLM</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="World-Action-Model.html" class="nav-item">
+                <span class="nav-dot" style="background:#f59e0b"></span>
+                <span class="nav-label">World Action Model</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Gaussian-Splatting.html" class="nav-item">
+                <span class="nav-dot" style="background:#84cc16"></span>
+                <span class="nav-label">Gaussian Splatting</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Visual-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#22c55e"></span>
+                <span class="nav-label">Visual SLAM</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Visual-Inertial-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#10b981"></span>
+                <span class="nav-label">Visual Inertial SLAM</span>
+                <span class="nav-count">78</span>
+            </a>
+            <a href="Visual-Inertial-Odometry.html" class="nav-item">
+                <span class="nav-dot" style="background:#14b8a6"></span>
+                <span class="nav-label">Visual Inertial Odometry</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Lidar-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#06b6d4"></span>
+                <span class="nav-label">Lidar SLAM</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="LiDAR-Odometry.html" class="nav-item">
+                <span class="nav-dot" style="background:#0ea5e9"></span>
+                <span class="nav-label">LiDAR Odometry</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="GNSS.html" class="nav-item">
+                <span class="nav-dot" style="background:#3b82f6"></span>
+                <span class="nav-label">GNSS</span>
+                <span class="nav-count">39</span>
+            </a>
+            <a href="Graph-Optimization.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Graph Optimization</span>
+                <span class="nav-count">74</span>
+            </a>
+            <a href="Dynamic-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Dynamic SLAM</span>
+                <span class="nav-count">51</span>
+            </a>
+            <a href="Semantic-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Semantic SLAM</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Gaussian-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Gaussian SLAM</span>
+                <span class="nav-count">34</span>
+            </a>
+            <a href="Autonomous-Driving.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Autonomous Driving</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Kalman-Filter.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Kalman Filter</span>
+                <span class="nav-count">51</span>
+            </a>
+            <a href="Loop-Closure-Detection.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Loop Closure Detection</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Visual-Place-Recognition.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Visual Place Recognition</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Deep-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#ec4899"></span>
+                <span class="nav-label">Deep Learning</span>
+                <span class="nav-count">61</span>
+            </a>
+            <a href="Reinforcement-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#f43f5e"></span>
+                <span class="nav-label">Reinforcement Learning</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="PPO.html" class="nav-item">
+                <span class="nav-dot" style="background:#ef4444"></span>
+                <span class="nav-label">PPO</span>
+                <span class="nav-count">76</span>
+            </a>
+            <a href="Hierarchical-Reinforcement-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#f97316"></span>
+                <span class="nav-label">Hierarchical Reinforcement Learning</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Model-Based-RL.html" class="nav-item">
+                <span class="nav-dot" style="background:#f59e0b"></span>
+                <span class="nav-label">Model-Based RL</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Imitation-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#84cc16"></span>
+                <span class="nav-label">Imitation Learning</span>
+                <span class="nav-count">78</span>
+            </a>
+            <a href="Behavior-Cloning.html" class="nav-item">
+                <span class="nav-dot" style="background:#22c55e"></span>
+                <span class="nav-label">Behavior Cloning</span>
+                <span class="nav-count">78</span>
+            </a>
+            <a href="Diffusion-Policy.html" class="nav-item">
+                <span class="nav-dot" style="background:#10b981"></span>
+                <span class="nav-label">Diffusion Policy</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Model-Predictive-Control.html" class="nav-item active">
+                <span class="nav-dot" style="background:#14b8a6"></span>
+                <span class="nav-label">Model Predictive Control</span>
+                <span class="nav-count">52</span>
+            </a>
+            <a href="Whole-Body-Control.html" class="nav-item">
+                <span class="nav-dot" style="background:#06b6d4"></span>
+                <span class="nav-label">Whole-Body Control</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Motion-Planning.html" class="nav-item">
+                <span class="nav-dot" style="background:#0ea5e9"></span>
+                <span class="nav-label">Motion Planning</span>
+                <span class="nav-count">76</span>
+            </a>
+            <a href="Path-Planning.html" class="nav-item">
+                <span class="nav-dot" style="background:#3b82f6"></span>
+                <span class="nav-label">Path Planning</span>
+                <span class="nav-count">73</span>
+            </a>
+            <a href="Multimodal-Fusion.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Multimodal Fusion</span>
+                <span class="nav-count">76</span>
+            </a>
+            <a href="Scene-Understanding.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Scene Understanding</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Domain-Randomization.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Domain Randomization</span>
+                <span class="nav-count">74</span>
+            </a>
+            <a href="Bipedal-Locomotion.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Bipedal Locomotion</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Dexterous-Manipulation.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Dexterous Manipulation</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Mobile-Manipulation.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Mobile Manipulation</span>
+                <span class="nav-count">80</span>
+            </a>
+    </nav>
+
+    <main class="main">
+        <a href="../index.html" class="back-link">← 返回汇总 / Back to all topics</a>
+        <section class="hero" style="padding:20px 0 24px">
+            <div class="sponsor">
+                <div class="sponsor-title">☕ 支持本项目 · Support this project</div>
+                <div class="sponsor-desc">
+                    每篇论文的 AI 深度总结都会调用大量 DeepSeek API（需付费）。<br>
+                    如果这个项目对你有帮助，欢迎请作者喝杯咖啡，支持服务器与 API 开销 🙏
+                </div>
+                <details>
+                    <summary>💚 微信赞助 / Sponsor via WeChat Pay</summary>
+                    <div class="sponsor-qr" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+                        <div style="text-align:center;">
+                            <img src="../images/qr_code.png" alt="QR Code" style="max-width:180px;">
+                            <div style="font-size:13px;color:#888;">🔗 二维码</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <img src="../images/wechat_pay.jpg" alt="WeChat Pay QR code" style="max-width:180px;">
+                            <div style="font-size:13px;color:#888;">💚 微信赞助</div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+        <section class="topic-section">
+            <div class="topic-header">
+                <span class="topic-badge" style="background:#14b8a6">Model Predictive Control</span>
+                <span class="topic-count">52 papers</span>
+            </div>
+            <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.06306v1" target="_blank" class="paper-title">DexNDF: Object-Aware Geometric Dexterous Hand Priors</a>
+                        <span class="paper-date">2026-12-03</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Learning dexterous manipulation priors requires modeling object-dependent robot-hand configuration spaces from sparse demonstrations. We introduce DexNDF, a cross-embodiment, object-aware geometric neural distance field. We represent revolute joints on a product of circles via our TorusHand. Through embodiment-specific embeddings, object-aware grasp pooling, and negative sampling, we learn a shared conditional field, which is formulated as an energy-based model, that connects distance-field gradients to the Riemannian score, yielding a score direction supervision alongside distance regression. Our novel stochastic tempered geodesic projection unifies denoising and sampling. To zero-shot generalize to unseen hands, we train only a lightweight adapter using kinematic correspondences, requiring no target-hand interaction data. Over six training embodiments and one unseen hand, we demonstrate improved denoising and manipulation performance across pose denoising, pose generation, dexterous grasping, RL-based imitation learning, and model predictive control.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.06188v1" target="_blank" class="paper-title">Autonomous navigation of interconnected tethered drones in a partially known environment with obstacles</a>
+                        <span class="paper-date">2026-12-03</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Systems of tethered multicopters are multi-copter drones connected one to the other by an electric tether providing energy and communication. They are capturing the interest of researchers and industry due to their versatility and prolonged flight time. The tether enables continuous power supply from ground and fast, reliable, all-to-all communication. Nevertheless, it couples the vehicles, introducing range limitations and challenging control and navigation problems, in particular in presence of obstacles that are not fully known a-priori. To solve these challenges, a new approach based on a combination of off-line and real-time optimization is proposed. An off-line mission planning method is used to find optimal configurations for these peculiar systems in the nominal environment, guaranteeing safety with regards to the presence of the tether and obstacles. Furthermore, an on-line, real-time, reactive tracking algorithm based on Model Predictive Control is presented to bring the system to the aforementioned optimal configuration, coping with the presence of unexpected static obstacles. Such procedure also ensures collision avoidance, both for the vehicles and for the tether connecting them. The mentioned contributions are validated through simulation with realistic models of the drones and tethers.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.12440v2" target="_blank" class="paper-title">Generative Neural Retargeting for Human-to-Robot Dexterous Manipulation</a>
+                        <span class="paper-date">2026-12-03</span>
+                    </div>
+                                        <span class="paper-comment">📝 Webpage: https://yy-gx.github.io/GNR. Co-led by Dechen Gao and Yue Yang</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Human demonstrations are a scalable data source for learning dexterous manipulation, but the embodiment gap prevents human motion from being executed directly on robots. Inverse kinematics (IK) retargets human motion to robots efficiently but ignores dynamics, often producing infeasible motions. Reinforcement learning (RL) and sampling-based model predictive control (MPC) are commonly employed to yield dynamically feasible motions, but both are sample-inefficient and sensitive to hyperparameters. RL suffers from costly and unstable training and tedious reward engineering; MPC avoids policy optimization, yet retargets each trajectory in isolation, and solving one does not make the next easier. Sampling cost grows rapidly with dataset size and task difficulty. We hypothesize that dynamically feasible trajectories concentrate near a low-dimensional manifold shared across demonstrations, so that retargeting can be reduced to sampling from that manifold, conditioned on human motion, rather than solving a fresh optimization problem for every demonstration. We propose Generative Neural Retargeting (GNR), which uses a flow matching model to sample feasible trajectories. GNR outperforms MPC with only 8.5% of the samples required by MPC, achieving a success rate of 56.10% compared to 28.13% for MPC. GNR can be used for scalable and efficient retargeting of large-scale, long-horizon, and millimeter-precision human demonstrations: by applying GNR within a real-to-sim data engine, we produce a dexterous manipulation dataset spanning $223$k demonstrations and $3.3$k object geometries. Using GNR-generated data, we train visuomotor policies and demonstrate successful zero-shot sim-to-real transfer.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2607.05883v2" target="_blank" class="paper-title">DexTele: A Dual-Arm Dexterous Teleoperation System Based on Motion Retargeting and Adaptive Force Control</a>
+                        <span class="paper-date">2026-12-03</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted to the 2026 IEEE International Conference on Robotics and Automation (ICRA), Vienna, Austria</span>
+                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：解决双臂灵巧遥操作中跨平台运动重定向精度不足与抓取交互缺乏柔顺性的问题。  &#10;🛠 **方法**：提出DexTele系统，包含基于视觉的运动重定向模块（运动图编码器+隐空间优化）和自适应抓取模块（视觉语言模型VLM+模型预测控制MPC）。  &#10;✨ **主要贡献**：实现了跨机器人平台的精确运动重定向与目标物体的柔顺抓取，并通过实验验证了系统在多平台上的泛化能力。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>In dual-arm dexterous teleoperation, cross-platform generalization of motion retargeting and interactivity of grasping are crucial. However, the heterogeneity of robotic architectures and the wide variety of grasping objects pose significant challenges to achieving precise motion retargeting and compliant grasping in dual-arm dexterous teleoperation. To address these challenges, a dual-arm dexterous teleoperation system (DexTele) is proposed based on motion retargeting and adaptive force control. First, a vision-based motion retargeting module is designed to generate preliminary robot motions from human images. In this module, a motion-graph encoder and latent optimization are proposed for precise and convenient cross-platform motion retargeting. Second, an adaptive grasping module is designed to achieve compliant grasping. This module combines a vision-language model (VLM) with model predictive control (MPC), allowing the system to predict the required grasping force for a target object and perform gradient-based online optimization. Finally, extensive experiments demonstrate that the DexTele achieves precise motion retargeting and compliant grasping with generalization across multiple robot platforms.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.04583v1" target="_blank" class="paper-title">Deeper in the Tropics: Transferable Neural Scheduling on Switched Max-Plus Models</a>
+                        <span class="paper-date">2026-12-02</span>
+                    </div>
+                                        <span class="paper-comment">📝 20 pages</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Discrete event systems governed by synchronization and delays are linear in the max-plus algebra, and switched max-plus linear once resource conflicts are resolved. Prior work used this recursion as a reinforcement learning (RL) environment for repetitive job shops with due-date tracking. Its linear dispatching policy beat classical rules, but it trailed a one-round model-predictive controller (MPC-1+) by 13-37% on larger shops unless it sampled and evaluated a hundred schedules per round at decision time. We ask whether a richer policy removes the need for this search. In the same Giffler-Thompson scheme, a neural network with 19 features replaces the linear score, which used 7. A second network learns state-dependent release dates. Both are trained jointly with a PPO update adapted to this hybrid action. Features are normalized per period and scores are computed per operation, so one network runs on shops of any size. We test six settings, from 3x3 to 10x5 shops with exact and noisy durations. With no test-time search, the greedy policy has a lower mean cost than MPC-1+ in all six, by 6.0-52.3%, and decides 37-91 times faster. It also beats the earlier search-augmented controller in four settings. On two shops, the learned release dates beat the best constant offset by 8-15%. Policies also transfer to larger shops. A policy trained on 20x10 shops and run zero-shot on 50x20 shops reaches a cost ratio of 0.31 against the best tuned rule, and beats that rule on all 40 test instances.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2508.12681v4" target="_blank" class="paper-title">Adaptive Model-Predictive Control of a Soft Continuum Robot Using a Physics-Informed Neural Network Based on Cosserat Rod Theory</a>
+                        <span class="paper-date">2026-12-02</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted for publication in IEEE Transactions on Robotics, 20 pages, 14 figures</span>
+                                        <details class="ai-summary" data-lazy="1" data-md="好的，作为一名人工智能研究与学术论文分析专家，我将严格按照您的要求，对这篇论文进行详细的中文解读。&#10;&#10;---&#10;&#10;## 0. 概览（Concise Summary）&#10;&#10;- **主题（Topic）**：软体连续体机器人（SCR）的动态建模与控制。&#10;- **问题（Problem）**：现有基于物理的动态模型（如Cosserat杆模型）计算成本极高，无法用于实时控制；而纯数据驱动方法缺乏适应性，且无法重构机器人完整形状。&#10;- **方法（Method）**：提出一个基于域解耦物理信息神经网络（DD-PINN）的非线性模型预测控制（MPC）框架。该DD-PINN作为动态Cosserat杆模型的快速替代模型（加速比高达44,000倍），并集成到无迹卡尔曼滤波器（UKF）中进行状态和参数估计，最终实现实时非线性MPC。&#10;- **创新（Innovation）**：&#10;    1.  首次将无形状假设的动态Cosserat杆模型用于软体连续体机器人的实时闭环MPC。&#10;    2.  提出了一个可在线自适应弯曲刚度的DD-PINN替代模型，能够预测整个机器人的状态（72维状态空间）。&#10;    3.  将DD-PINN与UKF结合，实现了对内部状态和模型参数的在线估计。&#10;- **意义（Significance）**：解决了软体机器人动态控制中“高精度物理模型”与“实时性”之间的矛盾，为软体机器人在需要快速、精确、全身形状控制的应用（如微创手术、动态仿生运动）中开辟了新道路。&#10;- **一句话总结**：本文通过一个加速44,000倍的物理信息神经网络替代了复杂的Cosserat杆模型，首次实现了软体连续体机器人的实时、自适应、非线性模型预测动态控制。&#10;&#10;## 1. 研究动机（Motivation）&#10;&#10;软体连续体机器人（SCR）因其柔顺性、适应性和安全性，在微创手术、工业检测等领域具有巨大潜力。然而，其控制面临两大核心挑战：&#10;&#10;1.  **建模与计算的矛盾**：精确描述SCR动态行为需要复杂的物理模型，如基于Cosserat杆理论的偏微分方程（PDE）。这些模型虽然精度高，但计算极其耗时，无法满足实时控制（如模型预测控制MPC）的需求。现有的一些简化模型（如常曲率模型）虽然计算快，但在动态或外力作用下精度不足。&#10;2.  **数据驱动方法的局限性**：基于数据驱动的方法（如Koopman算子、神经网络）虽然推理速度快，但泛化能力差，通常需要大量真实实验数据进行训练，且当系统动力学发生变化（如材料老化、负载变化）时，需要重新训练。此外，许多方法无法重构机器人的完整形状，限制了其在需要全身避障或环境交互场景中的应用。&#10;&#10;因此，**核心研究动机是：如何将高精度的物理模型（Cosserat杆模型）与高效的计算能力结合起来，实现一个既能保证精度、又能实时运行、且具备自适应能力的SCR动态控制器。**&#10;&#10;## 2. 创新点（Innovation）&#10;&#10;本文的主要创新点可以总结为以下四点：&#10;&#10;1.  **C1: 新型动态Cosserat杆模型离散化方法**：提出了一种基于配置法（collocation method）的空间离散化方案，而非传统的单点打靶法（single-shooting）。这种方法无需对机器人形状做任何先验假设（如常应变），并能通过符号计算（CAS）导出封闭形式的显式状态空间模型及其雅可比矩阵，为后续的PINN训练和高效仿真奠定了基础。&#10;2.  **C2: 自适应域解耦物理信息神经网络（DD-PINN）替代模型**：首次将DD-PINN作为动态Cosserat杆模型的替代模型。该DD-PINN不仅实现了高达44,000倍的加速，而且能够预测完整的机器人状态（72维，包括应变和速度），并**在线更新模型参数（弯曲刚度）**，使其能够适应真实机器人的变化。这是目前用于控制的物理信息神经网络（PINC）中最大的状态空间模型。&#10;3.  **C3: 基于DD-PINN的无迹卡尔曼滤波器（UKF）**：设计了一个UKF，利用DD-PINN作为状态转移模型，仅通过末端执行器的位置测量，就能估计出机器人的全部内部状态（如内力、力矩、速度）以及**在线估计弯曲刚度**。这使得控制器能够自适应地补偿模型误差。&#10;4.  **C4: 实时非线性模型预测形状控制（NEMPC）**：首次将代表Cosserat杆模型的DD-PINN集成到非线性进化MPC（NEMPC）框架中，实现了对SCR的实时（70 Hz）动态形状控制。该控制器在仿真和真实实验中均表现出高精度（末端位置误差&lt;3 mm）和动态性能（加速度达3.55 m/s²）。&#10;&#10;## 3. 主要内容（Main Content）【重点】&#10;&#10;### 3.1 设计架构与方法&#10;&#10;本文提出一个完整的控制与估计框架，其核心架构如图1所示，包含三个主要部分：&#10;&#10;1.  **离线训练阶段**：首先，基于Cosserat杆理论建立一个高保真的动态模型（Sec. IV）。然后，使用该模型生成的数据（而非真实实验数据）来训练一个DD-PINN（Sec. V），使其成为一个快速、准确的替代模型。&#10;2.  **在线状态估计阶段**：在真实机器人运行时，一个基于DD-PINN的UKF（Sec. VI-A）接收末端执行器的位置测量（来自动捕系统MoCap），估计出机器人的全部状态（72维）和一个模型参数（弯曲刚度）。&#10;3.  **在线控制阶段**：一个非线性进化MPC（NEMPC）控制器（Sec. VI-B）接收来自UKF的估计状态和参考轨迹，利用DD-PINN进行快速多步预测，计算出最优的输入压力，发送给底层压力控制器，从而驱动软体机器人。&#10;&#10;### 3.2 关键算法与数学推导&#10;&#10;**1. Cosserat杆模型（局部框架公式）**&#10;&#10;- **状态定义**：机器人状态由12维场变量 $x(s,t) \in \mathbb{R}^{12}$ 描述，包括局部速度 $x_1 = \hat{\eta} = [\hat{q}^T, \hat{\omega}^T]^T$ 和内部力/力矩 $x_2 = C^{-1}\epsilon$，其中 $\epsilon = \hat{\xi} - \hat{\xi}_0$ 是相对应变，$C$ 是柔度矩阵。&#10;- **本构方程（Kelvin-Voigt）**：&#10;  $$ \begin{pmatrix} \hat{n} \\ \hat{m} \end{pmatrix} = x_2 + D_\tau \frac{\partial}{\partial t} x_2 $$&#10;  其中 $D_\tau$ 是阻尼矩阵。&#10;- **运动方程（平衡方程）**：&#10;  $$ \frac{\partial}{\partial s} \left( x_2 + D_\tau \frac{\partial}{\partial t} x_2 \right) - [C x_2 + \hat{\xi}_0]^\prec \left( x_2 + D_\tau \frac{\partial}{\partial t} x_2 \right) = M \frac{\partial}{\partial t} x_1 - x_1^\prec M x_1 - \hat{\zeta}_{ext} $$&#10;- **相容性方程**：&#10;  $$ \frac{\partial}{\partial s} x_1 = C \frac{\partial}{\partial t} x_2 - \hat{\xi}_0^\prec x_1 + x_1^\prec C x_2 $$&#10;&#10;**2. 空间离散化：配置法**&#10;&#10;- 将连续的PDE转化为一组离散的非线性代数方程。核心是使用**隐式中点法**（implicit midpoint rule）近似空间积分。&#10;- 对于节点 $i$ 和 $i+1$，得到连续性约束 $c_{eq,i} = 0$。&#10;- 对于气动执行器末端引入的阶跃力，通过引入额外的状态变量和传输条件 $c_{tc,ip} = 0$ 来处理。&#10;- 重力载荷通过算法1（Algorithm 1）在更细的网格上进行积分，以提高精度。&#10;&#10;**3. 显式状态空间模型**&#10;&#10;- 通过符号计算，将隐式模型 $c_{eq}(x, \frac{\partial}{\partial t} x, u, \theta_{cr}) = 0$ 转化为显式形式：&#10;  $$ \frac{\partial}{\partial t} x = f(x, u, \theta_{cr}) $$&#10;- 具体地，通过求解 $\tilde{A}(x, \theta_{cr}) \frac{\partial}{\partial t} x + \tilde{f}(x, u, \theta_{cr}) = 0$ 得到：&#10;  $$ \frac{\partial}{\partial t} x = -(\tilde{A}(x, \theta_{cr}))^{-1} \tilde{f}(x, u, \theta_{cr}) = f(x, u, \theta_{cr}) $$&#10;&#10;**4. 域解耦物理信息神经网络（DD-PINN）**&#10;&#10;- DD-PINN使用时间相关的**基函数**（ansatz functions）$a$ 来预测未来状态 $\hat{x}$：&#10;  $$ \hat{x}(t_s) = f_{PINN}(t_s, x_0, u_0) = x_0 + a(\alpha(x_0, u_0), t_s) $$&#10;  其中 $\alpha$ 是神经网络的输出，它参数化了基函数 $a$。这种方法比直接预测状态更稳定、训练更快。&#10;&#10;**5. 无迹卡尔曼滤波器（UKF）**&#10;&#10;- UKF使用DD-PINN作为状态转移模型 $f_{PINN}$，从末端执行器位置 $y_{pos}$ 的测量中估计状态 $x$ 和弯曲刚度参数 $c_b$。&#10;- 标准UKF算法，包含预测和更新步骤，利用DD-PINN的快速推理能力实现实时运行。&#10;&#10;**6. 非线性进化模型预测控制（NEMPC）**&#10;&#10;- NEMPC是一种基于进化算法的MPC，无需计算模型梯度，适合与DD-PINN这种非可微或难以求导的模型结合。&#10;- 在每个时间步，NEMPC求解一个优化问题，找到最优控制序列 $u^*$，使得在预测时域内，DD-PINN预测的状态轨迹 $\hat{x}$ 与参考轨迹 $x_{ref}$ 的误差最小。&#10;&#10;### 3.3 模型、训练与数据集&#10;&#10;- **物理模型**：基于Cosserat杆理论的动态模型，包含72个状态（12个状态/节点 × 6个节点）。模型参数（如弯曲刚度、阻尼）通过实验数据识别（Sec. IV-I）。&#10;- **DD-PINN模型**：一个前馈神经网络，输入为当前状态 $x_0$ 和控制输入 $u_0$，输出为基函数参数 $\alpha$。网络结构未明确说明，但提到使用了“任意数量的隐藏节点”。&#10;- **训练数据**：DD-PINN的训练数据**完全由Cosserat物理模型仿真生成**，而非真实实验数据。这避免了昂贵且耗时的真实数据采集。仅需约10秒的真实实验数据用于模型参数识别。&#10;- **训练**：损失函数是物理模型残差，即DD-PINN的预测与物理模型仿真结果之间的差异。这使得DD-PINN能够学习物理模型的动态，并具备良好的泛化能力。&#10;&#10;### 3.4 实验设置与结果&#10;&#10;- **实验平台**：一个三腔室气动软体执行器（图3），通过动捕系统（MoCap）测量末端位置，力/力矩传感器测量基座力。&#10;- **对比方法**：与线性化模型（Experiment 1）和基于Koopman算子的控制器（Experiment 3）进行了对比。&#10;- **实验结果**：&#10;    - **Experiment 1**：验证了非线性Cosserat模型的必要性。线性模型仅在微小变形（&lt;10 mm）时有效，在大变形下误差呈超线性增长（图4）。&#10;    - **Experiment 2**：验证了DD-PINN替代模型的精度。DD-PINN能够以极高的精度（加速44,000倍）复现Cosserat模型的动态行为。&#10;    - **Experiment 3**：在仿真中验证了MPC的性能。所提出的NEMPC能够精确跟踪动态轨迹和设定点，末端位置误差低于3 mm（执行器长度的2.3%），性能优于Koopman控制器。&#10;    - **Experiment 4**：在真实机器人上验证了控制性能。控制器在真实实验中达到了与仿真相似的精度，并实现了高达3.55 m/s²的加速度。&#10;&#10;### 3.5 技术细节&#10;&#10;- **实时性**：NEMPC在GPU上以70 Hz的频率运行。&#10;- **自适应**：UKF在线估计弯曲刚度，使控制器能适应材料变化或模型误差。&#10;- **状态空间大小**：72维状态，是同类工作中最大的。&#10;- **符号计算**：使用计算机代数系统（CAS）推导显式状态空间模型和雅可比矩阵，提高了数值计算的效率和精度。&#10;- **重力雅可比**：对于重力项，利用李群理论（Lie group）解析推导了其雅可比矩阵（公式26），避免了符号计算带来的巨大表达式。&#10;&#10;## 4. 意义与影响（Significance and Impact）&#10;&#10;- **解决了什么问题**：&#10;    - 解决了软体机器人动态控制中长期存在的“高精度物理模型”与“实时计算”之间的矛盾。&#10;    - 提出了一种新的范式：利用物理模型生成数据训练神经网络，再将该神经网络用于实时控制，兼具物理模型的泛化能力和数据驱动方法的计算效率。&#10;    - 实现了对软体机器人全身形状的实时估计与控制，这对于需要精确避障和环境交互的应用至关重要。&#10;&#10;- **对未来研究/应用的影响**：&#10;    - 为软体机器人的动态控制提供了一个强大且实用的新框架，有望推动其在微创手术、动态仿生机器人、工业检测等领域的应用。&#10;    - 提出的DD-PINN+UKF+MPC架构可以推广到其他由PDE描述的复杂动态系统。&#10;    - 证明了物理信息神经网络在机器人控制中的巨大潜力，将激励更多研究将物理先验知识融入学习控制中。&#10;&#10;- **局限与开放问题**：&#10;    - 作者提到，目前的模型未考虑与环境的接触力，这是未来工作的重要方向。&#10;    - 模型参数识别仍需要少量实验数据，未来可以研究完全无监督或自监督的参数识别方法。&#10;    - 当前的DD-PINN是针对特定机器人训练的，未来可以探索更具泛化能力的模型，例如能够适应不同几何尺寸或材料参数的模型。&#10;&#10;## 5. 澄清与简化（Clarifications and Simplifications）&#10;&#10;- **Cosserat杆模型**：可以想象成一根由无数个微小圆盘（横截面）串起来的软面条。每个圆盘都有自己的位置、朝向、速度和受力。Cosserat模型就是用一组复杂的方程来描述这些圆盘如何随时间变化和相互影响。本文的贡献之一是找到了一个又快又准的方法来解这些方程。&#10;- **DD-PINN**：可以理解为Cosserat模型的“超级加速器”。Cosserat模型像是一个需要花很长时间才能算完的复杂计算，而DD-PINN是一个经过训练的“神算子”，它看了很多Cosserat模型的计算结果后，学会了在看到输入后，几乎瞬间就能给出非常接近的答案。它之所以叫“域解耦”，是因为它用了一种特殊的数学技巧（时间基函数）来组织自己的计算，使得学习更快、预测更稳。&#10;- **为什么用物理模型生成数据，而不是真实数据？**：真实数据采集成本高、耗时长，且可能损坏软体机器人。而物理模型一旦建立，就可以在计算机上快速生成海量的、覆盖各种工况的数据。用这些数据训练出来的DD-PINN，就继承了物理模型的“知识”，因此泛化能力比纯数据驱动模型强得多。&#10;- **自适应（Adaptive）**：软体机器人用久了会老化，材料变软。本文的控制器能通过UKF“感觉”到这种变化（通过观察末端位置与模型预测的差异），并自动调整模型中的一个关键参数（弯曲刚度），从而保持控制精度。这就像一个有经验的驾驶员，能感觉到轮胎气压变化并自动调整驾驶方式。&#10;&#10;## 6. 补充说明（Additional Notes）&#10;&#10;- **相关工作关联**：本文的工作与多种控制方法进行了对比，特别是与基于Koopman算子的方法（如[2], [57]）进行了直接比较。Koopman方法也是一种将非线性系统线性化的数据驱动方法，但本文的方法在泛化能力和适应性上更胜一筹。与纯物理模型方法（如[48], [49]）相比，本文首次实现了实时闭环控制。与混合方法（如[60], [64]）相比，本文使用了更精确的Cosserat模型，且无需真实数据训练替代模型。&#10;- **重要图表**：&#10;    - **图1**：系统架构图，清晰地展示了DD-PINN、UKF和NEMPC三者之间的关系，是理解全文框架的关键。&#10;    - **图2**：空间离散化示意图，解释了如何将连续的机器人模型离散成节点，并处理气动执行器带来的阶跃力，是理解模型构建的核心。&#10;    - **图4**：线性模型与非线性模型的对比，直观地证明了使用非线性模型的必要性。&#10;    - **表I**：与现有SCR控制方法的全面对比，突出了本文方法在模型类型、控制器类型、是否考虑动力学、是否实时、是否自适应、是否真实实验和是否考虑空间运动等多个维度上的领先性。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Dynamic control of soft continuum robots (SCRs) holds great potential for expanding their applications, but remains a challenging problem due to the high computational demands of accurate dynamic models. While data-driven approaches like Koopman-operator-based methods have been proposed, they typically lack adaptability and cannot reconstruct the full robot shape, limiting their applicability. This work introduces a real-time-capable nonlinear model-predictive control (MPC) framework for SCRs based on a domain-decoupled physics-informed neural network (DD-PINN) with adaptable bending stiffness. The DD-PINN serves as a surrogate for the dynamic Cosserat rod model with a speed-up factor of up to 44,800. It is also used within an unscented Kalman filter for estimating the model states and bending compliance from end-effector position measurements. We implement a nonlinear evolutionary MPC running at 70 Hz on the GPU. In simulation, it demonstrates accurate tracking of dynamic trajectories and setpoint control with end-effector position errors below 3 mm (2.3% of the actuator's length). In real-world experiments, the controller achieves similar accuracy.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.40112v2" target="_blank" class="paper-title">Learning to Probe LLM-Generated Controllers Online with Conformally Regularized Data Sampling</a>
+                        <span class="paper-date">2026-12-02</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Large language models (LLMs) are increasingly deployed in robot control, but syntactically valid outputs could produce closed-loop behavior inconsistent with task objectives. We study a performance predictor that sample-efficiently learns to detect such control-relevant hallucinations in LLM-generated model predictive control. Since closed-loop performance evaluations require costly simulation or hardware rollouts, we introduce conformal entropy-regularized excitation sampling (CERES), which selectively samples evaluations to enhance the predictor accuracy. CERES favors evaluations that expand the sampled feature space and have low prediction nonconformity scores among K-nearest previously evaluated prompts. As new evaluations are observed, least-squares adaptation updates the predictor online, with dynamically tuned adaptive conformal inference calibrating prediction uncertainty to maintain the target coverage. We establish (i)~regret bounds for the prediction and calibration under such adaptation, (ii)~coverage and entropy bounds validating the K-nearest approximation of local uncertainty, and (iii)~finite-sample bounds on the informativeness of CERES-selected evaluations. CERES extends to parallel evaluation across heterogeneous robots through robot-specific prompt constraints. Experiments on nonlinear control tasks and four robotic platforms demonstrate (i)--(iii) empirically, with CERES outperforming baselines while requiring fewer closed-loop evaluations. In multi-robot settings, CERES achieves a 9\% MSE reduction and a 60\% relative $R^2$ increase within 11 and 9 online adaptations, respectively.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.03242v1" target="_blank" class="paper-title">T2S-MPC: Real-Time Online Adaptive Model Predictive Control for Continuously Changing Dynamics</a>
+                        <span class="paper-date">2026-12-02</span>
+                    </div>
+                                        <span class="paper-comment">📝 Zeyu Shen, Shiji Peng, Enrique Mallada, Zhuoyuan Wang, Laixi Shi</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Robots deployed in the physical world often operate under time-varying dynamics, where evolving disturbances, contact conditions, and system properties can cause persistent model mismatch and degrade closed-loop performance. Learning-based model predictive control (MPC) provides a natural framework for addressing this mismatch, but existing online approaches face challenges in continuously adapting ex- pressive dynamics models while meeting tight computational requirements. We propose two-timescale model predictive control (T2S-MPC), a fully online learning-based MPC framework for real-time con- trol under continuously changing dynamics. T2S-MPC learns a neural residual dynamics model using a two-timescale update scheme: the linear output layer adapts rapidly to recent changes, while the hidden- layer representation is refined more slowly using accumulated deployment data. A time-conditioned dy- namics model captures temporal variation over the prediction horizon, while a local linear approxima- tion of the learned residual enables efficient integration with MPC. We evaluate T2S-MPC on quadro- tor tracking under time-varying wind and quadruped locomotion under changing environmental condi- tions, with further hardware validation on a physical quadrotor under dynamically varying wind. Results demonstrate effective online adaptation and real-time closed-loop control under continuously evolving dy- namics, outperforming learning-based MPC baselines. Code and demonstration videos are available at https://github.com/Zeyuu0920/real-time-T2S-MPC.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2608.27185v2" target="_blank" class="paper-title">A Trans-Domain Digital Twin for Bio-Aware Control of Climate and Energy in Cattle Fattening Barns Using Single-Episode Optimizer Learning</a>
+                        <span class="paper-date">2026-12-02</span>
+                    </div>
+                                        <span class="paper-comment">📝 26 pages, 13 figures, Update on some abbreviations as well as latex structure</span>
+                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：封闭式育肥牛舍中，室内气候与牛群生长相互影响，现有控制方法难以同时兼顾热舒适、生长效率与能耗优化。&#10;&#10;🛠 **方法**：提出跨域数字孪生框架，集成机理气候模拟器、牲畜生长模拟器、模型预测控制、轻量强化学习及结构化知识记忆，采用多速率时间循环架构（快循环每5分钟控制气候，慢循环按日提供生物指导）。&#10;&#10;✨ **主要贡献**：首次实现气候、生长、能量、饲料、生物指导与记忆在单一可执行控制周期内的联动，具备单次学习能力，可自适应优化热舒适、安全与能效；但尚需现场验证，并需改进饲料压力管理与执行器指令突变问题。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>In closed cattle-fattening barns, the indoor climate and herd growth are mutually interdependent. Temperature, relative humidity, airflow, and ventilation affect thermal comfort, feed intake, metabolic heat production, daily growth, feed efficiency, and energy consumption, while body-weight gain alters the future heat and moisture loads of the barn and, consequently, its ventilation, heating, and energy requirements. This article proposes a trans-domain digital twin framework with single-episode learning capability, customized for bio-aware climate and energy control in a closed cattle-fattening barn. The framework integrates a mechanistic climate simulator, a livestock growth simulator, model predictive control, lightweight reinforcement learning, and structured knowledge memory within a multi-rate temporal-loop architecture. The fast temporal loop operates every five minutes to evaluate actuator decisions and maintain short-term thermal comfort, safety, and energy efficiency, whereas the slow temporal loop provides biological guidance based on daily climatic conditions, feed efficiency, heat production, and growth-limiting factors. The results show that climate, growth, energy, feed, biological guidance, and memory can be linked within a single executable control cycle. Remaining limitations include the need for field validation, improved management of feed pressure, and reduction of abrupt actuator-command variations.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.02814v1" target="_blank" class="paper-title">Imagine Before You Answer: Inference-Time Planning for Multi-Turn Dialogue</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>RLHF-trained language models are typically optimized during training for the quality of individual responses and deployed with fixed parameters, without explicitly optimizing for how each response shapes subsequent user behavior. Yet dialogue is inherently sequential: a response that appears preferable in isolation, such as a confident answer to an ambiguous request, may lead to a worse conversational outcome than a seemingly less helpful response, such as a clarifying question. We propose imagined-conversation planning, an inference-time method that couples a preference oracle, an LLM-based user simulator, and a conversation-level value function. For each candidate response, the model imagines how the conversation would unfold over $H$ assistant-user exchanges, evaluates the resulting trajectories using turn-level preference rewards, a terminal conversation score, or their combination, and selects the candidate with the highest estimated objective, inspired by the principles of model predictive control. We use a preference reward defined relative to a fixed reference policy to avoid the degeneracy of comparing a policy against its own samples. We also discuss gradient-based local policy adaptation as an extension and examine the challenges of differentiating through discrete rollouts. We evaluate the resulting conversations on PRISM and ColBench, using multiple LLM-based evaluators to compare the three planning objectives against direct sampling and Best-of-$K$ selection. Our preliminary results highlight the potential of conversational lookahead to improve response selection and suggest that the effectiveness of inference-time planning depends on the choice of planning objective.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2604.05111v2" target="_blank" class="paper-title">Bilinear Model Predictive Control Framework of the OncoReach, a Tendon-Driven Steerable Stylet for Brachytherapy</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                                        <span class="paper-comment">📝 8 pages, 9 figures. Published in the 2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2026)</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Steerable needles have the potential to improve interstitial brachytherapy by enabling curved trajectories that avoid sensitive anatomical structures. However, existing modeling and control approaches are primarily developed for custom needle designs and are not directly applicable to stylets compatible with commercially available clinical needles. This paper presents a bilinear model predictive control (MPC) framework for a tendon-driven steerable stylet integrated with a standard brachytherapy needle. A geometric bilinear model is formulated with three virtual inputs (an insertion speed and two bending rates) which are mapped to physically realizable inputs consisting of the insertion speed and the associated tendon tensions. The approach is validated through simulations and physical insertion experiments in tissue-mimicking phantom material using image-based tip tracking. While open-loop model validation yielded estimation errors below $2$ mm, corresponding to $3\%$ of the inserted needle length, and closed-loop fixed-target tracking achieved an error as low as $1.45$ mm, corresponding to $1.7\%$ of the inserted length, experiments showed larger position errors in certain bending directions, reaching $8.3$ mm, or $7.8\%$ of the inserted length. Overall, the results demonstrate the feasibility of fixed-target positioning and moving-target trajectory tracking for clinically compatible steerable brachytherapy systems, while highlighting necessary areas for future improvements in calibration and sensing.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.13158v2" target="_blank" class="paper-title">Low-Latency Mapless ESDF Queries for MAV Reactive Collision Avoidance</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                                        <span class="paper-comment">📝 8 pages, 11 Figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Reactive collision avoidance in unknown, cluttered environments must perceive obstacles and correct motion within milliseconds. Existing methods rely on maps for high-rate collision queries, but their acceleration structures require pre- processing. That cost is amortized in long-horizon planning, where a map serves millions of queries; reactive planning, however, is a near-field, short-horizon problem with potentially only hundreds of queries per measurement, where building a map may not pay off. We propose a mapless, Graphics Processing Unit (GPU)-accelerated Euclidean Signed Distance Field (ESDF) query with negligible pre-processing that operates directly on posed depth images, with resolution set by pooling the image rather than by a voxel size. On an embedded GPU it is simultaneously more accurate and lower in total latency than every voxel-grid configuration we measured between 2 cm and 20 cm, at one to two orders of magnitude less memory at matched resolution. With our query integrated into a Model Predictive Controller (MPC), simulated runs in laser-scanned forests at up to 9 m/s collide in 0.4 % through dense branches, against 5.9 % with the best voxel grid and 5.5 % with the best mapless baseline at our resolution, whose failures we attribute to voxel resolution and total latency respectively. We deploy the system onboard at two forest sites and fly at commanded speeds of up to 4 m/s.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.02137v1" target="_blank" class="paper-title">Model Predictive Control with Spatial Semantic Pointers</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Model-predictive control (MPC) requires repeated path integral evaluation, which is computationally expensive and difficult to parallelize on conventional hardware. Prior neuromorphic approaches to MPC accelerate the optimization step directly, but remain limited to convex, quadratic cost functions. Vector symbolic algebras (VSAs) provide a structured, high-dimensional representation that linearizes cost evaluation into a single inner product, replacing sequential trajectory integration with a learned linear map. Candidate trajectory evaluation is trivially batched in VSA space, reducing to a single matrix-vector product. We demonstrate that both the trajectory prediction and cost evaluation can be expressed in VSA space using a neural network, achieving a $1.5$--$1.9\times$ speedup over forward-simulation when candidates are evaluated sequentially and a $4.0$--$7.3\times$ speedup over an equally batched forward simulation pipeline on a GPU, at a measurable cost in control quality, tested on pendulum and skid-steer navigation tasks. Our representation is algebraically structured, interpretable, and, because it is a neurosymbolic technique, naturally maps onto neuromorphic hardware, where parallel execution is expected to yield substantial further gains.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.02120v1" target="_blank" class="paper-title">FLEX-E: a structure-exploiting linear feasibility solver for embedded optimization</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                                        <span class="paper-comment">📝 7 pages, 2 figures, 3 tables. Submitted to European Control Conference 2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We present FLEX-E, a dedicated Phase-I simplex solver for dense linear feasibility problems arising in embedded optimization. The solver exploits singleton columns induced by slack variables in the feasibility problem. This allows one to factorize only a block of the basis matrix which contains original variables, reducing computational cost. Infeasibility is reported only with a verified Farkas certificate, and a short dual simplex phase detects many infeasible problems within a few iterations. For embedded deployment, FLEX-E is integrated into the acados framework using preallocated memory and BLASFEO linear algebra. On random LPs with up to hundreds of variables and constraints, FLEX-E is faster than GLPK, HiGHS, and Gurobi in six of eight problem classes, with the largest advantage on small problems and on infeasible problems where the dual phase finds a certificate early. Used as a feasibility stage before an interior-point solver for condensed model predictive control problems, it certifies infeasibility of all 69 infeasible problems in our test set, at a median overhead of 8% on feasible problems.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.01869v1" target="_blank" class="paper-title">Beyond Single Goal Images: Learning Goal Metrics for LeWorldModel Planning</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>A single goal image shows both task-relevant information and incidental visual details, although many visually different outcomes may solve the same task. We extend LeWorldModel (LeWM) to plan toward sets of successful outcomes by separating predictive representations from goal-specific cost evaluation. We freeze the encoder and action-conditioned latent dynamics and learn a goal projector, used as either a linear map or a nonlinear network. The distance between a projected latent vector and the mean of projected goal examples defines the planning cost. Training combines compactness of successful examples with distribution regularization, temporal ordering along goal-reaching trajectories, and preferences for demonstrated action sequences over corrupted alternatives. The resulting cost integrates naturally into the existing latent model-predictive-control procedure without modifying the world model. Across three world-model seeds, the nonlinear projector achieves mean success rates of $90.8\%$, $100.0\%$, and $52.3\%$ on Push-T, Two-Rooms, and OGBench-Cube, respectively. It surpasses both single-goal-image LeWorldModel planning and latent 1-nearest-neighbor goal-set planning, improving over the latter by $15.2$, $26.7$, and $10.0$ percentage points under the same evaluation protocol. These results support learning task-specific planning costs while preserving a shared predictive representation.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2608.28723v2" target="_blank" class="paper-title">Vehicle Drift Emergence: Continuous Evolution from Grip Driving to the Handling Limit via Boundary Exploration Learning Model Predictive Control</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Most existing autonomous drifting controllers treat drifting as a pre-programmed maneuver, relying on explicit sideslip references, drift rewards, or discrete mode switching. Yet when a vehicle simply aims to make faster progress on a low-friction circuit, sustained drifting can arise naturally from ordinary grip driving without ever being explicitly commanded. Although this behavior has occasionally been noted as a byproduct of racing or emergency maneuvers, the closed-loop physical mechanism by which grip driving evolves into sustained drifting has rarely been investigated directly. In this paper, we formally characterize this phenomenon, termed \emph{drift emergence}, and propose boundary-exploration learning model predictive control as a unified framework to study it. Starting solely from conservative grip-driving experience under a standard lap-progress objective, the controller learns from completed laps while gradually expanding its allowable handling range within a single vehicle and tire model. Simulation results show that sustained drifting develops continuously across repeated corner passages and spreads around the circuit as driving speed increases. Tracing the same corner across laps reveals that the transition is governed by the rear tires approaching friction saturation and losing lateral stiffness under rising cornering demand. Comparative studies further confirm that drift emergence is shaped by accumulated driving experience, road friction capacity, and nonlinear tire modeling, while remaining robust to tire-model discrepancies, state measurement noise, and real-time Speedgoat hardware-in-the-loop execution. Overall, these findings demonstrate that drifting need not be viewed as a separate operating mode, but as a continuous physical extension of limit handling when rear-tire capacity is sustained near its limit.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2607.25337v4" target="_blank" class="paper-title">Progress-JEPA: Plan-Aware Representation Learning for Latent World Model Predictive Control</a>
+                        <span class="paper-date">2026-12-01</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted by KDD-2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Joint-Embedding Predictive Architectures (JEPAs) learn world models by predicting in representation space rather than reconstructing pixels, making them a natural backbone for latent model predictive control from offline demonstration logs. JEPA-style training optimizes short-horizon latent prediction, whereas planning requires a multi-step ranking of imagined futures by goal progress. Prior JEPA planners often inherit that ranking from embedding geometry, typically latent Euclidean distance, which arises as a byproduct of representation learning rather than as a progress cost mined from the logs. We propose Progress-JEPA, which retains the LeWM encoder-predictor backbone and mines a directed temporal cost from reward-free trajectories: same-trajectory step order supplies positive targets, cross-trajectory pairs act as heuristic negatives, and a rollout-consistency term matches the planner horizon. The mined supervision serves two roles: as the deployed planning cost when progress is topological, and as a representation signal that improves Euclidean planning when contact geometry dominates. Under locked evaluation, deploying the mined cost raises Two-Room success to 100.0% versus LeWM's 97.4%, while shared Euclidean planning on the same temporally trained checkpoint raises OGB-Cube by 14.2 points over LeWM and improves Push-T. Against LeWM and the concurrent RC-aux baseline under locked evaluation, Progress-JEPA matches or exceeds both methods on every environment. Ablations show that the directed head, cross-trajectory negatives, and rollout consistency each contribute. Progress-JEPA narrows the train-plan gap for JEPA world-model planners by discovering temporal progress structure in offline logs and co-designing cost form with plan-time deployment. Code is available at https://github.com/HKBU-KnowComp/Progress-JEPA.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.41370v1" target="_blank" class="paper-title">Multi-Modal Trajectory Optimization via Training-Free Reverse Diffusion</a>
+                        <span class="paper-date">2026-11-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Trajectory optimization is fundamental to robotics and model predictive control (MPC), but in contact-rich or nonconvex settings, it often behaves as a local method whose outcome is dominated by initialization. Moreover, many tasks are intrinsically multi-modal, admitting several qualitatively distinct high-quality solution families that single-trajectory optimizers or unimodal sampling distributions tend to miss. We propose Multi-Modal Trajectory Optimization via Diffusion (MToD), a training-free framework that casts trajectory optimization as sampling from a Boltzmann distribution over control sequences and solves it using a denoising-style reverse diffusion process. Rather than learning a denoiser or differentiating through dynamics, MToD estimates diffusion scores via Monte Carlo importance weighting from physics-simulator rollouts, enabling coarse-to-fine global exploration while naturally preserving multiple modes. Building on this sampler, MToD warm-started MPC decouples offline multi-modal discovery from online execution: diverse candidate trajectories are generated and refined offline, compact mode sets are extracted for warm starts, and a lightweight tracker selects and tracks the modes in closed loop. We evaluate the methods on a numerical benchmark, a torque-limited pendulum swing-up, and a high-dimensional humanoid standup task. Across all three settings, our methods consistently discover multiple qualitatively distinct trajectory modes and achieve lower closed-loop cost than representative baselines.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2606.09311v2" target="_blank" class="paper-title">FF-JEPA: Action-Free Task-Conditioned Subgoal Learning for Long-Horizon Planning with Latent World Models</a>
+                        <span class="paper-date">2026-11-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 v2: extended version; v1 appeared at RSS Workshop on Robot World Models</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Latent world models such as Joint-Embedding Predictive Architectures (JEPAs) can plan by searching for actions that reach a goal image, but planning degrades as the horizon grows. We argue this is partly because a goal image shows a task's outcome, not how to get there. We ask whether this search can be replaced by prediction instead: if a world model already captures how actions change the scene, can tasks be learned from action-free data? We explore this with Forward-Forward JEPA (FF-JEPA), which splits the problem into two forward models: (1) a world model trained on interaction data without task labels or rewards, and (2) a subgoal predictor trained on demonstrations without action labels. The predictor proposes the next latent subgoal for the task, and the frozen world model plans towards it with model predictive control, without a goal image or high-level search. On PushT, LIBERO-Goal, and Basement, a new quadruped navigation benchmark, FF-JEPA outperforms flat and hierarchical goal-image planners at long horizons and is comparable to a Diffusion Policy trained with action labels.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.39746v1" target="_blank" class="paper-title">Behavior Generation for the Real World: A Tutorial on AICON</a>
+                        <span class="paper-date">2026-11-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 Tutorial; 33 pages, 5 figures, 2 tables. Project Page: https://rbo.gitlab-pages.tu-berlin.de/pages/aicon/ Code: https://github.com/tu-rbo/aicon</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>AICON (Active InterCONnect) generates behavior by gradient descent through a graph of recursive estimators coupled by differentiable constraints, without searching over future trajectories or hand-specifying controllers and transitions. Across a series of papers, it has produced robust real-world robot systems, including sequential manipulation with emergent interactive perception and failure recovery, multi-goal pushing, and articulated-object perception, and it has served as a model of human vision and behavior. This paper is the first unified account of AICON, written as a tutorial for roboticists and other scientists. It also adds two technical results that go beyond the earlier papers. First, we give one formulation in which a single constraint serves both perception and action: for perception, its residual updates the connected beliefs; for action, differentiating that update yields a factor in the goal gradient. Second, we show that this formulation requires no designed gating or switching: we only write down regularities, and the factor a constraint contributes to the gradient scales with the belief that the regularity currently holds. As beliefs change, some gradient paths steepen and others flatten, and selecting the steepest path yields the emergent subgoal sequencing observed in prior work, which we work through on a cube-in-drawer example. The tutorial part organizes inference schemes for Gaussian, categorical, and particle beliefs into one overview, gives a step-by-step recipe for building an AICON graph for a new problem, outlines interfaces with reinforcement learning and learning from demonstration, relates AICON to planning, control, model predictive control, factor graphs, and active inference, and states its limitations. An open-source implementation is available at https://github.com/tu-rbo/aicon.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.39633v1" target="_blank" class="paper-title">Pose Estimation for Peg Insertion from Proprioceptive and Haptic Feedback via Learned Contact-Conditional Measurement Models</a>
+                        <span class="paper-date">2026-11-29</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Prior work presented a learnable physics-based predictive model of contact dynamics, and demonstrated its use as a dynamics model for model-predictive control in peg insertion, assuming prior knowledge of the socket pose. This article extends that method with contact-conditional probabilistic prediction and investigates its role as a measurement model. The extended model predicts end-effector motion and wrench readings together with their full covariance conditioned on the contact state. These predictions are then used to calculate the likelihoods of the measurements within a particle filter. Trained only on random interaction data, the model transfers to search and insertion trajectories on the real hardware: the estimator using the trained model achieves a sub-millimeter position error, outperforming the system-identified MuJoCo model. We also found that the predicted covariance is adaptive to the contact state, and improves the robustness of the estimation, especially when using the wrench measurements alone.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.39568v1" target="_blank" class="paper-title">Data-Driven Multi-Rate Predictive Control with Echo State Networks for Safe Production Maximisation of a Subsea Electrical Submersible Pump: From Historical Data to Field Deployment</a>
+                        <span class="paper-date">2026-11-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 60 pages, 27 figures. Extends the conference paper SPE-231698-MS</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Subsea electrical submersible pumps must be driven towards their productive limit while kept away from trip conditions, several of which move with the operating frequency. This work presents a hybrid data-driven model predictive controller in which an Echo State Network propagates ten measured variables and a phenomenological map estimates the unmeasured oil flow rate. The controller is multi-rate, with inference every 10 s and optimisation every 30 s. The frequency-dependent alarm limits enter as time-varying constraints, and a proximity penalty prices the approach to each limit so that the well can operate on an active constraint. The path from historical data to the field is documented: data engineering, model screening under free-run validation, operating maps, and tuning in a simulation environment. Six field campaigns were carried out over eighteen months. The final test delivered a same-day oil production gain of 6.2%, with every measured variable inside its limits.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.39423v1" target="_blank" class="paper-title">Online World-Model-Boosted Planning for Multi-Agent Quadruped Soccer</a>
+                        <span class="paper-date">2026-11-29</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Learning coordinated behaviors in multi-agent systems remains challenging due to delayed scoring events, strong inter-agent coupling, and large joint action spaces, which make model-free exploration highly sample-inefficient. We study this problem in multi-quadruped robot soccer, which is a representative and commonly-used benchmark. Specifically, each robot selects among pretrained repositioning, dribbling, and kicking skills together with continuous command parameters while competing against mobile opponents through self-play. We propose an online model-based multi-agent reinforcement learning framework in which model predictive control (MPC) method serves as a continually improving training-time teacher for decentralized high-level policies. A skill-level world model is learned online from self-play transitions and used by an MPC to optimize hybrid skill selection and continuous skill parameters. To compensate for the limited planning horizon, a learned centralized value function provides long-term guidance during action evaluation. The resulting MPC decisions are subsequently distilled into decentralized high-level policies for efficient execution. This creates a closed-loop learning process in which evolving policies generate increasingly relevant data for world-model learning, while the improving model provides progressively stronger planning targets for policy optimization. Experiments against model-free Multi-Agent Proximal Policy Optimization (MAPPO) and ablations show that the proposed method improves environment sample efficiency and overall policy performance. The project website is available at https://anonymous.4open.science/w/skills2strategy</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.39391v1" target="_blank" class="paper-title">Neural Differential Flatness with Learned Inverse Mappings for Feasible Trajectory Optimization</a>
+                        <span class="paper-date">2026-11-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 13 pages, 4 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Model-based motion planning methods such as model predictive control are standard for robots, but often occupy considerable computational resources. Differential flatness reduces this burden by expressing states and inputs algebraically from a flat output and its derivatives. However, its inverse map remains system specific and model dependent. We present neural differential flatness (NDF), which represents a learned inverse map as a differentiable neural decoder from a flatoutput jet to planning-relevant states and inputs. We stabilize decoder-in-the-loop gradient-based trajectory optimization using derivative-aware heads, dynamics-consistency regularization, and a training-support penalty. Once trained, the decoder is fixed within a spline optimizer, allowing objectives on states and inputs to act directly on trajectory parameters. When map and first-derivative errors are uniformly bounded over the planning region, we bound reconstructed dynamics errors and establish constraint preservation and convergence toward exact-map plans. Experiments on Ackermann and tail-sitter systems demonstrate reliable unseen-task planning, reduced online workload, and adaptation to a tested actuator mismatch.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.39076v1" target="_blank" class="paper-title">Autonomous UAV Landing on a Heaving Platform Using Gated Recurrent Unit Prediction and Control-Barrier-Constrained Optimization</a>
+                        <span class="paper-date">2026-11-28</span>
+                    </div>
+                                        <span class="paper-comment">📝 15 pages. Submitted to IEEE Transactions on Robotics. Supplementary video: https://youtu.be/GB-uxwE1N9E</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We present a prediction-aided architecture for landing a multirotor uncrewed aerial system on a heaving ship deck. A gated recurrent unit forecasts 6 s of heave using 40 s of history, predicted-peak selection identifies a heave peak for low-deck-velocity touchdown, and a control-barrier-function (CBF)-constrained model predictive controller generates the descent. Unsafe or infeasible approaches return to hover for reattempt. Experiments evaluated motion-capture (MoCap) input and onboard vision configurations. Mean forecast RMSE was 8.7 cm with MoCap and 8.8 cm with vision. All 20 trials, ten per configuration, achieved relative touchdown speed below 1 m/s. Eight MoCap and six vision trials landed on the first attempt; the remainder on the second. Mean absolute relative touchdown speeds were 0.626 and 0.656 m/s, and mean landing durations were 15.1 and 12.4 s, respectively. CBF rejection prevented inaccurate vision-predicted peaks from producing an unsafe continued descent. Comparable platform velocities at touchdown indicated favorable heave-phase selection. Results demonstrate feasibility of prediction-aided landing with abort-and-reattempt logic on an emulated heaving platform.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.39073v1" target="_blank" class="paper-title">Fast Plasticity Recalibrates a Frozen World Model</a>
+                        <span class="paper-date">2026-11-28</span>
+                    </div>
+                                        <span class="paper-comment">📝 9 pages, 2 figures, 8 tables. Code: https://github.com/SunwooHong/fast-plasticity</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>When a load is added to the arm or a muscle tires, the cerebellar adaptive-filter account explains motor recalibration through sensory prediction errors that adjust a readout over a stable representation. We bring this computation to a pretrained world-model controller whose body has changed. We call this Fast Plasticity: a small fast state recalibrates the frozen latent world model online. It is written once per real transition by a local prediction-error rule and read by every imagined transition in model predictive control. Nothing is backpropagated at test time and no pretrained weight changes. The central finding is how little state this requires. A latent bias of 512 coefficients recovers substantial control alongside a 64-fold larger state-action-keyed matrix. With one fixed update shared across tasks and evaluated on 20 held-out seeds, the bias raises Walker Walk return from 705 to 861 when actuation is 40% weaker, Cheetah Run from 350 to 446 when it is 30% weaker, and Hopper Hop from 243 to 296 after a 30% increase in torso mass, where it improves on all 20 seeds. On identical transitions, earlier writes lower latent prediction error by 4-19%, and fixed-candidate interventions show that the correction changes which plan the controller selects. Swimming marks the boundary of the method: there, large corrections improve prediction and lower return. Fast plasticity gives a pretrained internal model a direct path from recent sensory error to the next decision.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.38863v1" target="_blank" class="paper-title">Structured Residual Dynamics Augmented Predictive Control for Indirect Drone-Ball Manipulation</a>
+                        <span class="paper-date">2026-11-28</span>
+                    </div>
+                                        <span class="paper-comment">📝 This work has been submitted to the IEEE for possible publication</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Indirect drone-ball manipulation requires controlling a freely rolling ball through drone-driven beam motion. This paper presents a nonlinear model predictive control (NMPC) framework for time-varying ball trajectory tracking. The nominal ball-beam dynamics are augmented by a first-order model of the drone velocity response with command dead time. A structured ball-acceleration residual is further introduced, motivated by position-dependent and dissipative patterns in the model mismatch. The resulting dynamics are used in both a state predictor for delay compensation and NMPC. Using the nominal dynamics, NMPC outperforms a nonlinear feedforward-feedback controller in simulation. Adding the structured residual to the nominal dynamics improves multi-step prediction on held-out real-world data. In physical experiments, NMPC using the residual-augmented dynamics reduces overall steady-state error in constant-reference balancing by 50.7% and mean absolute error in dynamic tracking by 37.2% relative to NMPC using the nominal dynamics. Although the model augmented with a multilayer perceptron (MLP) residual achieves lower offline prediction errors, NMPC using the structured residual achieves better overall closed-loop accuracy and more reliable execution than NMPC using the MLP residual.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.37845v1" target="_blank" class="paper-title">DPMPC: Learning Diffusion Priors for Model Predictive Control</a>
+                        <span class="paper-date">2026-11-27</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Model predictive control (MPC) has achieved notable success in continuous control. MPC often uses a policy prior to propose candidate trajectories and to learn the value function. When the prior differs from the executed planner, this actor divergence biases the value estimates of candidate trajectories. The commonly used Gaussian prior cannot represent the non-Gaussian action distributions induced by stochastic planning, leaving a residual divergence. To address this, we propose DPMPC (Diffusion Priors for Model Predictive Control), which trains an expressive diffusion prior to match the planner's action distribution. Generalized lazy reanalyze estimates this distribution from multiple recent MPC realizations stored per replay state, without rerunning MPC at every policy update. An advantage-weighted score-matching objective then fits the prior to this estimate while emphasizing high-value actions. DPMPC achieves state-of-the-art asymptotic performance and sample efficiency across 14 continuous-control tasks from DMControl, MyoSuite, and HumanoidBench. Further analysis shows that DPMPC yields more accurate value estimates than Gaussian-prior baselines. Code is available at https://github.com/yeminghui/dpmpc.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2608.21175v2" target="_blank" class="paper-title">SRL-MPC: Shape-Aware Reinforcement Learned Model Predictive Control</a>
+                        <span class="paper-date">2026-11-27</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted by Neurips 2026</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Safe and efficient shape-aware navigation in heterogeneous crowds and robot fleets remains challenging. Traditional approaches often assume homogeneous robots, sparse workspaces, simplified geometry, offline computation, or handcrafted parameters to make the problem tractable, which limits their deployment in dense crowd scenarios. Toward this end, we propose Shape-Aware Reinforcement Learned Model Predictive Control (\textbf{SRL-MPC}), a method for efficient and adaptive navigation in crowds with heterogeneous shapes using explicit footprint models. To encourage shape-aware collision avoidance, we formulate high-order control barrier function (HOCBF) constraints from geometric separation features (GSFs) based on support function transformation. A reinforcement learning (RL) framework then learns a neural policy that reads GSFs and outputs real-time MPC parameter updates, enabling the MPC solver to adapt to neighboring crowd geometries. The key advantage of SRL-MPC is that it retains the explicit geometric and kinematic structure and generalizability of MPC while integrating the adaptability and intelligence of RL. Experiments in randomized crowd scenarios, out-of-distribution settings, and real-robot trials evaluate the performance of SRL-MPC. The results show dramatically improved success rates in dense scenarios through our combination of learned parameter adaptation and shape-aware HOCBF residual penalties. Project website: https://hku-sail.github.io/srl_mpc</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2607.26370v2" target="_blank" class="paper-title">Self-Adaptive Learning and Model Predictive Control for Tracking Unknown Dynamics with No Regret</a>
+                        <span class="paper-date">2026-11-26</span>
+                    </div>
+                                        <span class="paper-comment">📝 25 pages, 15 figures. Atharva Navsalkar and Hongyu Zhou contribute equally</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We propose a self-adaptive online learning for control method for tracking unknown target dynamics, where the target dynamics can exhibit switching behavior. Such challenging target tracking scenarios arise in applications of dynamic mapping, traffic control, and pursuit evasion, where robots need to track, pursue, or avoid collision with moving landmarks, objects, humans, etc., whose dynamics are unknown. Our method simultaneously learns multiple predictors from scratch, via self-supervised, one-shot, and computationally efficient learning, and adaptively selects the best one to match the observed target behavior. We enable our method via (i) random Fourier features (RFF) for approximating the unknown target dynamics of each prediction model, (ii) online convex optimization for least-squares learning of the RFF parameters, and (iii) bandit learning with delayed feedback to automatically select the best learned predictor. The method enjoys finite-time near-optimality guarantees in expectation, characterized as a function of the learning error of the target dynamics and the frequency that the target dynamics switch. In the absence of both error and switching, the method asymptotically matches the optimal non-causal control policy that knows a priori the target dynamics, i.e., the method enjoys no regret in expectation. In the presence of learning errors and switching, the method degrades gracefully, e.g., when there are errors and no switching, the average regret is proportional to the learning error. We validate our method in Crazyflie simulations and hardware experiments, across target trajectories that vary from structured to random to adversarial, in comparison to non-stochastic, kernel-based, and neural-network-based methods for online learning. Averaged across all the targets, any single baseline has at least 38% higher average tracking error than our method.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.36447v1" target="_blank" class="paper-title">Transformer-Guided Short-Horizon Predictive Control for Multirotor Landing on Moving Offshore Decks: Computation and Terminal Feasibility</a>
+                        <span class="paper-date">2026-11-26</span>
+                    </div>
+                                        <span class="paper-comment">📝 19 pages,4 figures, 7 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Landing a multirotor drone on a moving offshore deck requires tracking a moving target while respecting vehicle dynamics and actuator limits. This study evaluates model predictive control (MPC) implemented by sequential convex programming (SCP), with Haar-basis control corrections and Transformer- generated initial guesses. Full-horizon and short-decision-horizon controllers are compared under common terminal position and relative-velocity criteria. The shorter formulation reduces computation time but decreases the number of cases satisfying the prescribed terminal position and velocity requirements; larger Transformer training sets do not remove that limitation. Fixed, height-dependent and closing-time-dependent attitude- alignment weights are also compared without claiming a general improvement in landing feasibility. In a matched closed-loop case, sensitivity condensation and forward-difference derivatives reduce the median computation time by 54.9% while retaining close numerical agreement with the reference controller. Most updates nevertheless exceed the prescribed sampling interval. The simulations end at a clearance-offset target above the deck and do not model touchdown contact, execution-time delays or flight tests. The findings concern computational trade-offs and simulated terminal tracking, not demonstrated real-time autonomous landing</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2507.13491v2" target="_blank" class="paper-title">Model-Free Learning of Model-Based Policies: A Policy Optimization Perspective on Safe, Interpretable, and Sample-Efficient Control</a>
+                        <span class="paper-date">2026-11-26</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Controlling engineered systems requires sequential decisions that optimize long-term performance and satisfy operating constraints despite uncertainty in the system and environment. Policy optimization addresses such problems by parameterizing a feedback policy and adjusting its parameters to optimize a closed-loop performance objective. These methods are conventionally divided into model-based and model-free approaches. Model-based methods derive the policy from a system model, exploiting prior knowledge but losing performance and constraint guarantees under model inaccuracies. Model-free methods learn the policy directly from data, avoiding model bias but requiring many samples and yielding black-box policies without constraint guarantees. This perspective argues for model-free learning of model-based policies: policies defined by parametric optimization problems, such as model predictive control, whose dynamics, cost, and constraint parameters are tuned directly from data. The prior model provides interpretable structure, modularity, and a basis for constraint satisfaction, while model-free updates correct for model inaccuracies to improve closed-loop performance. Related ideas have been developed separately in control, process systems engineering, and machine learning with distinct terminology and assumptions, obscuring shared principles. Through this lens, we frame Bayesian optimization, reinforcement learning, and behavioral cloning as distinct routes to model-free learning of model-based policies, each with its own strengths and limitations. We identify research directions, including learning schemes that preserve control-theoretic safety guarantees, scalable computation for high-dimensional systems, and learning beyond Markov decision processes. This perspective aims to lay a common foundation for sample-efficient, safe, and interpretable decision-making under uncertainty.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.34597v1" target="_blank" class="paper-title">$μ$MPC: Microsecond-Scale Nonlinear and World Model Control from Edge to GPU via Koopman-Linearized Precompilation</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                                        <span class="paper-comment">📝 9 pages, 4 figures. Project Website: https://www.deveshnath.com/projects/micrompc/</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We present $μ$MPC, a fast model predictive control (MPC) framework that reduces online computation using learned Koopman-linearized dynamics. By precomputing finite-horizon control-to-output maps, $μ$MPC eliminates lifted-state trajectories, yielding an action-only Koopman-Compiled QP (KC-QP) with $Hn_u$ decision variables, independent of lifted dimension. A fixed, precomputed primal operator enables efficient primal-dual iterations using only matrix-vector products and projections, accommodating changing goals and constraints without refactorization. This efficiency also enables control-aware dynamics learning through differentiable KC-QPs in the training loop and batched DAgger-style data aggregation. $μ$MPC achieves solve times as low as $23μ$s on a desktop CPU and 24 ms onboard a 168 MHz Crazyflie microcontroller. It scales to 4096D quadruped control in under 5 ms, visual planning with 2048D world models in 0.4 ms, and collision-aware planning for 200 quadrotors at over 30 Hz on the GPU. Across these benchmarks, $μ$MPC achieves up to $108\times$ faster constrained MPC and $1907\times$ faster visuomotor planning than competing methods.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.34540v1" target="_blank" class="paper-title">Reference-Model-Guided Distributed MPC for UAV Swarm Formation Flying Under Switching Directed Graphs</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                                        <span class="paper-comment">📝 14 pages, 13 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Distributed formation control of unmanned aerial vehicle (UAV) swarms in complex environments faces several challenges, including switching inter-agent connectivity, limited communication, external disturbances, and collision avoidance. To address these challenges, we propose a reference-model-guided distributed model predictive control (MPC) framework for UAV swarm formation. Each UAV uses relative-position information from its neighbors as input to a local reference model, whose output serves as the formation guidance for the onboard MPC controller. Meanwhile, a Kalman filter is utilized to predict neighboring UAV motions, enabling the construction of inter-UAV collision-avoidance constraints solely from instantaneous relative-state information. By decoupling MPC optimization from distributed coordination, this control architecture preserves the look-ahead planning and constraint-handling capabilities of MPC while enhancing the swarm's adaptability to switching directed graphs. Moreover, eliminating the exchange of neighbors' predicted trajectories reduces communication bandwidth demands, offering strong scalability for large-scale UAV swarms. To improve robustness and safety, disturbance-observer-based feedforward compensation is employed, while the bounded residual disturbance is explicitly considered in the control barrier function (CBF)-based obstacle-avoidance constraints. Finally, the proposed framework is validated through both simulations and real-world flight experiments. Specifically, the flight verification is conducted on a fully distributed multi-UAV platform without external global localization.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.34419v1" target="_blank" class="paper-title">Decision-Focused Learning for Multistage Stochastic Programs, with Application to Power Network Repair Scheduling</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                                        <span class="paper-comment">📝 Code and data: https://github.com/DavidKrame/DFL_for_MSP__Application_to_power_network_repair</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Multistage stochastic programs (MSPs) with discrete decisions are hard to solve due to the curse of dimensionality, non-convex value functions, and scenario trees that grow exponentially with the horizon. We develop a decision-focused learning (DFL) framework for MSPs in which a neural network predicts scores for the part of the decision that drives the state transition. Under structural conditions that make this sub-decision enter the stage objective linearly, the network is trained on labels from offline single-scenario problems, using the Fenchel-Young loss with perturbed optimizers, which need only an optimization oracle. We apply the framework to repair scheduling in power networks under stochastic, time-varying component failures, with and without a per-stage repair budget. On a synthetic 5-bus network and on the IEEE 14-bus network at two repair-cost scales, the learned and baseline policies are compared on common evaluation paths. Without the budget, DFL is the cheapest policy on the 5-bus network; on the 14-bus network it does not outperform a near-sighted model-predictive control (MPC) baseline, but it beats repairing every failed component at the higher scale. Under a binding budget, DFL is the cheapest policy evaluated on both networks and at both scales, 14% to 23% below the next-best policy. On the 5-bus network, the mean cost of DFL is 1.7% (without the budget) and 1.8% (with it) above the exact optimum computed by dynamic programming. Within days of computation, sample average approximation yields costlier policies than DFL and the repair-everything heuristic, and stochastic dual dynamic integer programming remains far from convergence. DFL computes its decisions about as fast as the trivial heuristics and orders of magnitude faster than MPC. Since these conditions are not specific to power networks, the framework extends to other MSPs that share this structure.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.33946v1" target="_blank" class="paper-title">Should Service Requirements Be Scalarized or Constrained When Minimizing Costs? A Case Study on HVAC Control</a>
+                        <span class="paper-date">2026-11-25</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Automated decision systems, from learned policies to model-based optimizers, often minimize costs such as energy or resource use while meeting a service requirement, for example the quality of service (QoS) specified in a service level agreement (SLA), a comfort band, or a safety margin. The requirement can be scalarized with the costs into a single objective, with a fixed or an adaptively tuned (Lagrangian) weight, or it can be imposed as a constraint. We study this choice in the Smart Buildings Challenge, in which a single policy controls the heating, ventilation and air conditioning (HVAC) of previously unseen buildings and is evaluated by a weighted sum of comfort, energy cost and carbon emissions. With all other components fixed, we compare the two treatments in model-based optimization, represented by model predictive control (MPC) with the requirement as a hard or a soft (l1-penalized) constraint, and in learned policies, represented by proximal policy optimization (PPO) with a fixed or a Lagrangian penalty in the reward or a projection layer on the action. In MPC, the soft constraint reproduces the hard one once its weight exceeds the requirement's shadow price, which the challenge's comfort weight exceeds approximately fourfold; below this weight, comfort is sacrificed, and under a metric that values comfort below its shadow price the soft constraint outperforms the hard one by up to 28%. A weight tuned on the training buildings is 3.9% worse than the hard constraint on 48 unseen buildings, because the shadow price varies across buildings. In PPO, the projected policy satisfies the requirement from the outset and leads early in training; with longer training, the Lagrangian policy overtakes it while the projected policy deteriorates, and the fixed penalty does not learn to satisfy the requirement.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.33514v1" target="_blank" class="paper-title">Model Predictive Control of a Multirotor UAV with a Cable-Suspended Payload: A Comparison of Shifted and Transformer-Based Warm Starts</a>
+                        <span class="paper-date">2026-11-24</span>
+                    </div>
+                                        <span class="paper-comment">📝 13 pages, 11 figures, 4 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This study investigates model predictive control (MPC) of a multirotor drone (unmanned aerial vehicle, UAV) carrying a cable-suspended payload, comparing conventional shifted initialization with Transformer-based warm starting of a sequential convex programming (SCP) optimizer. The controller uses a coupled mechanical model with an elastic cable and a double-pendulum representation of the suspended load. Its formulation includes move-blocked control inputs, finite-difference sensitivities, constrained quadratic subproblems, and input-feasibility projection. A Transformer trained on expert SCP solutions predicts an initial control sequence, which is subsequently refined by the same optimizer used for the conventional methods. Numerical experiments compare zero, shifted, and Transformer initialization under identical controller settings. For independently solved MPC problems, Transformer initialization reduces computation time relative to zero initialization. In sequential closed-loop simulations, however, shifting the preceding optimized control sequence provides the lowest computation time, while all three methods produce similar tracking behavior. These findings emphasize the importance of comparing learned warm starts with conventional initialization methods that reuse previous MPC solutions. The measured optimization times exceed the control sampling period; consequently, real-time implementation is not demonstrated. Keywords: Model predictive control; sequential convex programming; Transformer; warm start; cable-suspended payload; multirotor drone.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.32520v1" target="_blank" class="paper-title">Reliability-aware AI Agent Execution in Collaborative Edge Computing: A World Model Approach</a>
+                        <span class="paper-date">2026-11-24</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Collaborative edge computing supports AI agent applications by distributing execution across heterogeneous user-controlled devices with limited resources. This paper studies reliability-aware AI agent execution under node failures and wireless disruptions. These disruptions can make agent execution state unavailable or inconsistent, forcing recovery or recomputation that consumes the remaining deadline budget. Maintaining recoverable execution states can therefore improve request completion before deadlines. We formulate an online AI agent execution management problem that jointly selects resource allocations, state protection actions, and recovery targets to maximize the expected task success rate subject to resource, compatibility, and deadline constraints. We develop a world model that jointly captures evolving agent workflows and recoverable execution state under candidate management actions, accounting for node reliability, network conditions, and resource availability. The model enables the controller to simulate future execution and recovery trajectories under candidate actions and estimate their effects on execution progress and task completion before deadlines. We then employ world model-based model predictive control (WorldMPC) with Monte Carlo rollouts to jointly optimize resource allocation, state protection, and recovery decisions for long-term reliable agent execution under the dynamic environment. We evaluate the proposed approach on the simulation and real-world testbed using real-world and synthetic datasets. Experimental results show that WorldMPC improves task success rate over baselines in both simulation and real-world testbed.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.32502v1" target="_blank" class="paper-title">MRCT: An Object-Centric Two-Layer Control Architecture for Heavy-Payload Multi-Robot Transportation</a>
+                        <span class="paper-date">2026-11-24</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Cooperative transportation of heavy payloads by heterogeneous mobile manipulators requires coordinated payload motion, force distribution, and compliant physical interaction. This paper presents MRCT, an object-centric two-layer control architecture for multi-robot transportation. At the object level, a model predictive controller (MPC) generates a coordinated contact-force reference for the payload. At the robot level, whole- body impedance control (WBIC) modules on individual robots realise the reference through a confidence-based blending of velocity-tracking and impedance torques. The blending mechanism emphasises tracking when the joint-velocity error is small and increases compliance when tracking degrades because of abrupt reference changes or physical disturbances. Simulation and hardware experiments with a heterogeneous team comprising a single-arm and a dual-arm mobile manipulator transporting a near-rated table payload demonstrate accurate object tracking, regulated contact forces, and stable payload orientation. Parameter sensitivity studies, obstacle-avoidance transportation, and step-load disturbance experiments further demonstrate the effectiveness of MRCT for reliable cooperative transportation under the evaluated conditions</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.34873v2" target="_blank" class="paper-title">Localization-Uncertainty-Aware UAV Swarm Search for GNSS-Denied Maritime Surveillance</a>
+                        <span class="paper-date">2026-11-24</span>
+                    </div>
+                                        <span class="paper-comment">📝 13 pages</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This paper studies UAV swarm search in GNSS-denied maritime environments, where inter-UAV ranging drives cooperative localization and uncertainty propagates along the multi-hop reference chain, affecting connectivity, collision avoidance, and search effectiveness. We propose a control barrier function (CBF) framework using split covariance intersection (SCI) to fuse neighbor ranges and generate covariance-derived uncertainty scales for mapping and control. Pairwise constraints incorporate inter-step relative displacement to establish continuous-time safe-set invariance across discrete control steps under stated containment, feasibility, and synchronization conditions. A hierarchical Voronoi-target strategy with formation keeping supports efficient forward-looking coverage. Sequential local quadratic programs using preceding-UAV commands complete a 14-UAV search in 221.1 s with 0.45 m root-mean-square localization error while satisfying all separation and reference bounds. Comparisons across search regions, swarm sizes, sampled robust CBF, localizability and formation targets, and model predictive control quantify speed-accuracy-margin trade-offs. Tests on an NVIDIA Jetson Orin NX, a typical UAV onboard computer, verify sub-4 ms mean control cycles and sub-5 ms mean full per-UAV onboard cycles, while Gazebo quadrotor flights verify mission completion and constraint compliance under over-water multipath, beacon-UAV drift, wind turbulence, yaw errors, and communication faults.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2601.12169v2" target="_blank" class="paper-title">Learning Legged MPC with Smooth Neural Surrogates</a>
+                        <span class="paper-date">2026-11-23</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deep learning and model predictive control (MPC) can play complementary roles in legged robotics. However, integrating learned models with online planning remains challenging. When dynamics are learned with neural networks, three key difficulties arise: (1) stiff transitions from contact events may be inherited from the data; (2) additional non-physical local nonsmoothness can occur; and (3) training datasets can induce non-Gaussian model errors due to rapid state changes. We address (1) and (2) by introducing the smooth neural surrogate, a neural network with tunable smoothness designed to provide informative predictions and derivatives for trajectory optimization through contact. To address (3), we train these models using a heavy-tailed likelihood that better matches the empirical error distributions observed in legged-robot dynamics. Together, these design choices substantially improve the reliability, scalability, and generalizability of learned legged MPC. Across zero-shot locomotion tasks of increasing difficulty, smooth neural surrogates with robust learning yield consistent reductions in cumulative cost on simple, well-conditioned behaviors (typically 10-50%), while providing substantially larger gains in regimes where standard neural dynamics often fail outright. In these regimes, smoothing enables reliable execution (from 0/5 to 5/5 success) and produces about 2-50x lower cumulative cost, reflecting orders-of-magnitude absolute improvements in robustness rather than incremental performance gains.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.31463v1" target="_blank" class="paper-title">Geometric Control Analysis of an Internally Actuated Flying Wing</a>
+                        <span class="paper-date">2026-11-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 Submitted to IEEE TCST for review</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This paper presents a rigorous geometric accessibility and controllability analysis for a fixed-wing Uncrewed Aircraft System (UAS) actuated solely by an internal moving mass, a momentum wheel, and external thrust. This configuration eliminates traditional control surfaces, which in turn reduces the combinatorial set of computational fluid dynamics (CFD) studies necessary for high-fidelity modeling of flight through unsteady flow fields. Using Lie bracket computations and the strong Lie Algebra Rank Condition, it is shown that the full nonlinear dynamics are generically small-time locally accessible, with singular configurations explicitly characterized and shown to be immediately escapable by direct mass actuation. The stronger property of small-time local controllability is shown to hold for the attitude subsystem at equilibrium points, using Sussmann's condition. A key contribution is the explicit treatment of the time-varying inertia tensor via the Huygens-Steiner Theorem, which introduces nontrivial coupling between the control vector fields. The momentum wheel provides direct yaw authority that, combined with inertia variation from the moving mass, generates a full-rank accessibility Lie algebra. A nonlinear Model Predictive Controller (MPC) is derived with consideration of flight envelope constraints and is applied to track different trajectories under unperturbed and perturbed flow field conditions.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.30907v1" target="_blank" class="paper-title">DexLatentWorld: 3D Cross-Embodiment Latent Action World Models for Zero-Shot Robotic Manipulation</a>
+                        <span class="paper-date">2026-11-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 15 pages, including supplementary material</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>World models facilitate planning and control in robotic manipulation by enabling agents to anticipate the consequences of their actions. However, they typically rely on action-labelled interaction data that is costly to acquire and difficult to scale. These models are also often tied to the specific embodiment they were trained on, limiting transferability to previously unseen robot morphologies. We introduce a 3D latent-action world model that learns continuous action representations directly from point-cloud observations of retargeted human manipulation demonstrations. A contrastive objective is used to encourage consistent representations of motion across embodiments. The resulting unified latent action space serves directly as the search space for model-predictive control, where sampled latent actions condition particle-based future predictions. Executable robot commands are then recovered from the predicted geometric motion without requiring an embodiment-specific action decoder. Through extensive evaluations, we demonstrate that the learned latent actions exhibit controllable and compositional motion, transfer to unseen robot embodiments, and support zero-shot manipulation with unseen gripper geometries. Following task-agnostic adaptation, our model achieves 90%, 92%, and 60% success on reaching, grasping, and placing, respectively, compared with DexWM's reported 72%, 58%, and 28%. Finally, we demonstrate zero-shot real-world manipulation with an unseen dexterous hand, achieving an 86% success rate across 50 trials on five diverse tasks involving pushing, grasping, and lifting everyday objects. These results highlight the potential of geometry-grounded latent actions as a unified, transferable interface for world-model-based robotic manipulation. Project materials, including demonstration videos and source code, are available at https://vinaymohan0409.github.io/DexLatentWorld/.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.30463v1" target="_blank" class="paper-title">Autonomous UAV Navigation in an Unknown Environment via Multi-Trajectory Model Predictive Control</a>
+                        <span class="paper-date">2026-11-23</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>A novel model predictive control (MPC) formulation, named multi-trajectory MPC (mt-MPC), is presented and applied to the problem of autonomous navigation of an unmanned aerial vehicle (UAV) in an unknown environment. The UAV is equipped with a LiDAR sensor, providing only a partial description of the surroundings and resulting in time-varying constraints as the vehicle navigates among the obstacles. The control system layout is hierarchical: the low-level loops stabilize the vehicle's trajectories and track the set-points commanded by the high-level, mt-MPC controller. The latter is required to plan the UAV trajectory trading off safety, i.e. to avoid collisions with the uncertain obstacles, and exploitation, i.e. to reach an assigned target location. To achieve this goal, mt-MPC considers different future state trajectories in the same Finite Horizon Optimal Control Problem (FHOCP), enabling a partial decoupling between constraint satisfaction (safety) and cost function minimization (exploitation). Recursive feasibility and, consequently, persistent obstacle avoidance guarantees are derived under the assumption of a time invariant environment. The performance of the approach is studied in simulation and compared with that of a standard MPC, showing good improvement.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.30177v1" target="_blank" class="paper-title">Resource-Aware VLA-MPC Co-Location for Efficient Embodied AI</a>
+                        <span class="paper-date">2026-11-23</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Recent advances in embodied artificial intelligence (EAI) have unleashed new potential in many frontiers. Current EAI systems often combine vision-language-action (VLA) inference with high frequency model predictive control (MPC). On mobile GPUs, these workloads are typically serialized, causing control deadline misses. We present Dubot, a framework that automatically schedules VLA inference and MPC on a single mobile GPU. Specifically, Dubot identifies concurrent opportunities and proposes three co-location mechanisms: spatial partitioning, block-level co-location, and intra-block fusion. By leveraging different mechanisms, Dubot enables fine-grained co-location to improve the efficiency of various VLA-MPC operator pairs. Dubot further proposes a co-location optimizer that can determine the optimal co-location schedule under workload dependency, QoS requirements, and hardware-resource constraints. Across representative VLA inference paradigms on NVIDIA Jetson Orin and Thor, Dubot achieves up to 1.4x end-to-end speedup and reduces QoS violations by up to 38%.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.29857v1" target="_blank" class="paper-title">Context-Aware Proactive Self-Adaptation: A Two-Layer Model Predictive Control Approach</a>
+                        <span class="paper-date">2026-11-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 Author's version of an article published in ACM Transactions on Autonomous and Adaptive Systems (TAAS), vol. 21, no. 2, Article 13, 2026. 36 pages</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>In self-adaptive software systems, the role of context is paramount, especially for proactive self-adaptation. Current research, however, does not fully explore context's impact, for example on priorities of the requirements. To address this gap, we introduce a novel contextual goal model to capture these factors and their influence on the system. Using this, we propose a two-layer control mechanism with a context-aware model predictive control to achieve proactive adaptation for the software system and adaptation for the controller itself. By contextual prediction and a more accurate system model, our approach utilizes model predictive control to facilitate timely and efficient system adaptations, improving both performance and adaptability. Meanwhile, we perform requirement adaptation to update the contextual goal model, which in turn updates the objective function and constraints of the controller. Our experimental evaluations across two scenarios demonstrate the significant benefits of our approach in enhancing system performance.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.29748v1" target="_blank" class="paper-title">Performance Evaluation of Nonlinear Model Predictive and Sliding Mode Controllers on a 4-Cable Spatial CSPR in Simscape</a>
+                        <span class="paper-date">2026-11-22</span>
+                    </div>
+                                        <span class="paper-comment">📝 7 pages, 13 figures, 2 tables. Prepared for the 13th RSI International Conference on Robotics and Mechatronics (ICRoM 2025), Tehran, Iran</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This paper offers a comprehensive comparative study between Nonlinear Model Predictive Control (NMPC) and Sliding Mode Control (SMC) applied to a spatial Cable-Suspended Parallel Robot (CSPR) actuated by four cables. The robot is modeled in two parallel ways: (i) via an analytical dynamic model with included cable elasticity and frictional losses, and (ii) in MATLAB Simscape Multibody, capturing realistic physical effects. Both controllers are implemented under identical reference trajectories, system constraints, and tuning strategies. Our results show that NMPC achieves superior tracking accuracy and stronger disturbance rejection compared to SMC, but at the cost of higher computational demand. Moreover, both controllers were tested on an analytical model of the robot and a Simscape model. The close agreement between the two, for both control schemes, confirms the accuracy of the analytical formulation and its consistency with the physics-based simulation. The study highlights the value of physics-based simulation as a complementary tool for validating advanced controllers under realistic conditions, and demonstrates that NMPC offers superior performance for the studied high-precision, constrained CSPR.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.29609v1" target="_blank" class="paper-title">JEPA-Shield: Safe Diffusion Planning with Latent World Models via Conformal Shielding</a>
+                        <span class="paper-date">2026-11-22</span>
+                    </div>
+                                        <span class="paper-comment">📝 Project page: https://www.taekyung.me/jepa-shield</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Latent world models enable planning from images, but their predictions do not directly establish whether a robot will satisfy physical constraints. We present JEPA-Shield, which connects a frozen action-conditioned Joint-Embedding Predictive Architecture (JEPA) world model to task-space safety enforcement. Two downstream models predict relative motion from imagined latent rollouts and decode unsafe geometry from the current image. Split conformal prediction turns end-to-end motion-prediction errors into multi-horizon uncertainty tubes. A backup-based shield checks these tubes against physical constraints and screens both candidate trajectories and final proposals in diffusion-inspired sampling-based model predictive control. Under the stated exchangeability and initial-backup assumptions, we establish probabilistic constraint satisfaction at action-block boundaries for a returned plan executed without replanning. We also introduce VParkBench, with geometric car and tractor-trailer parking tasks and a editable photorealistic Gaussian-splatting environment. In closed-loop evaluation, JEPA-Shield achieves success rates of 84.4%, 82.3%, and 99.0%, respectively, with no observed constraint violations. Ablations show complementary benefits from shielding and uncertainty calibration. The results demonstrate the importance of grounding latent world-model predictions in task-space quantities and explicitly accounting for prediction uncertainty in safety-critical planning.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2509.22815v2" target="_blank" class="paper-title">Teleoperator-Aware and CBF-Based Adaptive Nonlinear MPC for Shared Autonomy in Obstacle Avoidance of Legged Robots</a>
+                        <span class="paper-date">2026-11-21</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Safe and effective collaboration between humans and autonomous legged robots is a fundamental challenge in shared autonomy, particularly for teleoperated systems navigating cluttered environments. Shared autonomy for legged robots remains challenging due to uncertain human commands, collision-avoidance requirements, and the need to coordinate high-level planning with dynamically feasible locomotion. This paper presents a teleoperator-aware, control barrier function (CBF)-based, adaptive nonlinear model predictive control (ANMPC) framework for shared autonomy of quadrupedal robots in obstacle-avoidance tasks. The framework employs a prescribed arbitration weight between human and robot actions while modeling human inputs using a noisily rational Boltzmann model, whose parameters are adapted online through a projected gradient descent (PGD) law based on observed joystick commands. CBF constraints are incorporated into a computationally efficient NMPC formulation to promote obstacle avoidance while accounting for predicted human actions. The hierarchical architecture integrates high-level CBF-based ANMPC (10 Hz), mid-level dynamics-aware NMPC (60 Hz) enforcing single rigid body (SRB) dynamics, and low-level nonlinear whole-body control (500 Hz). Human-in-the-loop hardware experiments with ten participants on a Unitree Go2 quadruped demonstrate real-time feasibility and collision-free navigation across 50 trials. Shared autonomy reduced average human control effort by 51% and joystick activity from 88% to 42% of trial time, with comparable obstacle clearance and significantly higher perceived assistance than manual operation. Simulation-based ablation studies demonstrate improved obstacle clearance across operator rationality levels and up to a 66% reduction in median human-action prediction error through online adaptation.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.28978v1" target="_blank" class="paper-title">World Models for Ocean Engineering: A Critical Review of Maritime Autonomy, Adaptive Latent Prediction, Digital Twins, and Biodiversity Monitoring</a>
+                        <span class="paper-date">2026-11-21</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Marine robots face partial observability, non-stationary dynamics, and sparse communication, motivating WMs that learn compact predictive states for planning. This review develops a functional taxonomy of WMs for ocean engineering, focusing on Joint-Embedding Predictive Architectures (JEPAs) and AdaJEPA's test-time adaptation within model predictive control, mapping them to navigation, adaptive sampling, digital twins, and biodiversity monitoring, and separating demonstrated evidence from prospective applications. The synthesis identifies key Gaps: benchmarks, uncertainty calibration, safe adaptation and proposes a research agenda for physics-informed, deployment-adaptive marine WMs validated through simulation and field missions.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.27435v1" target="_blank" class="paper-title">Learned Network Dynamics for Model Predictive Traffic Signal Control under Incidents</a>
+                        <span class="paper-date">2026-11-20</span>
+                    </div>
+                                        <span class="paper-comment">📝 13 pages main manuscript, 26 pages supplementary material (39 pages total)</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Model predictive control (MPC) of urban traffic signals relies on a model of how queues respond to signal decisions, which is hard to specify and calibrate in heterogeneous networks, particularly when incidents change capacities and turning shares. Measurements add a second limitation: the controlled lanes at the stop line are often short, so queues extending upstream of them fall outside lane-level measurements. We propose GNN-MPC, a receding-horizon controller that plans with action-conditioned network dynamics learned by graph neural networks. Phase sequences are coordinated across intersections by approximate best responses, with an acceptance test that keeps the predicted cost no higher than that of the initial plan. In microscopic simulation under non-recurrent incidents, GNN-MPC reduces travel time and increases completed trips relative to all tested controllers, on a homogeneous grid and a heterogeneous 21-intersection network. Controlled comparisons on the heterogeneous network distinguish the roles of observation and prediction. With nearly as many vehicles entering the network, GNN-MPC reduces travel time by 13% relative to MaxPressure with the same upstream measurement, and GNN-MPC without the upstream representation does not reproduce its performance. Under the same traffic measurements, planner and objective, replacing the learned dynamics with calibrated store-and-forward predictors increases travel time by 31-34%. Observing hidden demand and predicting its response to control are thus complementary requirements of network-level predictive control.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.26939v1" target="_blank" class="paper-title">Acceleration of Sparse and Irregular Workloads through Energy-Efficient Stream Extensions</a>
+                        <span class="paper-date">2026-11-20</span>
+                    </div>
+                                        <span class="paper-comment">📝 Doctoral Thesis; abstract abridged to fit arXiv character limit</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The slowdown of Moore's law and Dennard scaling has motivated computer architects to uphold performance scaling through architectural specialization. So far, most efforts have focused on highly regular workloads, which exhibit good data locality, ample reuse, and a data-independent execution flow. As this specialization hits diminishing returns, attention shifts towards sparse and irregular workloads, which are essential to applications like sparse neural networks, multiphysics simulations, and graph analytics. However, they lack the convenient properties of highly regular compute that modern architectures are optimized for, resulting in very low (<10%) functional unit utilization on traditional CPUs and GPUs. The most promising approaches to their general hardware acceleration leverage memory streams, which decouple data movement from execution. In this thesis, we explore energy-efficient hardware stream extensions that significantly accelerate sparse and irregular workloads in general-purpose systems without specializing to specific application domains or compromising on regular-workload performance. We design a flexible, core-coupled stream extension supporting affine and indirect streams as well as intersection and union of sparse tensors. We integrate it into an energy-efficient RISC-V compute cluster, achieving significant performance and energy efficiency benefits on general sparse linear algebra, and further use it to accelerate stencil computations, spiking neural network inference, and model-predictive control. We evaluate it at scale in a 432-core 2.5D RISC-V system fabricated in 12nm FinFET, achieving leading compute utilization and energy efficiency on sparse and irregular workloads while remaining competitive on regular workloads. Finally, we extend chip-level interconnects with end-to-end irregular streams, improving performance, energy efficiency, and bus utilization.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>👤 <strong>Hongkun Luo (罗宏昆)</strong> · <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent)">Academic Page</a> · <a href="https://github.com/luohongk" target="_blank" style="color:var(--accent)">GitHub</a></p>
+            <p style="margin-top:8px">🤖 Generated automatically from <a href="https://arxiv.org" style="color:var(--accent)">arXiv</a> · <a href="https://github.com/luohongk/Embodied-AI-Daily" style="color:var(--accent)">GitHub Repo</a></p>
+            <p style="margin-top:4px">Last update: 2026-12-06 (Beijing Time)</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        /* ── Mobile menu ── */
+        function toggleMenu() {
+            var overlay = document.getElementById('mobileNav');
+            var btn = document.getElementById('menuToggle');
+            var open = overlay.classList.toggle('open');
+            btn.textContent = open ? '✕' : '☰';
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+        function closeMenu() {
+            var overlay = document.getElementById('mobileNav');
+            var btn = document.getElementById('menuToggle');
+            overlay.classList.remove('open');
+            btn.textContent = '☰';
+            document.body.style.overflow = '';
+        }
+
+        /* ── Lazy AI-summary renderer ── */
+        // Render markdown + re-typeset MathJax only when a summary is opened.
+        // Math spans ($...$, $$...$$, \(...\), \[...\]) are stashed as
+        // placeholders before marked runs so Markdown never mangles LaTeX.
+        function renderAISummary(details) {
+            if (!details.dataset.lazy) return;   // already rendered
+            var rawMd = details.dataset.md || '';
+
+            // Decode HTML entities we encoded in Python.
+            // Order matters: &amp; must be last (it re-encodes other entities).
+            rawMd = rawMd
+                .replace(/&#10;/g, '\n')
+                .replace(/&quot;/g, '"')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&amp;/g, '&');
+
+            // 1. Stash math spans.
+            var store = [];
+            function stash(m) { store.push(m); return '\x02MATH' + (store.length - 1) + 'END\x03'; }
+            var protected_ = rawMd
+                .replace(/\$\$[\s\S]+?\$\$/g, stash)
+                .replace(/\\\[[\s\S]+?\\\]/g, stash)
+                .replace(/\$[^$\n]+?\$/g, stash)
+                .replace(/\\\([\s\S]+?\\\)/g, stash);
+
+            // 2. Render markdown.
+            var html = (typeof marked !== 'undefined')
+                ? marked.parse(protected_)
+                : '<pre>' + protected_.replace(/</g, '&lt;') + '</pre>';
+
+            // 3. Restore math spans verbatim.
+            store.forEach(function(expr, i) {
+                html = html.split('\x02MATH' + i + 'END\x03').join(expr);
+            });
+
+            // 4. Inject into DOM.
+            var container = details.querySelector('.ai-content');
+            if (container) container.innerHTML = html;
+
+            // 5. Ask MathJax to typeset just this element.
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([container]).catch(function(e) {
+                    console.warn('MathJax typeset error:', e);
+                });
+            }
+
+            // Mark done so we never re-render.
+            delete details.dataset.lazy;
+            delete details.dataset.md;
+        }
+
+        // Wire up all existing .ai-summary elements.
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('details.ai-summary[data-lazy]').forEach(function(det) {
+                det.addEventListener('toggle', function () {
+                    if (det.open) renderAISummary(det);
+                }, { once: true });
+            });
+        });
+    </script>
+</body>
+</html>
