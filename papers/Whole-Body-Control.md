@@ -2,7 +2,7 @@
 
 > **79 papers** fetched from arXiv for the keyword **Whole-Body Control**.
 
-> Last update: 2026-12-06
+> Last update: 2026-12-07
 
 [← Back to README](../README.md)
 
