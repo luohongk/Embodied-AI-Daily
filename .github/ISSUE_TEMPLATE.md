@@ -1,5 +1,5 @@
 ---
-title: Latest 10 Papers - December 07, 2026
+title: Latest 10 Papers - December 08, 2026
 labels: documentation
 ---
 **Please check the [Github](https://github.com/luohongk/DailyArXiv) page for a better reading experience and more papers.**
@@ -7,20 +7,23 @@ labels: documentation
 ## Continuous Learning
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
+| **[A Distributionally Robust Reinforcement Learning Framework for Constrained Urban EV Dispatch](https://arxiv.org/abs/2604.25848v3)** | 2026-12-07 |  |
+| **[Understanding Replay Generalization in Continual Learning: A Layer-wise Information-Theoretic Analysis](https://arxiv.org/abs/2608.11690v2)** | 2026-12-07 |  |
+| **[RetroNav: Scene-Grounded Retrospection and Retry for Self-Evolving Lifelong Navigation](https://arxiv.org/abs/2610.35172v2)** | 2026-12-06 |  |
+| **[FLAME: Adaptive Mixture-of-Experts for Continual Multimodal Multi-Task Learning](https://arxiv.org/abs/2605.09355v3)** | 2026-12-06 | <details><summary>NeurI...</summary><p>NeurIPS 2026; 52 pages, 23 figures, 24 tables</p></details> |
+| **[BluePixel: Toward Native 4K Agentic Image Editing](https://arxiv.org/abs/2610.19882v3)** | 2026-12-05 | <details><summary>25 pa...</summary><p>25 pages. Project page: https://tech.vivo.com/BluePixel</p></details> |
+| **[TRACE: Continual Learning for Pretrained ECG Foundation Models](https://arxiv.org/abs/2612.05106v2)** | 2026-12-05 | <details><summary>Accep...</summary><p>Accepted to AAAI 2027 (Main Technical Track). Extended version with technical appendices. Code: https://github.com/IMLfsv/TRACE/</p></details> |
+| **[Trust-region Constraint Improves Continual Learning of Self-distillation Fine-tuning](https://arxiv.org/abs/2612.08430v1)** | 2026-12-04 |  |
+| **[SPM: Surgical Plasticity Maintenance for Lifelong Reinforcement Learning in Big-World Environments](https://arxiv.org/abs/2612.08289v1)** | 2026-12-04 | <details><summary>17 pa...</summary><p>17 pages, 10 figures, code: https://github.com/jack-sherman01/rlBigWorld.git</p></details> |
 | **[Where Did the Stability-Plasticity Dilemma Go? Rethinking Continual CLIP Benchmarks](https://arxiv.org/abs/2612.07648v1)** | 2026-12-04 | <details><summary>17 pa...</summary><p>17 pages, 10 figures, 11 tables. Code: https://github.com/yasserben/RouteDumb</p></details> |
 | **[Self-Adaptive Online Continual Learning with Certified Timeliness on Embedded GPUs](https://arxiv.org/abs/2612.07583v1)** | 2026-12-04 |  |
-| **[EWC-IA3: Adapter Geometry Determines Forgetting in Continual Parameter-Efficient Fine-Tuning](https://arxiv.org/abs/2612.04849v2)** | 2026-12-04 | <details><summary>Accep...</summary><p>Accepted at the 41st Annual AAAI Conference on Artificial Intelligence (AAAI-27). Extended version with the technical appendix</p></details> |
-| **[DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale](https://arxiv.org/abs/2612.04162v2)** | 2026-12-04 |  |
-| **[Qu-LoRA: Discovering and Overcoming the Frozen-Adapter Bottleneck in LoRA-Based Continual Learning](https://arxiv.org/abs/2612.06733v1)** | 2026-12-04 | 24 page, 5 figures |
-| **[EBM: Evolving Belief Memory for Continual Learning Agents](https://arxiv.org/abs/2612.06712v1)** | 2026-12-04 |  |
-| **[CaliPath: Causally Calibrated Shared and Routed Pathways for Continual Learning](https://arxiv.org/abs/2612.05589v1)** | 2026-12-03 | <details><summary>18 pa...</summary><p>18 pages, 10 figures, 6 tables</p></details> |
-| **[Similar yet Better Apart: Learning Routable and Specialized CLIP Experts for General Continual Learning](https://arxiv.org/abs/2612.05488v1)** | 2026-12-03 | <details><summary>Accep...</summary><p>Accepted at AAAI 2027. Includes supplementary material</p></details> |
-| **[Source-Free Cross-Domain Continual Learning via Orthogonal Sharpness-Aware Vision Language Models](https://arxiv.org/abs/2612.05443v1)** | 2026-12-03 | <details><summary>Code:...</summary><p>Code: https://github.com/amri-muhaimin-au/osa-vlm</p></details> |
-| **[Compatible Multimodal Continual Learning Across Model Upgrades](https://arxiv.org/abs/2612.05233v1)** | 2026-12-03 | <details><summary>Proje...</summary><p>Project website at https://cobe.marcogarosi.com</p></details> |
 
 ## Feed Forward Reconstruction
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
+| **[T-LRM: teporal-aware LRM for multi-view dynamic scene reconstruction](https://arxiv.org/abs/2612.10215v1)** | 2026-12-07 |  |
+| **[GenComplete: Scan Completion with Generative Shape Priors](https://arxiv.org/abs/2612.09978v1)** | 2026-12-06 | <details><summary>Proje...</summary><p>Project page: https://ychgoaround.github.io/projects/GenComplete/</p></details> |
+| **[ParS3R: Feed-Forward Part-Aware Hierarchical Semantic 3D Scene Reconstruction](https://arxiv.org/abs/2612.09524v1)** | 2026-12-06 | <details><summary>Accep...</summary><p>Accepted to AAAI 2027. 9 pages, 5 figures, 7 tables. Project page: https://uan021112.github.io/ParS3R/</p></details> |
 | **[IGGT4D: Streaming 4D Instance-Grounded Geometry Transformer](https://arxiv.org/abs/2607.19228v2)** | 2026-12-04 | <details><summary>Proje...</summary><p>Project Page: https://iggt4d.github.io</p></details> |
 | **[Skip the Calibration Dance: Targetless Multi-Eye Hand-Eye Calibration from Routine Robot Motion](https://arxiv.org/abs/2612.06050v1)** | 2026-12-03 |  |
 | **[CARGO: Camera-frame Adaptation by Relational Global distillatiOn](https://arxiv.org/abs/2610.01589v2)** | 2026-12-03 |  |
@@ -28,55 +31,54 @@ labels: documentation
 | **[GRACE: Generalizable Reconstruction Across Cameras and Environments](https://arxiv.org/abs/2612.03061v1)** | 2026-12-02 |  |
 | **[Towards Self-Supervised, Generalizable and Decomposable 4D Driving Scene Reconstruction](https://arxiv.org/abs/2612.02742v1)** | 2026-12-01 | <details><summary>Publi...</summary><p>Published at the Fourtieth Annual Conference on Neural Information Processing Systems (NeurIPS 2026)</p></details> |
 | **[One Shot, Any View: High-Fidelity Video Reshooting with Geometry Guidance and Visual References](https://arxiv.org/abs/2611.24253v2)** | 2026-12-01 | <details><summary>Techn...</summary><p>Technical report. 19 pages, 14 figures, 3 tables, Homepage:https://khuangvision.github.io/one_shot_any_view/</p></details> |
-| **[Scaffold3D: SfM-Conditioned Pointmap Prediction for Multi-View 3D Reconstruction](https://arxiv.org/abs/2611.41905v1)** | 2026-11-30 | <details><summary>Accep...</summary><p>Accepted at NeurIPS 2026. Project page: https://ethz-vlg.github.io/scaffold3d</p></details> |
-| **[FlowSplat: Global Gaussian Allocation for Sparse-View Reconstruction Using Normalizing Flows](https://arxiv.org/abs/2611.41893v1)** | 2026-11-30 |  |
-| **[Keystone: Proper Refinement Matters More Than Accurate SfM Initialization](https://arxiv.org/abs/2611.39121v1)** | 2026-11-28 |  |
 
 ## Vision and Language Navigation
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
+| **[Verify then Steer: Progress Hallucination-Aware Recovery for Continuous Vision-and-Language Navigation](https://arxiv.org/abs/2611.32400v2)** | 2026-12-07 |  |
+| **[HumanWay: Human-Centric Social Reasoning and Trajectory-Guided Planning for Zero-Shot Vision-and-Language Navigation in Dynamic Multi-Human Environments](https://arxiv.org/abs/2612.09913v1)** | 2026-12-06 |  |
+| **[What Should a Navigator Remember? Spatiotemporal Memory for Zero-Shot Vision-Language Navigation](https://arxiv.org/abs/2610.38318v3)** | 2026-12-06 | <details><summary>27 pa...</summary><p>27 pages, 7 figures, 11 Tables</p></details> |
+| **[TRACE-J: Task-State Revision with Action-Conditioned Experience for Vision-and-Language Navigation](https://arxiv.org/abs/2612.08977v1)** | 2026-12-05 |  |
+| **[LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation](https://arxiv.org/abs/2612.08956v1)** | 2026-12-05 | <details><summary>26 pa...</summary><p>26 pages, including supplementary material</p></details> |
 | **[Which Errors Change the Stop? Exact Stopping Diagnostics for Vision-and-Language Navigation](https://arxiv.org/abs/2612.07064v1)** | 2026-12-04 | <details><summary>8 pag...</summary><p>8 pages. arXiv preprint of a paper submitted to IEEE Robotics and Automation Letters</p></details> |
 | **[How Far Can We Compress? On the Limits of KV Caching for Vision-and-Language Navigation](https://arxiv.org/abs/2612.06975v1)** | 2026-12-04 | <details><summary>24 pa...</summary><p>24 pages, 10 figures, 19 tables (including supplementary material)</p></details> |
 | **[SURE: Dual-Source Uncertainty-Aware Historical Memory for Aerial Vision-Language Navigation](https://arxiv.org/abs/2612.03878v1)** | 2026-12-02 | <details><summary>8 pag...</summary><p>8 pages, 4 figures, 4 tables</p></details> |
 | **[HAM-VLN: Harnessing Hierarchical Agentic Memory for Zero-Shot Vision-and-Language Navigation](https://arxiv.org/abs/2607.29600v2)** | 2026-12-02 |  |
 | **[ArbiterVLN: Bounded Test-Time Arbitration for Vision-and-Language Navigation](https://arxiv.org/abs/2612.01567v1)** | 2026-12-01 | <details><summary>21 pa...</summary><p>21 pages, 11 figures, 9 tables</p></details> |
-| **[ScaffoldNav: Geometric Scaffolding for Efficient Vision-Language Navigation](https://arxiv.org/abs/2610.02697v2)** | 2026-12-01 |  |
-| **[FaB-Fly: Foresight and Backtracking for Aerial Vision-and-Language Navigation](https://arxiv.org/abs/2612.01211v1)** | 2026-12-01 |  |
-| **[ScoutNav: Look-Act Decoupling for Cost-Efficient Agentic Vision-and-Language Navigation](https://arxiv.org/abs/2611.41535v1)** | 2026-11-30 |  |
-| **[EmbodiedBrain: 3D Visual Harness for Embodied Agents](https://arxiv.org/abs/2611.39655v1)** | 2026-11-29 | <details><summary>Proje...</summary><p>Project page: https://aim-uofa.github.io/EmbodiedBrain/</p></details> |
-| **[ReCoNav: On-Demand Compensation for Quantized Vision-and-Language Navigation](https://arxiv.org/abs/2611.39103v1)** | 2026-11-28 |  |
 
 ## Vision Language Action
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
-| **[Denoising Predictive Coding: End-to-End Generative World Models](https://arxiv.org/abs/2612.07941v1)** | 2026-12-04 | <details><summary>https...</summary><p>https://kdwonn.github.io/dpc/</p></details> |
-| **[TempoLAM: Stable Event Content and Adaptive Temporal Alignment for Long-Horizon Manipulation](https://arxiv.org/abs/2612.07906v1)** | 2026-12-04 | <details><summary>14 pa...</summary><p>14 pages, 5 figures. Includes supplementary material</p></details> |
-| **[FIVE-VLA: Fast and EffectIVE Autonomous Driving with Recurrent Action Memory](https://arxiv.org/abs/2609.18623v2)** | 2026-12-04 | <details><summary>Accep...</summary><p>Accepted to NeurIPS 2026</p></details> |
-| **[LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation](https://arxiv.org/abs/2612.07734v1)** | 2026-12-04 |  |
-| **[AM-TEC: Action-Relevant Multimodal Token Routing via Expert Choice in Vision-Language-Action Models](https://arxiv.org/abs/2612.07450v1)** | 2026-12-04 | <details><summary>Accep...</summary><p>Accepted to AAAI 2027. Includes supplementary material</p></details> |
-| **[Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models](https://arxiv.org/abs/2612.07033v1)** | 2026-12-04 | <details><summary>22 pa...</summary><p>22 pages, 16 figures. Project page: https://thesleepypig.github.io/Sight-RLT-web/</p></details> |
-| **[From Expert Paths to Task Failure: Visual Backdoors in MoE Robot Policies](https://arxiv.org/abs/2612.07000v1)** | 2026-12-04 |  |
-| **[TRACE: Tracking Intra- and Inter-Chunk Evolution via Action-to-Action Attention for VLA Failure Detection](https://arxiv.org/abs/2612.06941v1)** | 2026-12-04 |  |
-| **[Imitation Policies Fail Between Contacts: From Target Capability to Data Requirements](https://arxiv.org/abs/2612.05635v2)** | 2026-12-04 | 6 pages, 5 figures |
-| **[Blackout vs. Freeze: Analyzing Physical Failure Modes of VLAs under Camera Faults](https://arxiv.org/abs/2609.39145v2)** | 2026-12-04 |  |
+| **[Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](https://arxiv.org/abs/2611.34778v2)** | 2026-12-07 |  |
+| **[Bridge-WAM: Bridging Predictive World Modeling and One-Step Vision-Language-Action Control](https://arxiv.org/abs/2612.10340v1)** | 2026-12-07 | 10 pages |
+| **[Behavior-Aligned Embodied Visual Restoration for Vision-Language-Action Models in Smoke-Obscured Environments](https://arxiv.org/abs/2612.10315v1)** | 2026-12-07 | <details><summary>Proje...</summary><p>Project page: https://github.com/QianfengY/SmokeVLA</p></details> |
+| **[Compositional Scene-Task Transfer for Multi-Task Multi-Scene Robot Learning](https://arxiv.org/abs/2612.10306v1)** | 2026-12-07 |  |
+| **[WorldBind: Binding Intent and Consequence for Vision-Language-Action Policies](https://arxiv.org/abs/2612.10297v1)** | 2026-12-07 | <details><summary>Accep...</summary><p>Accepted to WACV 2027 (Applications Track). 12 pages (8 main + references), 6 figures, 5 tables</p></details> |
+| **[Sisyphus Never Stops: Task-Agnostic Object Reset Toward Unattended Real-Robot Manipulation](https://arxiv.org/abs/2612.10240v1)** | 2026-12-07 | <details><summary>18 pa...</summary><p>18 pages, 11 figures, 21 tables. Project page: https://zhaooo1166.github.io/Sisyphus/</p></details> |
+| **[Game Agents Are Zero-Shot Robot Agents: Gamified Embodiment Alignment for Contact-Rich Manipulation](https://arxiv.org/abs/2612.10228v1)** | 2026-12-07 | <details><summary>11 pa...</summary><p>11 pages, 6 figures, 7 tables, 1 algorithm. Preprint</p></details> |
+| **[PhysicalHarm: Safety Testing of Foundation Models for Robotics](https://arxiv.org/abs/2612.10080v1)** | 2026-12-06 | <details><summary>An op...</summary><p>An open benchmark and community infrastructure. Leaderboard: https://physicalharm.pages.dev/</p></details> |
+| **[NeuroSafeNav: Scene-Adaptive Neuro-Symbolic Navigation with Cascade Caching and Spatial Memory](https://arxiv.org/abs/2612.10030v1)** | 2026-12-06 |  |
+| **[RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench](https://arxiv.org/abs/2612.09980v1)** | 2026-12-06 | <details><summary>25 pa...</summary><p>25 pages, 17 figures, 16 tables. Project page: https://cscg.fit/roboshadow/</p></details> |
 
 ## World Model
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
-| **[Re-Aim: Correcting Trajectory Drift in Frozen Video World Models](https://arxiv.org/abs/2612.07976v1)** | 2026-12-04 |  |
-| **[A Simple World Action Model](https://arxiv.org/abs/2612.07966v1)** | 2026-12-04 | <details><summary>Proje...</summary><p>Project page: https://haodong2000.github.io/FAR/</p></details> |
-| **[Denoising Predictive Coding: End-to-End Generative World Models](https://arxiv.org/abs/2612.07941v1)** | 2026-12-04 | <details><summary>https...</summary><p>https://kdwonn.github.io/dpc/</p></details> |
-| **[Logic-Guided Socially-aware Robot Navigation World Model](https://arxiv.org/abs/2510.23509v4)** | 2026-12-04 |  |
-| **[Beyond Pixels: Grounding Video World Models with State-Centric Information](https://arxiv.org/abs/2612.07837v1)** | 2026-12-04 | <details><summary>http:...</summary><p>http://kyutai.org/beyondpixels</p></details> |
-| **[Operon-aware graph models for bacterial stress dynamics, epistasis, and cross-species benchmarking](https://arxiv.org/abs/2612.07818v1)** | 2026-12-04 |  |
-| **[Invariance Is Not Enough: Action-Grounding for Distractor-Robust Planning with JEPA World Models](https://arxiv.org/abs/2612.07779v1)** | 2026-12-04 |  |
-| **[UnloadBench: A Closed-Loop, Ground-Truth-Free Benchmark for Robotic Truck Unloading and Depalletizing](https://arxiv.org/abs/2612.02100v2)** | 2026-12-04 |  |
-| **[PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game](https://arxiv.org/abs/2612.07628v1)** | 2026-12-04 | <details><summary>33 pa...</summary><p>33 pages. Project page: https://sisyphm.com/pokeworld-page/</p></details> |
-| **[MaskWM: Object-Centric World Modeling via Mask-Derived Geometry](https://arxiv.org/abs/2612.07627v1)** | 2026-12-04 | <details><summary>23 pa...</summary><p>23 pages, including supplementary material</p></details> |
+| **[SemWM: Data-Efficient Streaming World Models with Semantic Action Priors](https://arxiv.org/abs/2612.10366v1)** | 2026-12-07 |  |
+| **[Do multimodal models imagine electric sheep?](https://arxiv.org/abs/2605.09693v2)** | 2026-12-07 | <details><summary>Publi...</summary><p>Published at NeurIPS 2026</p></details> |
+| **[Bridge-WAM: Bridging Predictive World Modeling and One-Step Vision-Language-Action Control](https://arxiv.org/abs/2612.10340v1)** | 2026-12-07 | 10 pages |
+| **[WM-DAgger: Enabling Efficient Data Aggregation for Imitation Learning with World Models](https://arxiv.org/abs/2604.11351v2)** | 2026-12-07 | <details><summary>Publi...</summary><p>Published in IEEE Robotics and Automation Letters (RA-L)</p></details> |
+| **[From Editable Task Rules to Robot Videos: A Spatiotemporal Code World Model](https://arxiv.org/abs/2612.10326v1)** | 2026-12-07 |  |
+| **[Source Motion Forcing for Trajectory-Consistent Causal Video Generation](https://arxiv.org/abs/2612.10325v1)** | 2026-12-07 |  |
+| **[From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making](https://arxiv.org/abs/2612.03548v2)** | 2026-12-07 | 11 pages, 5 figures |
+| **[Acting Without Knowing: Multimodal Models Do Not Yet Understand the Consequences of Their Actions](https://arxiv.org/abs/2612.10187v1)** | 2026-12-07 | <details><summary>Accep...</summary><p>Accepted at NeurIPS 2026 (Evaluations and Datasets Track)</p></details> |
+| **[Evaluating Physics Evolution Ability of World Models: Benchmark, Criteria, and Rectification](https://arxiv.org/abs/2612.10183v1)** | 2026-12-07 | <details><summary>Proje...</summary><p>Project page: https://1imingwan.github.io/phyevo/</p></details> |
+| **[SealWM: Structured Visual World Model for Reinforcement Learning](https://arxiv.org/abs/2612.10177v1)** | 2026-12-07 | <details><summary>Proje...</summary><p>Project page: https://ruiyang55.github.io/project/sealwm/</p></details> |
 
 ## 3D Foundation Model
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
+| **[T-LRM: teporal-aware LRM for multi-view dynamic scene reconstruction](https://arxiv.org/abs/2612.10215v1)** | 2026-12-07 |  |
+| **[YUBI-Real2Sim: 3DGS Scene Verification for Reliable Policy Evaluation](https://arxiv.org/abs/2610.17521v2)** | 2026-12-06 | Under submission |
 | **[GeoStitch: One Geometry to Stitch Them All](https://arxiv.org/abs/2612.07843v1)** | 2026-12-04 |  |
 | **[Homeward: No Place Like the Training View](https://arxiv.org/abs/2611.24455v3)** | 2026-12-04 | <details><summary>22 pa...</summary><p>22 pages, including supplementary material. Corrected Guobin Shen's affiliation</p></details> |
 | **[Feature-Mesh: Semantic Mesh Reconstruction for Open-Vocabulary 3D Segmentation within One Minute](https://arxiv.org/abs/2612.04966v1)** | 2026-12-03 | <details><summary>18 pa...</summary><p>18 pages. Accepted to ACCV 2026. Supplementary material included</p></details> |
@@ -85,64 +87,62 @@ labels: documentation
 | **[E0.5: Scalable World-Action Modeling on 3D Foundation Models through Future Geometry Prediction and Backbone Mixtures](https://arxiv.org/abs/2610.36011v2)** | 2026-12-01 |  |
 | **[CamChoreo: Understanding Compositional Camera Motion over Time](https://arxiv.org/abs/2608.10932v3)** | 2026-12-01 |  |
 | **[Foresight Forcing: Learning Spatial Foresight for Robotic Manipulation](https://arxiv.org/abs/2611.30963v2)** | 2026-12-01 | <details><summary>Proje...</summary><p>Project website: https://anson2333.github.io/foresight-forcing</p></details> |
-| **[Brain2Vec: A Self-Supervised 3D Foundation Model for Structural Brain MRI](https://arxiv.org/abs/2610.28411v3)** | 2026-11-27 |  |
-| **[UniFoS: Unifying 3D Foundation Priors with Stereo Geometry for Real-Time Human Gaussian Splatting](https://arxiv.org/abs/2611.37087v1)** | 2026-11-27 | <details><summary>Proje...</summary><p>Project page: https://shunyuanzheng.github.io/UniFoS</p></details> |
 
 ## LLM
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
-| **[Which Eviction Policy Should an LLM Cache Use? A Systematic Study Across Workloads, Capacities, and Encoders](https://arxiv.org/abs/2608.20280v3)** | 2026-12-04 | <details><summary>Camer...</summary><p>Camera-ready version, The 10th Machine Learning for Systems Workshop at NeurIPS 2026. 7 pages, 2 figures, 2 tables</p></details> |
-| **[Emergent Misaligned Communication in Long-Horizon Multi-Agent LLM Commerce](https://arxiv.org/abs/2608.14825v4)** | 2026-12-04 |  |
-| **[LLMs for Reliable and Robust Emotion Annotations in Financial Corpora](https://arxiv.org/abs/2612.07863v1)** | 2026-12-04 | <details><summary>37 pa...</summary><p>37 pages, 11 figures. Submitted to Expert Systems with Applications</p></details> |
-| **[Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents](https://arxiv.org/abs/2612.07857v1)** | 2026-12-04 | <details><summary>30 pa...</summary><p>30 pages, 3 figures, 21 tables. Code, preregistrations and cached model outputs: https://github.com/yagobski/EvoPrivacy</p></details> |
-| **[LLM-Enhanced Multi-Hypergraph Diffusion Network for API Recommendation](https://arxiv.org/abs/2612.07840v1)** | 2026-12-04 |  |
-| **[Accepted but Wrong: Silent Failures of LLM Code Repairs after API Migrations](https://arxiv.org/abs/2611.08269v3)** | 2026-12-04 | <details><summary>43 pa...</summary><p>43 pages, 2 figures, 25 tables. Code and data: https://github.com/xiaobo-coder/accepted-but-wrong. v3 adds two preregistered replications of the free-form addendum with current frontier models (GPT-6.1-sol/terra, Claude Opus 5.5/Sonnet 5.5) as repairers and blind test writers; abstract, introduction and discussion updated. Fragment-stage results unchanged</p></details> |
-| **[Beyond Query Resampling: Reference-Pool Intervals for System Differences under LLM Relevance Judgments](https://arxiv.org/abs/2612.07802v1)** | 2026-12-04 | <details><summary>30 pa...</summary><p>30 pages, 6 figures, 5 tables</p></details> |
-| **[Loop2Vec: Depth-Recurrent LLMs as Reasoning Retrievers](https://arxiv.org/abs/2612.07682v1)** | 2026-12-04 | <details><summary>Under...</summary><p>Under review at ECIR 2027</p></details> |
-| **[How Much Usable Scientific Knowledge Do Zero-Shot LLMs Bring? A Controlled Evaluation Protocol Applied to Tropical Cyclones](https://arxiv.org/abs/2612.07644v1)** | 2026-12-04 | <details><summary>Accep...</summary><p>Accepted at AAAI-27. Extended version with the supplementary material as an appendix; 27 pages, 12 figures. Code and data: https://github.com/USTC-AI4EEE/StormDesk</p></details> |
-| **[On the Relative Security of Prompt Injection: Mechanised Definitions, Defences and Verdicts for LLM Agents (Extended Version)](https://arxiv.org/abs/2611.11506v2)** | 2026-12-04 |  |
+| **[DiCal: Disagreement-Informed Confidence Calibration for Post-Trained LLMs](https://arxiv.org/abs/2601.04277v2)** | 2026-12-07 |  |
+| **[Aligning LLMs with Strategic Human Feedback: Truthful Aggregation without Monetary Incentives](https://arxiv.org/abs/2612.10364v1)** | 2026-12-07 |  |
+| **[LLM personas reverse where human political disagreement is greatest](https://arxiv.org/abs/2612.10342v1)** | 2026-12-07 |  |
+| **[From Denial to Detour: How Recovery Hints Enable Authorization Bypass in LLM Agents](https://arxiv.org/abs/2611.37500v3)** | 2026-12-07 | <details><summary>v3: a...</summary><p>v3: adds public-configuration experiments in Codex CLI and Gemini CLI, and a follow-up experiment on permitted operations after a denial</p></details> |
+| **[Different Strokes for Different Folks: Memory Transformation Routing for LLM Agents](https://arxiv.org/abs/2612.10320v1)** | 2026-12-07 |  |
+| **[LIMBO: LLM-Guided Interpretable Mechanism-Calibrated Bayesian Optimization](https://arxiv.org/abs/2612.06880v2)** | 2026-12-07 | <details><summary>29 pa...</summary><p>29 pages. Accepted at AAAI 2027. Code available at https://github.com/MingyuanHou/LIMBO</p></details> |
+| **[$R^3$-Bench: LLMs Struggle with Resource-Rational Reasoning under Shared Budgets](https://arxiv.org/abs/2608.16033v2)** | 2026-12-07 | <details><summary>Code ...</summary><p>Code is available at https://github.com/NineAbyss/R-3-Bench . The dataset is available at https://huggingface.co/datasets/R-3-Bench/R-3-Bench</p></details> |
+| **[Beyond Post-hoc Rationales: Improving Reasoning SFT for LLM-based Recommendation](https://arxiv.org/abs/2611.36031v2)** | 2026-12-07 | Accepted to WSDM '27 |
+| **[LLM-GNN Co-Teaching for Few-Shot Graph Learning](https://arxiv.org/abs/2606.11583v2)** | 2026-12-07 | <details><summary>Accep...</summary><p>Accepted at NeurIPS 2026. Camera-ready version with updated title and additional experiments. Code: https://github.com/realjeremybot/LLM-GNN-Coteaching</p></details> |
+| **[Every Token Counts: Mass-Preserving Visual Token Compression for Video LLMs](https://arxiv.org/abs/2612.10261v1)** | 2026-12-07 | <details><summary>27 pa...</summary><p>27 pages, 9 figures, 5 tables. Project page: https://massvid-project.github.io/MassVID-page/</p></details> |
 
 ## VLM
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
-| **[Post-Grasp Retrieval in Cluttered Scenes via Zero-Shot VLM-guided Spatial Reasoning and Active Perception](https://arxiv.org/abs/2612.04919v2)** | 2026-12-04 | <details><summary>10 pa...</summary><p>10 pages, 8 figures, 9 tables, accepted to RA-L 2026</p></details> |
-| **[Generalist VLMs Are (Almost) Natural Earth Observers](https://arxiv.org/abs/2612.06651v1)** | 2026-12-04 |  |
-| **[How Scaling VLMs Trades Cognitive Biases](https://arxiv.org/abs/2507.03123v3)** | 2026-12-03 |  |
-| **[Why Do VLMs Fail at Remote Physiological Measurement? Rethinking with Physiological Grounding and Numerical Alignment](https://arxiv.org/abs/2610.19052v2)** | 2026-12-03 |  |
-| **[What Transfers to Action: Linking VLM Capabilities to VLA Performance](https://arxiv.org/abs/2612.05699v1)** | 2026-12-03 |  |
-| **[ReferClearly - Enabling Referring Segmentation on Specialized Domains with Expressions from Reinforcement Learning Enhanced VLMs](https://arxiv.org/abs/2612.05643v1)** | 2026-12-03 | <details><summary>to be...</summary><p>to be published in VISAPP 2027 - 22nd International Conference on Computer Vision Theory and Applications</p></details> |
-| **[Look Again, Then Trust: Question-Conditioned Zooming for Low-Resolution VLM Inference](https://arxiv.org/abs/2612.05322v1)** | 2026-12-03 | <details><summary>63 pa...</summary><p>63 pages (8-page main text plus appendix)</p></details> |
-| **[Undertone: Personalizing Frozen VLM Aesthetic Judges from Few Ratings](https://arxiv.org/abs/2609.27110v3)** | 2026-12-02 | <details><summary>Accep...</summary><p>Accepted at the WVAQ Workshop at WACV 2027. *Equal contribution: Amit Jadhav and Shaurya Beriwala. 4 pages + references, 2 figures, 2 tables. v1 had a different title ("Feed the Panel Dimensions, Not Verdicts")</p></details> |
-| **[ConVeRT: Verifying Offline VLM Constraints for Weather-Aware Driving Policy Fine-Tuning](https://arxiv.org/abs/2612.04460v1)** | 2026-12-02 |  |
-| **[JeVLM: System 1.5 Made Easy for VLMs](https://arxiv.org/abs/2612.04177v1)** | 2026-12-02 | 17 pages, 5 figures |
+| **[How Far Should a VLM Rely on the Query? Calibrating the Reliability of Query Relevance for Visual Token Pruning](https://arxiv.org/abs/2612.10361v1)** | 2026-12-07 | <details><summary>Accep...</summary><p>Accepted to AAAI 2027 (extended version with appendix)</p></details> |
+| **[An Empirical Study of VLM Pipelines for Long-Document QA](https://arxiv.org/abs/2609.29933v2)** | 2026-12-07 | <details><summary>EMNLP...</summary><p>EMNLP 2026 Industry Track</p></details> |
+| **[VLM Agents Generate Their Own Memories: Distilling Experience into Embodied Programs of Thought](https://arxiv.org/abs/2406.14596v7)** | 2026-12-07 | <details><summary>Proje...</summary><p>Project website: https://ical-learning.github.io/</p></details> |
+| **[Revealing Interpretable Failure Modes of VLMs](https://arxiv.org/abs/2605.12674v2)** | 2026-12-06 |  |
+| **[Pinpointing Targets Beyond Line of Sight: Zero-Shot Wi-Fi Grounding for VLM Navigation](https://arxiv.org/abs/2612.09771v1)** | 2026-12-06 | 6 pages, 3 figures |
+| **[Grounding Isn't Knowing: Do VLMs Need Object Localization for Spatial Reasoning?](https://arxiv.org/abs/2608.23074v2)** | 2026-12-06 |  |
+| **[Despa: Resolving Spatial Collapse in VLMs via Depth-Grounded Geometry](https://arxiv.org/abs/2612.09691v1)** | 2026-12-06 | NeurIPS 2026 |
+| **[Judge Before You Train: Selecting Label-Correct Synthetic Data with a VLM](https://arxiv.org/abs/2612.09655v1)** | 2026-12-06 |  |
+| **[UAVLM: Efficient Real-Time VLMs for UAVs through Content-Aware Token Pruning](https://arxiv.org/abs/2612.09590v1)** | 2026-12-06 | <details><summary>13 pa...</summary><p>13 pages including references, 6 figures, 5 tables; accepted full paper and to be published in the proceedings of 16th International Conference on Pattern Recognition Applications and Methods (ICPRAM 2027)</p></details> |
+| **[CoTaP: Co-Evolving Tools and Policy for Medical VLM Agents](https://arxiv.org/abs/2612.09415v1)** | 2026-12-06 |  |
 
 ## World Action Model
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
-| **[AOPSI: Assisted On-Policy Self-Improvement for World Action Models](https://arxiv.org/abs/2612.07980v1)** | 2026-12-04 |  |
-| **[A Simple World Action Model](https://arxiv.org/abs/2612.07966v1)** | 2026-12-04 | <details><summary>Proje...</summary><p>Project page: https://haodong2000.github.io/FAR/</p></details> |
-| **[Denoising Predictive Coding: End-to-End Generative World Models](https://arxiv.org/abs/2612.07941v1)** | 2026-12-04 | <details><summary>https...</summary><p>https://kdwonn.github.io/dpc/</p></details> |
-| **[CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204v1)** | 2026-12-04 | <details><summary>7 pag...</summary><p>7 pages, 3 figures, 5 tables</p></details> |
-| **[Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching](https://arxiv.org/abs/2612.05187v2)** | 2026-12-04 | <details><summary>13 pa...</summary><p>13 pages, 5 figures, 5 tables. Preprint (v2: strengthened theoretical proofs, fair 5-seed 3,000-episode benchmark with paired Wilcoxon tests)</p></details> |
-| **[MaD-WAM: Unified Masked Discrete World-Action Modeling](https://arxiv.org/abs/2612.07090v1)** | 2026-12-04 |  |
-| **[Beyond Generative Modeling: Harnessing Visual Latent Dynamics for Action Learning](https://arxiv.org/abs/2612.07087v1)** | 2026-12-04 |  |
-| **[WorldVLN: Autoregressive World Action Model for Aerial Vision-Language Navigation](https://arxiv.org/abs/2605.15964v2)** | 2026-12-04 |  |
-| **[SpecMotion: Toward Open-Ended Robot Motion Control](https://arxiv.org/abs/2612.06860v1)** | 2026-12-04 | <details><summary>20 pa...</summary><p>20 pages, 4 figures, 6 tables</p></details> |
-| **[$Φ$-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation](https://arxiv.org/abs/2612.06836v1)** | 2026-12-04 |  |
+| **[Fitting Execution Length to Inference Time for Asynchronous Visuomotor Policies](https://arxiv.org/abs/2612.10255v1)** | 2026-12-07 | <details><summary>22 pa...</summary><p>22 pages, 16 figures, 26 tables. Project page: https://still-tech.github.io/fit/</p></details> |
+| **[PhysicalHarm: Safety Testing of Foundation Models for Robotics](https://arxiv.org/abs/2612.10080v1)** | 2026-12-06 | <details><summary>An op...</summary><p>An open benchmark and community infrastructure. Leaderboard: https://physicalharm.pages.dev/</p></details> |
+| **[RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench](https://arxiv.org/abs/2612.09980v1)** | 2026-12-06 | <details><summary>25 pa...</summary><p>25 pages, 17 figures, 16 tables. Project page: https://cscg.fit/roboshadow/</p></details> |
+| **[DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data](https://arxiv.org/abs/2612.09718v1)** | 2026-12-06 | <details><summary>Proje...</summary><p>Project page: https://zhaorw02.github.io/DexWAM</p></details> |
+| **[TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models](https://arxiv.org/abs/2612.09653v1)** | 2026-12-06 |  |
+| **[SpikeWAM: Spike-Based World Action Model](https://arxiv.org/abs/2612.09558v1)** | 2026-12-06 |  |
+| **[THING: Driving Frozen Vision-Based Robot Policies by Active Touch](https://arxiv.org/abs/2612.09138v1)** | 2026-12-05 | <details><summary>13 pa...</summary><p>13 pages, 4 figures, 6 tables, submitted at RSS 2027</p></details> |
+| **[JEV-WAM: In-Context Learning from Human Ego Demonstrations](https://arxiv.org/abs/2612.09104v1)** | 2026-12-05 |  |
+| **[From Foresight to Insight: Grounding Robotic Manipulation in Physical Dynamics](https://arxiv.org/abs/2612.09072v1)** | 2026-12-05 | 28 pages, 19 figures |
+| **[KIWI: An Adaptive Robot Policy with Key-Interval World Imagination](https://arxiv.org/abs/2612.08995v1)** | 2026-12-05 |  |
 
 ## Gaussian Splatting
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
-| **[DYNAMITE: An Audio-Driven Talking Head Dataset with Natural Head Pose and Gaze](https://arxiv.org/abs/2612.07516v1)** | 2026-12-04 | <details><summary>Accep...</summary><p>Accepted to the Forty-First AAAI Conference on Artificial Intelligence (AAAI-27). Extended version with appendix</p></details> |
-| **[AgriChrono: A Longitudinal Dataset and Benchmark for Novel-View Synthesis of Field-Grown Crops](https://arxiv.org/abs/2508.18694v5)** | 2026-12-04 | <details><summary>Keywo...</summary><p>Keywords: Agricultural robotics, Multimodal dataset, Longitudinal crop monitoring, Illumination variability, 3D Gaussian Splatting, Novel view synthesis, 3D Reconstruction</p></details> |
-| **[GSteeR: Steering Feed-Forward Gaussian Splatting with Ray-Space Gradient Feedback](https://arxiv.org/abs/2612.07225v1)** | 2026-12-04 | Under Review |
-| **[Martine: Benchmarking Multi-View 3D Surface Reconstruction Across Viewpoint Coverage, Resolution, and Lighting](https://arxiv.org/abs/2611.11602v2)** | 2026-12-04 | <details><summary>Accep...</summary><p>Accepted at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026), Track on Evaluations and Datasets. 23 pages, 14 figures, 8 tables. v2: results updated to dataset version 4.0, https://doi.org/10.7910/DVN/2BEPEH. Project page: https://martine-benchmark.github.io/</p></details> |
-| **[3D gaussian splatting in construction - fundamentals and applications](https://arxiv.org/abs/2612.07166v1)** | 2026-12-04 |  |
-| **[A natural language interface for urban 3DGS scene representations using large language models](https://arxiv.org/abs/2612.07126v1)** | 2026-12-04 |  |
-| **[EventGS-SLAM: Event-Guided RGB-D Gaussian Splatting SLAM under Motion Blur and Low Illumination](https://arxiv.org/abs/2612.06921v1)** | 2026-12-04 |  |
-| **[Frugal-GS: Democratizing Large-Scale 3DGS Training via Locality-Diversity Aware Image Reordering and Attribute-wise Sparse Adam](https://arxiv.org/abs/2612.06914v1)** | 2026-12-04 | <details><summary>14 pa...</summary><p>14 pages. Accepted to AAAI 2027. Extended version with supplementary material</p></details> |
-| **[StructArt: Dense-to-Structural Representation and Learning for Physical Articulation Inference](https://arxiv.org/abs/2612.06891v1)** | 2026-12-04 |  |
-| **[LightHarmony3D: Harmonizing Illumination and Shadows for Physically Based Object Insertion into Gaussian Splatting Scenes](https://arxiv.org/abs/2603.29209v2)** | 2026-12-04 |  |
+| **[3D Consistency Tokens: Explicit Geometric Anchors for Feedforward 3D Gaussian Splatting](https://arxiv.org/abs/2612.09874v1)** | 2026-12-06 | <details><summary>Proje...</summary><p>Project page: https://stnamjef.github.io/3DConsistencyTokens/</p></details> |
+| **[CityLoop: Sandbox for Tool-Grounded Urban Navigation](https://arxiv.org/abs/2612.09755v1)** | 2026-12-06 |  |
+| **[ViPFixer: View-Aware Video Diffusion with Anchored Photographic Memory for Repairing 3D Gaussian Splatting Renders](https://arxiv.org/abs/2612.09748v1)** | 2026-12-06 | Under review |
+| **[CryoSHARP: A Unified Gaussian Splatting Framework for Homogeneous and Heterogeneous Cryo-EM Reconstruction](https://arxiv.org/abs/2612.09739v1)** | 2026-12-06 | <details><summary>15 pa...</summary><p>15 pages, 7 figures, 9 tables, including supplementary material</p></details> |
+| **[Diff3R: Feed-forward 3D Gaussian Splatting with Uncertainty-aware Differentiable Optimization](https://arxiv.org/abs/2604.01030v2)** | 2026-12-06 | <details><summary>Proje...</summary><p>Project page: https://liu115.github.io/diff3r, Video: https://www.youtube.com/watch?v=IxzNSAdUY70</p></details> |
+| **[JADE-GS: Jointly Adaptive Deblurring Evidence via Scene-Conditioned Admission for Event-Assisted 3D Gaussian Splatting](https://arxiv.org/abs/2607.14990v3)** | 2026-12-06 |  |
+| **[YUBI-Real2Sim: 3DGS Scene Verification for Reliable Policy Evaluation](https://arxiv.org/abs/2610.17521v2)** | 2026-12-06 | Under submission |
+| **[GaussFlaw: Fine-Grained Perceptual Diagnosis for 3D Gaussian Splatting](https://arxiv.org/abs/2611.02767v2)** | 2026-12-06 | <details><summary>Accep...</summary><p>Accepted by AAAI 2027</p></details> |
+| **[Grow with the Flow: 4D Reconstruction of Growing Plants with Gaussian Flow Fields](https://arxiv.org/abs/2602.08958v4)** | 2026-12-06 | <details><summary>28 pa...</summary><p>28 pages (12 pages main paper, 16 pages references and appendix). Added non-monotonic growth experiment (leaf shedding and regrowth), time-varying color flow, and expanded experimental details. Project page: https://weihanluo.ca/growflow/</p></details> |
+| **[GraphWrit3R: End-to-End 3D Scene Graph Writing](https://arxiv.org/abs/2609.31595v2)** | 2026-12-06 | <details><summary>Proje...</summary><p>Project page at https://graphwrit3r.insait.ai</p></details> |
 
 ## Visual SLAM
 | **Title** | **Date** | **Comment** |
@@ -175,6 +175,7 @@ labels: documentation
 ## Visual Inertial Odometry
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
+| **[LIVIO: A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization](https://arxiv.org/abs/2612.08793v1)** | 2026-12-05 | <details><summary>Publi...</summary><p>Published in IEEE Sensors Journal</p></details> |
 | **[CoKIO: Command-Conditioned Kinematic-Inertial Odometry with Visual Fusion for Quadruped Robots](https://arxiv.org/abs/2612.04854v1)** | 2026-12-03 |  |
 | **[A 360 Vision Dataset for Two-Wheeler-Centric Autonomous Driving in Mixed Traffic](https://arxiv.org/abs/2611.35802v2)** | 2026-12-02 |  |
 | **[SplatTether: Tightly Coupled Visual-Inertial Localization with 3D Gaussian Splatting Maps via Learned Correspondence Uncertainty](https://arxiv.org/abs/2611.35452v1)** | 2026-11-26 | <details><summary>16 pa...</summary><p>16 pages, 7 figures, including supplementary material</p></details> |
@@ -184,7 +185,6 @@ labels: documentation
 | **[NIF-VIO: Visual--Inertial Odometry Across Inertial and Non-Inertial Reference Frames](https://arxiv.org/abs/2611.13662v2)** | 2026-11-18 |  |
 | **[DGV-DLIVO: Degeneracy-Guided Visual Fusion for Direct LiDAR-Inertial-Visual Odometry in Degenerate Tunnel Environments](https://arxiv.org/abs/2611.22385v1)** | 2026-11-17 |  |
 | **[Polygraph: Large-Scale Multi-Session Trajectory Optimization using Pose Graphs](https://arxiv.org/abs/2611.21163v1)** | 2026-11-16 |  |
-| **[WinDEX: Metric 3D Hand Motion Reconstruction in the Wild for Dexterous Teleoperation and Policy Learning](https://arxiv.org/abs/2611.21143v1)** | 2026-11-16 |  |
 
 ## Lidar SLAM
 | **Title** | **Date** | **Comment** |
@@ -231,6 +231,7 @@ labels: documentation
 ## Graph Optimization
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
+| **[DROGO: Default Representation Objective via Graph Optimization in Reinforcement Learning](https://arxiv.org/abs/2602.00403v2)** | 2026-12-05 | NeurIPS 2026 |
 | **[VIStream: Visual-Inertial Fusion with Streaming 3D Model for Robust Tracking and Dense Reconstruction](https://arxiv.org/abs/2612.04142v1)** | 2026-12-02 |  |
 | **[Contracted Derivatives for Multibody Dynamics: Analysis and Optimization](https://arxiv.org/abs/2612.03114v1)** | 2026-12-02 |  |
 | **[AgroMap3D: Reliability-Aware Dense Mapping from Agricultural UAV Video](https://arxiv.org/abs/2612.01640v1)** | 2026-12-01 | <details><summary>Accep...</summary><p>Accepted for publication at WACV 2027. Supplementary PDF available under Ancillary files. DeepPlants project page: https://deepplants.github.io/agromap3d/</p></details> |
@@ -240,7 +241,6 @@ labels: documentation
 | **[CoE-Agent: Co-Evolving Patient-Doctor Agents via Interactive Policy Graph Optimization for Clinical Decision Making](https://arxiv.org/abs/2611.35995v1)** | 2026-11-26 | <details><summary>Accep...</summary><p>Accepted at NeurIPS 2026. 20 pages, 9 figures, 6 tables. Code: https://github.com/hotdogisme/CoE-Agent</p></details> |
 | **[MSRyzen: An Agentic Platform for Unified Proteomics Analysis and Evidence-Centric Visualization](https://arxiv.org/abs/2611.27246v1)** | 2026-11-20 |  |
 | **[Generalizing Test-time Compute-optimal Scaling as an Optimizable Graph](https://arxiv.org/abs/2511.00086v2)** | 2026-11-20 | <details><summary>Accep...</summary><p>Accepted by NeurIPS 2026</p></details> |
-| **[SPARSER: Sparse Variable Projection by Exploiting Separable Structure in Robotic Perception](https://arxiv.org/abs/2609.24708v2)** | 2026-11-17 |  |
 
 ## Dynamic SLAM
 | **Title** | **Date** | **Comment** |
@@ -287,30 +287,30 @@ labels: documentation
 ## Autonomous Driving
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
-| **[FIVE-VLA: Fast and EffectIVE Autonomous Driving with Recurrent Action Memory](https://arxiv.org/abs/2609.18623v2)** | 2026-12-04 | <details><summary>Accep...</summary><p>Accepted to NeurIPS 2026</p></details> |
-| **[Beyond Pixels: Grounding Video World Models with State-Centric Information](https://arxiv.org/abs/2612.07837v1)** | 2026-12-04 | <details><summary>http:...</summary><p>http://kyutai.org/beyondpixels</p></details> |
-| **[LExUS: LiDAR Outlier Exposure for 3D Unknown Segmentation in Autonomous Driving](https://arxiv.org/abs/2612.07716v1)** | 2026-12-04 |  |
-| **[Multi-Evidence Attention for Autonomous Driving Planners](https://arxiv.org/abs/2612.07348v1)** | 2026-12-04 |  |
-| **[BReD: BEV Residual Diffusion for Feed-Forward Road Gaussian Reconstruction](https://arxiv.org/abs/2611.28191v2)** | 2026-12-04 |  |
-| **[CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving](https://arxiv.org/abs/2612.07204v1)** | 2026-12-04 | <details><summary>7 pag...</summary><p>7 pages, 3 figures, 5 tables</p></details> |
-| **[Can Attribution Predict Planning Errors? From Multi-View Attribution to Error Indicators in Trajectory Planners](https://arxiv.org/abs/2605.06264v3)** | 2026-12-04 |  |
-| **[Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching](https://arxiv.org/abs/2612.05187v2)** | 2026-12-04 | <details><summary>13 pa...</summary><p>13 pages, 5 figures, 5 tables. Preprint (v2: strengthened theoretical proofs, fair 5-seed 3,000-episode benchmark with paired Wilcoxon tests)</p></details> |
-| **[NaviDrive: Navigation Reasoning with Intent-Specific Experts for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.07032v1)** | 2026-12-04 | <details><summary>Proje...</summary><p>Project page: https://iamjiyong.github.io/NaviDrive-Page/</p></details> |
-| **[Diffuse-OW3D: Towards Overcoming Geometric Bottlenecks in Open-World 3D Detection via Diffusion Denoising](https://arxiv.org/abs/2508.10935v3)** | 2026-12-04 |  |
+| **[RAMACoBench: A Real-Time Asynchronous Closed-Loop Benchmark for Autonomous Driving under Realistic Temporal Constraints](https://arxiv.org/abs/2612.10347v1)** | 2026-12-07 | <details><summary>Submi...</summary><p>Submitted to IEEE Transactions on Intelligent Transportation Systems</p></details> |
+| **[Temporally Enhanced Global 3D Human Pose Estimation from Radar Point Clouds](https://arxiv.org/abs/2612.10279v1)** | 2026-12-07 | <details><summary>Proje...</summary><p>Project page: TEMPER-RELEASE.github.io</p></details> |
+| **[Revealing Interpretable Failure Modes of VLMs](https://arxiv.org/abs/2605.12674v2)** | 2026-12-06 |  |
+| **[Neural Reconstruction of LiDAR Point Clouds under Jamming Attacks via Full-Waveform Representation and Simultaneous Laser Sensing](https://arxiv.org/abs/2604.00371v2)** | 2026-12-06 | <details><summary>Accep...</summary><p>Accepted at NeurIPS 2026</p></details> |
+| **[Lord of the Rigs: One Tokenizer to Drive Them All](https://arxiv.org/abs/2612.09726v1)** | 2026-12-06 |  |
+| **[Despa: Resolving Spatial Collapse in VLMs via Depth-Grounded Geometry](https://arxiv.org/abs/2612.09691v1)** | 2026-12-06 | NeurIPS 2026 |
+| **[An Intention and Interaction-Driven Fast-Slow Decision-Making System for Autonomous Driving Under Human Uncertainty](https://arxiv.org/abs/2612.09686v1)** | 2026-12-06 |  |
+| **[TopoKin: Multi-agent traffic simulation via topology-guided attention and kinematics-constrained tokenization](https://arxiv.org/abs/2612.09675v1)** | 2026-12-06 |  |
+| **[CoDriveD2T: A Decision-to-Trajectory Grounding Framework for LLM-Based Cooperative Autonomous Driving](https://arxiv.org/abs/2612.09397v1)** | 2026-12-06 |  |
+| **[Toward Blockage-Resilient 6G-V2X Connectivity: Semi-Distributed Bandit with Dynamic Arm Set for mmWave HetNets](https://arxiv.org/abs/2608.04852v2)** | 2026-12-06 |  |
 
 ## Kalman Filter
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
+| **[Kalman-Based Policy Optimization Algorithms: Theory, Convergence, and Empirical Comparisons](https://arxiv.org/abs/2612.10100v1)** | 2026-12-06 |  |
+| **[SEER: State-Estimated Event-Triggered Replanning for Frozen Robot Foundation Models](https://arxiv.org/abs/2612.09158v1)** | 2026-12-05 | <details><summary>18 pa...</summary><p>18 pages, 17 figures, 10 tables. Main paper with supplementary material</p></details> |
+| **[The Score Kalman Filter](https://arxiv.org/abs/2605.16644v2)** | 2026-12-05 | <details><summary>Accep...</summary><p>Accepted to NeurIPS 2026 (spotlight)</p></details> |
+| **[LIVIO: A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization](https://arxiv.org/abs/2612.08793v1)** | 2026-12-05 | <details><summary>Publi...</summary><p>Published in IEEE Sensors Journal</p></details> |
 | **[SSB-Echo Sensing for Temporal Beam Prediction Toward 6G ISAC](https://arxiv.org/abs/2612.07581v1)** | 2026-12-04 | <details><summary>5 pag...</summary><p>5 pages, 4 figures. This work has been submitted to the IEEE for possible publication</p></details> |
 | **[Breakpoint detection in state-space models](https://arxiv.org/abs/2612.07424v1)** | 2026-12-04 | <details><summary>45 pa...</summary><p>45 pages, 1 figure. The Supplement is available as an ancillary file</p></details> |
 | **[Lethe: A Physics-Initialized State-Space Policy for Closed-Loop Propofol Anesthesia](https://arxiv.org/abs/2612.07308v1)** | 2026-12-04 | 7 pages, 4 figures |
 | **[Fast and Precise Learned Charged-Particle Trajectory Regression at the Large Hadron Collider](https://arxiv.org/abs/2609.32479v2)** | 2026-12-03 |  |
 | **[FAST-LIVO-RS:Rolling-Shutter Aware LiDAR-Inertial-Visual Odometry](https://arxiv.org/abs/2611.40722v3)** | 2026-12-03 |  |
 | **[Adaptive Model-Predictive Control of a Soft Continuum Robot Using a Physics-Informed Neural Network Based on Cosserat Rod Theory](https://arxiv.org/abs/2508.12681v4)** | 2026-12-02 | <details><summary>Accep...</summary><p>Accepted for publication in IEEE Transactions on Robotics, 20 pages, 14 figures</p></details> |
-| **[KPG: Kalman Policy Gradient](https://arxiv.org/abs/2612.03626v1)** | 2026-12-02 |  |
-| **[Quadrotor External-Wrench Estimation via Physically Structured Residual Learning](https://arxiv.org/abs/2612.03394v1)** | 2026-12-02 | 8 pages, 5 figures |
-| **[Generative models for simulation based filtering: Formulations and Empirical Comparisons](https://arxiv.org/abs/2609.16317v2)** | 2026-12-01 | <details><summary>6 pag...</summary><p>6 pages, 2 figures, 1 table</p></details> |
-| **[Posterior Structure-Guided Receding-Horizon Planning for Wildland Fire Monitoring](https://arxiv.org/abs/2612.02856v1)** | 2026-12-01 | <details><summary>8 pag...</summary><p>8 pages, 2 figures, 1 table</p></details> |
 
 ## Loop Closure Detection
 | **Title** | **Date** | **Comment** |
@@ -329,6 +329,7 @@ labels: documentation
 ## Visual Place Recognition
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
+| **[Precision-Weighted Visual-Language Reranking for Visual Place Recognition: A Controlled Evaluation](https://arxiv.org/abs/2612.09360v1)** | 2026-12-06 | <details><summary>Accep...</summary><p>Accepted at the Australasian Conference on Robotics and Automation (ACRA 2026). 10 pages, 2 figures, 2 tables. Code: https://github.com/azuuuake/vpr-language-fusion-v2</p></details> |
 | **[FlatVPR: Plug-and-play Geo-linear Residual Adapter for Geometric Rectification of Foundation Model Feature Manifolds](https://arxiv.org/abs/2606.01734v5)** | 2026-12-02 | <details><summary>47 pa...</summary><p>47 pages, 7 figures, technical report; v5: Added supplementary materials (G-J) on scalable LISO, 2D metric map search, training-free Guided Multi-RANSAC rectification, and HyperMap Matching</p></details> |
 | **[Epistemically Gated Chrono-Topological Visual Memory for Physical-World Multimodal Reasoning](https://arxiv.org/abs/2612.01396v1)** | 2026-12-01 |  |
 | **[KappaPlace: Learning Hyperspherical Uncertainty for Visual Place Recognition via Prototype-Anchored Supervision](https://arxiv.org/abs/2605.19435v2)** | 2026-11-28 |  |
@@ -338,39 +339,39 @@ labels: documentation
 | **[Towards Closing the Performance Gap in Cross-Modal Place Recognition](https://arxiv.org/abs/2611.34877v1)** | 2026-11-25 |  |
 | **[Beyond First-Order: Learning Riemannian Geometries for Invariant Visual Place Recognition](https://arxiv.org/abs/2602.00841v5)** | 2026-11-20 | <details><summary>15 pa...</summary><p>15 pages, 5 figures. ACM Multimedia 2026</p></details> |
 | **[What Should Visual Place Recognition Be Invariant To? Rethinking Condition Invariance in Visual Place Recognition](https://arxiv.org/abs/2608.06847v2)** | 2026-11-18 | <details><summary>13 pa...</summary><p>13 pages, 16 figures, 7 tables, including 4 pages of supplementary material</p></details> |
-| **[EfficientVPR: Toward Efficient Visual Place Recognition via Scene-Aware Prompt Tuning and Adaptive Feature Enhancement](https://arxiv.org/abs/2611.22506v1)** | 2026-11-17 | <details><summary>18 pa...</summary><p>18 pages, 11 figures, accepted at CVPR 2026</p></details> |
 
 ## Deep Learning
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
-| **[LoRe-MIM: Lost-or-Replaced Masked Image Modeling for Self-Supervised Representation Learning in Whole-Body PET/CT](https://arxiv.org/abs/2610.40284v2)** | 2026-12-04 | 25 pages, 11 figures |
-| **[A Scenario-Based Comparative Analysis of Forecasting Methods for Multivariate Time Series](https://arxiv.org/abs/2612.07826v1)** | 2026-12-04 | <details><summary>23 pa...</summary><p>23 pages, 3 figures, 6 tables</p></details> |
-| **[Agent One Technical Report](https://arxiv.org/abs/2612.07771v1)** | 2026-12-04 | <details><summary>65 pa...</summary><p>65 pages, technical report</p></details> |
-| **[Projection Methods for Operator Learning and Universal Approximation](https://arxiv.org/abs/2406.12264v6)** | 2026-12-04 | <details><summary>17 pa...</summary><p>17 pages. Comments are welcome! v5: A proof in section 5 has been expanded with details and comments, Remark 5.2 has been corrected (it was named Nemytskii operators instead of Urysohn integral operators as it was meant to be). v6: Final version accepted by the journal Neural Networks</p></details> |
-| **[Fast and accessible day-ahead electricity price forecasting with next-generation reservoir computing](https://arxiv.org/abs/2612.07658v1)** | 2026-12-04 | <details><summary>26 pa...</summary><p>26 pages, 18 figures. Submitted to npj Unconventional Computing (Collection: Chaos, Nonlinear Dynamics and Reservoir-Based Computing)</p></details> |
-| **[Fine-Grained Detection of Apparel Components and Accessories for Intelligent Digital Fashion Systems](https://arxiv.org/abs/2612.07487v1)** | 2026-12-04 | <details><summary>14th ...</summary><p>14th International Conference on Multidisciplinary Research (ICMR 2026), ISBN 978-974-474-120-2, Thaksin University Publisher, Bangkok, Thailand, pp.51-62, 2026 (Published)</p></details> |
-| **[PCLSegNet: Anatomy-Aware Deep Learning Framework for MRI-based Pancreatic Cyst Segmentation and Size Assessment](https://arxiv.org/abs/2611.15278v2)** | 2026-12-04 | <details><summary>v2: c...</summary><p>v2: corrected typos and formatting; 17 pages, 4 figures, 6 tables</p></details> |
-| **[Gaining Trust in Automatic Face Recognition through Visualization](https://arxiv.org/abs/2612.07396v1)** | 2026-12-04 |  |
-| **[SynthRender and I-AsSET: Open-Source Framework and Dataset for Bidirectional Sim-Real Transfer in Industrial Object Perception](https://arxiv.org/abs/2602.21141v4)** | 2026-12-04 |  |
-| **[FrugalCube: Compute-Efficient Learned Search from the Rubik's Cube to CNOT Synthesis](https://arxiv.org/abs/2612.07292v1)** | 2026-12-04 | <details><summary>21 pa...</summary><p>21 pages, 8 figures. Code: https://github.com/Kiyogen24/FrugalCube</p></details> |
+| **[Beyond In-Distribution Metrics: A Systematic Out-of-Distribution Evaluation of Congenital Heart Disease Segmentation](https://arxiv.org/abs/2609.17068v3)** | 2026-12-07 | <details><summary>12 pa...</summary><p>12 pages, 6 figures, 2 tables. Accepted at STACOM 2026, held in conjunction with MICCAI 2026. v3: nnU-Net ImageCHD results re-run with corrected voxel spacing; all methods re-scored with one evaluation script</p></details> |
+| **[Solving the Clustering Reasoning Problems by Modeling a Deep-Learning-Based Probabilistic Model](https://arxiv.org/abs/2403.03173v10)** | 2026-12-06 | <details><summary>9 pag...</summary><p>9 pages, 10 figures, 4 tables</p></details> |
+| **[Sample Elicitation](https://arxiv.org/abs/1910.03155v4)** | 2026-12-06 | <details><summary>To ap...</summary><p>To appear at AISTATS 2021; acknowledgements updated to identify Yang Liu and Jiaheng Wei as supported by NSF grant IIS-2007951</p></details> |
+| **[Where Do My Picojoules Go? Characterizing and Modeling Energy-Optimal SM Settings for Transformer Workloads](https://arxiv.org/abs/2612.10019v1)** | 2026-12-06 |  |
+| **[Deep Learning for Cervical Cytology Screening: Methods, Algorithms, Challenges and Prospects](https://arxiv.org/abs/2611.01730v2)** | 2026-12-06 |  |
+| **[Longitudinal Structural MRI in Alzheimer's Disease: Bridging Measurement, Progression Modeling, and Prediction](https://arxiv.org/abs/2612.09783v1)** | 2026-12-06 |  |
+| **[A Simulation-Driven Attention U-Net Framework for Spatiotemporal Breast Tumor Growth Prediction Using CBIS-DDSM Dataset](https://arxiv.org/abs/2612.09629v1)** | 2026-12-06 | <details><summary>Expon...</summary><p>Exponential integrators; breast tumor modeling; fisher-KPP model; breast tumor simulations; breast tumor prediction; simulation-driven deep learning framework; layer class activation mapping</p></details> |
+| **[UAV-DETR: DETR for Anti-Drone Target Detection](https://arxiv.org/abs/2603.22841v2)** | 2026-12-06 |  |
+| **[A Physics-guided Deep Learning Approach to Reconstructing Photospheric Vector Magnetograms of Solar Active Regions for SOHO/MDI with Uncertainty Estimation](https://arxiv.org/abs/2612.09470v1)** | 2026-12-06 | 21 pages, 11 figures |
+| **[GNNBENCH: Fair and Productive GPU Benchmarking for GNN Systems](https://arxiv.org/abs/2404.04118v2)** | 2026-12-05 |  |
 
 ## Reinforcement Learning
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
-| **[Monotonic Transformation Invariant Multi-task Learning](https://arxiv.org/abs/2509.23948v3)** | 2026-12-04 |  |
-| **[Learning Stunt Driving for Safe Autonomous Agile Maneuvers](https://arxiv.org/abs/2612.07925v1)** | 2026-12-04 | 8 pages, 10 figures |
-| **[No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents](https://arxiv.org/abs/2612.07885v1)** | 2026-12-04 | 72 pages, 13 figures |
-| **[PathoVERA: Learning and Using Visual Evidence for Generalizable Pathology Reasoning](https://arxiv.org/abs/2612.07869v1)** | 2026-12-04 |  |
-| **[A Successor-Measure-Based Framework for Unsupervised RL](https://arxiv.org/abs/2612.07822v1)** | 2026-12-04 |  |
-| **[Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks](https://arxiv.org/abs/2612.07814v1)** | 2026-12-04 | <details><summary>22 pa...</summary><p>22 pages, 11 figures, 9 tables. Model and blog post: https://benchflow.ai/feynman-0</p></details> |
-| **[EMG: Towards Expressive and Open-World Multimodal Scene Graph Generation](https://arxiv.org/abs/2612.07782v1)** | 2026-12-04 |  |
-| **[Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts](https://arxiv.org/abs/2612.07748v1)** | 2026-12-04 | <details><summary>24 pa...</summary><p>24 pages, 9 figures, 9 tables. Code: https://github.com/dwe-lab/DWC</p></details> |
-| **[Steering Flexible-Size Molecular Generation via RL on Trans-Dimensional Flows](https://arxiv.org/abs/2612.07744v1)** | 2026-12-04 |  |
-| **[$Z^2$-ACT: End-to-End Verifiable Agentic Intent Control for Open 6G RAN](https://arxiv.org/abs/2608.21049v2)** | 2026-12-04 | <details><summary>11 pa...</summary><p>11 pages, 3 figures, 8 tables</p></details> |
+| **[Spectral Ghost in Representation Learning: A Unified View from Component Analysis to Self-Supervised Learning](https://arxiv.org/abs/2601.20154v6)** | 2026-12-07 |  |
+| **[Reflective Dual-level Memory-augmented Agent for Long Video Comprehension](https://arxiv.org/abs/2612.10379v1)** | 2026-12-07 | 10 pages |
+| **[Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks](https://arxiv.org/abs/2612.07814v2)** | 2026-12-07 | <details><summary>22 pa...</summary><p>22 pages, 11 figures, 9 tables. Model and blog post: https://www.benchflow.ai/feynman. v2: FrontierPhysics reported as first-trial pass@1 over all 56 tasks, still 7.1%; reference and link fixes</p></details> |
+| **[$Ψ$-Bench: Evaluating Persona-Sensitive Influencing in Persuasive Dialogues](https://arxiv.org/abs/2606.02754v2)** | 2026-12-07 |  |
+| **[A Distributionally Robust Reinforcement Learning Framework for Constrained Urban EV Dispatch](https://arxiv.org/abs/2604.25848v3)** | 2026-12-07 |  |
+| **[Function-Space Temporal Self-Distillation for Policy Optimization](https://arxiv.org/abs/2610.19687v2)** | 2026-12-07 | <details><summary>Aryan...</summary><p>Aryan Das, Vinay Kumar Verma: Equal Contributions. Under Review</p></details> |
+| **[PLAN: Parallel Liquid-Inspired Approximation Network for Efficient Representation Learning in Flexible Job Shop Scheduling](https://arxiv.org/abs/2608.03041v2)** | 2026-12-07 | <details><summary>Submi...</summary><p>Submitted to IDA 2027, 25th International Symposium on Intelligent Data Analysis. Code available at: https://github.com/Dhivya-DD17/PLAN</p></details> |
+| **[MMSearchArt: Training Unified Multimodal Deep Research Agents with Scalable Synthetic Task Mixtures](https://arxiv.org/abs/2612.05121v2)** | 2026-12-07 |  |
+| **[Mean-Field Reinforcement Learning for Large-Scale Populations](https://arxiv.org/abs/2612.10267v1)** | 2026-12-07 | <details><summary>Main ...</summary><p>Main text and technical appendix; 19 pages, 11 figures, 4 tables</p></details> |
+| **[Principled Exploration via Optimistic Bootstrapping and Backward Induction](https://arxiv.org/abs/2105.06022v3)** | 2026-12-07 | ICML 2021 |
 
 ## PPO
 | **Title** | **Date** | **Comment** |
 | --- | --- | --- |
+| **[Escaping Policy Contraction: Contraction-Aware PPO (CaPPO) for Stable Language Model Fine-Tuning](https://arxiv.org/abs/2612.08568v1)** | 2026-12-05 | <details><summary>Publi...</summary><p>Published as a conference paper at ICLR 2026</p></details> |
 | **[Thinking Faster: Direct Control vs Code as Policy vs PPO in Fast Dynamics](https://arxiv.org/abs/2612.06920v1)** | 2026-12-04 | <details><summary>19 pa...</summary><p>19 pages. Project page: https://by-crux.github.io/thinking-faster/ Code, prompts and data: https://github.com/By-Crux/thinking-faster</p></details> |
 | **[FSC-PPO: Multi-Agent Reinforcement Learning on ORCA Feasible Velocity Sets for Safe Navigation](https://arxiv.org/abs/2612.05478v1)** | 2026-12-03 | 19 pages, 10 figures |
 | **[Beyond Model Capacity: An Empirical Study of PPO for Portfolio Allocation](https://arxiv.org/abs/2611.35631v1)** | 2026-11-26 |  |
@@ -380,7 +381,6 @@ labels: documentation
 | **[PPO in the Fisher-Rao geometry](https://arxiv.org/abs/2506.03757v3)** | 2026-11-05 | <details><summary>Accep...</summary><p>Accepted at NeurIPS 2026</p></details> |
 | **[Dual-Adaptive Z-Score PPO: Dynamic Clipping Using Action Confidence and Normalized Advantage Magnitude](https://arxiv.org/abs/2610.32194v1)** | 2026-10-23 | <details><summary>6 pag...</summary><p>6 pages, 4 figures. This is the author's accepted manuscript of the paper published in the 2026 6th International Conference on Electrical, Computer and Energy Technologies (ICECET 2026), Rome, Italy. The final published version is available via IEEE Xplore at https://doi.org/10.1109/ICECET65726.2026.11633063</p></details> |
 | **[PPO vs. SAC: A Comparative Study for Cooperative Motion Control of Dual-Arm Space Robots](https://arxiv.org/abs/2610.32034v1)** | 2026-10-23 | <details><summary>Prese...</summary><p>Presented at the 2026 AAS/AIAA Astrodynamics Specialist Conference, Whistler, British Columbia, Canada, July 26-30, 2026. Paper AAS 26-740</p></details> |
-| **[TPPO: Tracking-Value PPO For Language Model Reasoning](https://arxiv.org/abs/2610.16794v1)** | 2026-10-12 |  |
 
 ## Hierarchical Reinforcement Learning
 | **Title** | **Date** | **Comment** |
@@ -403,6 +403,5 @@ labels: documentation
 | **[ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video](https://arxiv.org/abs/2611.39194v1)** | 2026-11-29 | <details><summary>Techn...</summary><p>Technical report, 23 pages. Project page: https://atlas-humanoid.github.io</p></details> |
 | **[AMBI: Anytime Model-Based $π$-Improvement](https://arxiv.org/abs/2611.37844v1)** | 2026-11-27 | 16 pages, 3 figures |
 | **[GroundedDream: Aligning Physical Dynamics in World Models for Policy Optimization](https://arxiv.org/abs/2611.36926v1)** | 2026-11-27 |  |
-| **[Toward Planning Representations That Separate Task Structure from Visual Content](https://arxiv.org/abs/2611.19621v1)** | 2026-11-14 |  |
 
 > ⚠️ Issue body truncated to fit GitHub's 65 536-character limit. **[View the full paper list on the website »](http://luohongkun.top/Embodied-AI-Daily/)**
