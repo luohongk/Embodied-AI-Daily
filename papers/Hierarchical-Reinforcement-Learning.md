@@ -2,7 +2,7 @@
 
 > **77 papers** fetched from arXiv for the keyword **Hierarchical Reinforcement Learning**.
 
-> Last update: 2026-12-08
+> Last update: 2026-12-09
 
 [← Back to README](../README.md)
 
