@@ -2,7 +2,7 @@
 
 > **71 papers** fetched from arXiv for the keyword **Deep Learning**.
 
-> Last update: 2026-12-11
+> Last update: 2026-12-12
 
 [← Back to README](../README.md)
 
