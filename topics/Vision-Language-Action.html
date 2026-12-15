@@ -590,7 +590,7 @@
                 <a href="World-Model.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">World Model</span>
-                    <span class="nav-count">78</span>
+                    <span class="nav-count">80</span>
                 </a>
                 <a href="3D-Foundation-Model.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
@@ -645,7 +645,7 @@
                 <a href="GNSS.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#3b82f6"></span>
                     <span class="nav-label">GNSS</span>
-                    <span class="nav-count">40</span>
+                    <span class="nav-count">39</span>
                 </a>
                 <a href="Graph-Optimization.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#6366f1"></span>
@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">68</span>
+                    <span class="nav-count">66</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">79</span>
+                    <span class="nav-count">77</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -730,7 +730,7 @@
                 <a href="Model-Predictive-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#14b8a6"></span>
                     <span class="nav-label">Model Predictive Control</span>
-                    <span class="nav-count">49</span>
+                    <span class="nav-count">46</span>
                 </a>
                 <a href="Whole-Body-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#06b6d4"></span>
@@ -784,7 +784,7 @@
         <div class="sidebar-header">
             <h1><a href="../index.html" style="background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🚀 Embodied AI Daily</a></h1>
             <div class="update">by <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:500;">Hongkun Luo</a> (罗宏昆)</div>
-            <div class="update" style="margin-top:2px">Last update: 2026-12-14</div>
+            <div class="update" style="margin-top:2px">Last update: 2026-12-15</div>
         </div>
             <a href="Continuous-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#6366f1"></span>
@@ -809,7 +809,7 @@
             <a href="World-Model.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">World Model</span>
-                <span class="nav-count">78</span>
+                <span class="nav-count">80</span>
             </a>
             <a href="3D-Foundation-Model.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
@@ -864,7 +864,7 @@
             <a href="GNSS.html" class="nav-item">
                 <span class="nav-dot" style="background:#3b82f6"></span>
                 <span class="nav-label">GNSS</span>
-                <span class="nav-count">40</span>
+                <span class="nav-count">39</span>
             </a>
             <a href="Graph-Optimization.html" class="nav-item">
                 <span class="nav-dot" style="background:#6366f1"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">68</span>
+                <span class="nav-count">66</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">79</span>
+                <span class="nav-count">77</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -949,7 +949,7 @@
             <a href="Model-Predictive-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#14b8a6"></span>
                 <span class="nav-label">Model Predictive Control</span>
-                <span class="nav-count">49</span>
+                <span class="nav-count">46</span>
             </a>
             <a href="Whole-Body-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#06b6d4"></span>
@@ -1030,6 +1030,99 @@
             <div class="paper-list">
                 <div class="paper-card">
                     <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.19715v1" target="_blank" class="paper-title">EASE: Guiding Vision-Language-Action Model Quantization with Execution-Aware Sensitivity</a>
+                        <span class="paper-date">2026-12-12</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Post-training quantization (PTQ) offers a practical way to reduce the deployment cost of vision-language-action (VLA) models. When uniform low precision cannot preserve control fidelity, mixed-precision PTQ relies on sensitivity estimation to identify which layers should retain higher precision. Existing sensitivity criteria mainly measure internal numerical distortion or action-level deviation, overlooking how quantization perturbations propagate through robot execution and affect downstream task performance. Consequently, these criteria can yield precision allocations that substantially degrade performance, particularly when applied to the sensitive action generators. We identify the need for an intermediate perspective between action deviations and task outcomes that captures robot-dependent execution information. To this end, we propose Execution-Aware Sensitivity Estimation (EASE), guiding mixed-precision quantization of VLA action generators. EASE models how quantization-altered action commands translate into horizon-wide motion discrepancy and evaluates its execution significance under the robot's current configuration. Together, these components provide an execution-aware sensitivity signal for layer prioritization. Experiments across simulation benchmarks show that EASE improves average task success by \textbf{0.44}--\textbf{8.06} percentage points over the strongest evaluated external baseline. Real-robot experiments further demonstrate its effectiveness.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2609.06251v2" target="_blank" class="paper-title">MobileVLA-R1 2.0: RL-Enhanced Reasoning for Mobile Robot Control</a>
+                        <span class="paper-date">2026-12-12</span>
+                    </div>
+                                        <span class="paper-comment">📝 Code: https://github.com/AIGeeksGroup/MobileVLA-R1-2.0. Website: https://aigeeksgroup.github.io/MobileVLA-R1-2.0. An incorrect figure was inadvertently uploaded in the previous version. We apologize for the inconvenience</span>
+                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：移动机器人视觉-语言-动作（VLA）系统中，高层语义推理与低层运动控制之间存在鸿沟，导致长时程决策和精确动作生成困难。&#10;&#10;🛠 **方法**：提出MobileVLA-R1 2.0框架，通过监督式思维链（CoT）对齐和强化学习学习多粒度具身推理，并设计推理条件动作解码器，将多模态推理映射为任务级动作目标，再由机器人控制器转换为具体指令。&#10;&#10;✨ **主要贡献**：在VLN-CE、QUARD及Unitree Go2/G1真实机器人上验证，平均SR提升1.6点，G1移动操作全任务成功率较MobileVLA-R1提升10.0点，展现了跨平台的鲁棒长时程指令跟随与闭环执行能力。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Grounding natural-language instructions into reliable and executable actions remains a fundamental challenge for vision-language-action (VLA) systems on mobile robots, due to the persistent gap between high-level semantic reasoning and low-level locomotion and manipulation control. Existing approaches often rely on implicit reasoning or monolithic action prediction, making it difficult to maintain coherent long-horizon decision making while producing precise and adaptable robot actions. To address this challenge, we propose MobileVLA-R1 2.0, an RL-enhanced VLA framework that explicitly couples structured embodied reasoning with executable mobile robot control. The framework learns multi-granularity reasoning over embodied trajectories through supervised Chain-of-Thought (CoT) alignment and reinforcement learning, improving reasoning-to-action consistency beyond purely behavioral supervision. To support both locomotion and manipulation, we further introduce a reasoning-conditioned action decoder that maps multimodal reasoning representations to task-level action targets, which are subsequently translated into embodiment-specific commands by robot controllers. This design provides a unified perception-reasoning-action interface while decoupling high-level action generation from robot-specific actuation. We conduct extensive evaluations on language-guided navigation, quadruped control, and humanoid mobile manipulation, covering VLN-CE, QUARD, and real-world deployments on Unitree Go2 and G1 robots. MobileVLA-R1 2.0 consistently outperforms strong VLA baselines, achieving an average 1.6 point improvement in SR on VLN-CE and a 10.0 point improvement in full-task success on real-world G1 mobile manipulation tasks over MobileVLA-R1, while demonstrating robust long-horizon instruction following and closed-loop execution across different robotic platforms.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2608.17423v2" target="_blank" class="paper-title">Prism-GRPO: Faster VLA Policy Optimization via Splitting Same-outcome Groups</a>
+                        <span class="paper-date">2026-12-12</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted by AAAI 2027</span>
+                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：GRPO在VLA策略强化学习中因组内所有轨迹同成功或同失败导致优势为零、样本被丢弃，尤其在训练早期失败居多时浪费大量昂贵的机器人 rollout 预算。&#10;&#10;🛠 **方法**：提出 Prism-GRPO，在二元成功奖励基础上引入加权轨迹级执行质量分数，将同结果组拆分为质量谱系，从而恢复训练信号，同时保证所有成功仍优于所有失败。质量分数可来自仿真接触、执行动作或视觉观测，无需任务特定进度奖励。&#10;&#10;✨ **主要贡献**：理论上证明 Prism-GRPO 不会增加组被丢弃的概率，并给出梯度对齐条件确保更新方向有效；在四个 RoboTwin 任务上以相同 rollout 预算提升成功率与质量，达到目标成功率最多减少 56% 的 rollout；抑制奖励黑客行为，且真实机器人部署表现更干净；消融实验显示接触、平滑度和 VLM 质量信号均带来一致增益。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>GRPO is increasingly used for reinforcement learning of vision-language-action (VLA) policies because, unlike PPO, it does not require training a critic. This simplification comes with a sampling cost: group-relative advantages require multiple rollouts from each scene. Under binary success rewards, groups whose rollouts all succeed or all fail have zero advantage and are discarded by dynamic sampling. These groups are especially common early in training, when most rollouts fail, wasting much of the expensive robotic rollout budget. We introduce Prism-GRPO, which augments binary outcome reward with a weighted trajectory-level execution-quality score. By splitting same-outcome groups into a quality spectrum, Prism-GRPO recovers training signal while ensuring that every success still outranks every failure. Quality scores can be derived from simulator contacts, executed actions, or visual observations, avoiding task-specific progress rewards. We prove that Prism-GRPO never increases the probability that a sampled group is discarded for having zero advantages, and derive a gradient-alignment condition under which its combined update remains a local ascent direction for task success. Across four RoboTwin tasks spanning different horizons and coordination patterns, Prism-GRPO improves success and quality at matched rollout budgets and reaches target success rates with up to 56% fewer rollouts. It also suppresses a reward-hacking shortcut, with the cleaner behavior transferring under direct deployment to a real robot. Through ablations, we show consistent gains across contact-, smoothness-, and VLM-derived quality signals.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.19612v1" target="_blank" class="paper-title">Learning Where to Look: Privileged Observation-Goal Distillation for Active VLA Manipulation</a>
+                        <span class="paper-date">2026-12-12</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Existing vision-language-action (VLA) policies primarily rely on passive visual observations, which may lack the evidence required for manipulation when targets are occluded or outside the field of view. We propose Privileged Observation-Goal Distillation (POGD), a framework that equips pretrained VLA policies with active wrist-camera viewpoint adjustment. During training, a teacher uses privileged RGB-D and geometric information to predict observation goals, while a student learns to infer these goals from wrist images, proprioception, and motion history through demonstration supervision and goal-level distillation. The student learns where to look rather than imitating teacher actions: predicted goals guide short-horizon viewpoint adjustments, while a separate manipulation branch learns task execution from demonstrations. By transferring privileged perception into deployable active observation, POGD acquires task-relevant visual evidence in a closed loop before manipulation, without additional cameras or privileged inputs at deployment. Across four RoboTwin scenarios, POGD improves average task success from 24.50% to 42.25% over fine-tuned π0.5. Controlled experiments show that privileged information improves goal prediction and task performance beyond non-privileged teacher supervision. Real-world experiments further validate the framework in deep-container retrieval and out-of-view grasping.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.19468v1" target="_blank" class="paper-title">Phoenix: Cooperative CPU-GPU Scheduling with Automatic Deadline Discovery for Reliable Physical AI Pipelines</a>
+                        <span class="paper-date">2026-12-11</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>A Physical AI system executes deadline-based pipelines, where missing deadlines might lead to task failure. On a heterogeneous CPU-GPU system shared with other workloads, scheduling decides whether a pipeline meets its deadline. Protecting every pipeline poses two key challenges. First, the deadline of a pipeline depends on the robot, the task, and the scene, yet existing deadline-aware schedulers require the developer to set it manually. Second, enforcing a deadline requires coordination, yet CPU and GPU schedulers work independently and rely on fixed priorities, which favor one pipeline over the others. We propose Phoenix, the first cooperative CPU-GPU scheduler that automatically discovers deadlines offline and enforces them online. Phoenix employs two key ideas. First, it pauses the processes of each pipeline in simulation and finds the largest injected pause that preserves task success. Because an injected pause costs at least as much task success as a co-running workload that causes the same delay, Phoenix profiles each pipeline only once. Second, it replaces priority with per-pipeline slack: online, a deadline manager uses this slack to prioritize pipeline threads on the CPU, throttle memory-intensive best-effort threads, and defer best-effort GPU kernels. Phoenix is applicable to a heterogeneous CPU-GPU system on a robot, on an edge server, or in the cloud. Without loss of generality, we evaluate Phoenix on an edge server that runs simulated robotic tasks with vision-language-action (VLA), simultaneous localization and mapping (SLAM), and best-effort workloads. Phoenix reduces late or dropped SLAM frames from 40-44% (fixed VLA priority) to 1.8-2.0%, and raises task success from 86.7% (fixed SLAM priority) to 95.5%. Discovered deadlines lead to the same task success as manually set ones. Phoenix requires no changes to the OS kernel, the GPU driver, or the robotics framework.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2603.10282v4" target="_blank" class="paper-title">Update-Free On-Policy Steering via Verifiers</a>
+                        <span class="paper-date">2026-12-11</span>
+                    </div>
+                    
+                                        <details class="ai-summary" data-lazy="1" data-md="## 0. 概览（Concise Summary）&#10;&#10;- **主题（Topic）**：机器人操作中的行为克隆（Behavior Cloning, BC）策略改进。&#10;- **问题（Problem）**：基于行为克隆的机器人策略通常很脆弱，尤其是在需要精确操作的细粒度交互点上容易失败。收集额外的人类演示数据成本高昂且耗时，且无法保证覆盖策略的实际失败模式。&#10;- **方法（Method）**：提出了一种**免更新的在线策略引导（Update-Free On-Policy Steering, UF-OPS）** 方法。该方法利用策略在初始评估阶段产生的**在线（on-policy）** 数据（包括成功和失败的轨迹）来训练一个**验证器（verifier）** 函数。在部署时，该验证器用于引导基础策略选择更可能成功的动作，而无需更新基础策略的参数。&#10;- **创新（Innovation）**：&#10;    1.  **利用被忽视的数据源**：核心创新在于利用策略自身的评估数据（尤其是失败数据）进行自我改进，而非依赖额外的人类演示或昂贵的微调。&#10;    2.  **免更新（Update-Free）**：不修改基础策略的任何参数，适用于黑盒或计算受限场景，避免了灾难性遗忘。&#10;    3.  **轻量级与样本高效**：验证器是小型的MLP网络，训练速度快，仅需少量（如100条）评估轨迹即可显著提升性能。&#10;- **意义（Significance）**：提供了一种低成本、高效且通用的策略改进方法，能够显著提升现有行为克隆策略在真实世界操作任务中的鲁棒性和成功率，为机器人自我改进开辟了新途径。&#10;- **一句话总结**：本文提出UF-OPS，一种利用策略自身评估数据训练验证器，在推理时引导策略选择更优动作，从而在不更新模型参数的情况下显著提升行为克隆策略性能的轻量级方法。&#10;&#10;## 1. 研究动机（Motivation）&#10;&#10;行为克隆（BC）因其从人类演示中学习简单有效，已成为机器人操作策略训练的主流方法。然而，BC策略存在一个关键问题：**脆弱性**。它们在执行任务时，尤其是在需要高精度操作的“瓶颈”状态（如插入、抓取等细粒度交互点）上，性能波动大，容易失败。&#10;&#10;解决该问题的传统思路主要有两种：&#10;1.  **收集更多数据**：通过收集更多、更高质量的人类演示数据来改进策略。但这需要昂贵且耗时的人工数据采集和筛选过程，并且新数据不一定能覆盖策略实际遇到的失败模式。&#10;2.  **策略微调**：使用强化学习（RL）等方法对策略进行微调。但这通常需要访问模型参数、计算成本高，并存在灾难性遗忘的风险。&#10;&#10;本文的动机是探索一种**更廉价、更高效**的改进途径。作者注意到一个被广泛忽视的、丰富的数据源：**策略自身的评估数据**。这些数据不仅包含成功轨迹（可以强化正确行为），更包含失败轨迹（揭示了策略的具体弱点）。因此，核心挑战在于：**如何有效利用这些包含成功与失败的在线评估数据，在不更新基础策略的前提下，提升其执行时的表现？**&#10;&#10;## 2. 创新点（Innovation）&#10;&#10;本文的关键创新在于提出了 **UF-OPS（Update-Free On-Policy Steering）** 框架，其核心思想是利用策略自身的评估数据来“引导”而非“修改”策略。主要创新点如下：&#10;&#10;1.  **利用在线失败数据进行自我改进**：与依赖外部专家或离线数据集的方法不同，UF-OPS 的核心是使用策略**自己**在评估中产生的**在线（on-policy）** 数据（尤其是失败数据）。这些数据直接反映了策略的失败模式，因此引导效果更精准、更有效。实验证明，使用其他策略的离线数据（off-policy）进行引导是无效的。&#10;&#10;2.  **免更新（Update-Free）引导范式**：UF-OPS 不改变基础策略（如扩散策略）的任何参数。它通过在推理时引入一个轻量级的**验证器（verifier）** 来“引导”策略的采样过程。这带来了显著优势：&#10;    -   **适用于黑盒模型**：无需访问模型内部参数或梯度。&#10;    -   **计算成本低**：训练验证器比微调整个策略快得多（如20分钟 vs 数小时）。&#10;    -   **避免灾难性遗忘**：不修改基础策略，因此不会破坏其已学到的能力。&#10;&#10;3.  **验证器设计与引导策略的灵活组合**：论文探索了两种验证器设计（成功分类器、时间-成功估计器）和两种引导策略（Best-of-N选择、分类器引导），并验证了其有效性。这种模块化设计使得方法可以根据具体任务需求进行灵活配置。&#10;&#10;## 3. 主要内容（Main Content）【重点】&#10;&#10;### 3.1 设计架构与方法&#10;&#10;UF-OPS 遵循一个四步框架（如图2所示）：&#10;&#10;1.  **训练基础策略**：在专家演示数据集上训练一个基础行为克隆策略 $\pi_0(a|s)$（本文使用扩散策略）。&#10;2.  **收集在线评估数据**：对基础策略进行初始评估，收集 $N$ 条轨迹 $\mathcal{D}' = \{\tau_1, \ldots, \tau_N\}$，每条轨迹包含状态-动作序列和最终的二元成功信号 $r_n \in \{0, 1\}$。&#10;3.  **训练验证器**：使用收集到的在线数据训练一个验证器函数 $C(s, a, t)$，该函数用于评估给定状态-动作对在特定时间步的成功可能性。&#10;4.  **引导执行**：在部署时，使用训练好的验证器来引导基础策略的动作生成过程，使其倾向于选择得分更高的动作。&#10;&#10;### 3.2 关键算法与数学推导&#10;&#10;**1. 扩散策略（Diffusion Policy）基础**&#10;&#10;本文基础策略采用DDPM（Denoising Diffusion Probabilistic Models）。其前向扩散过程为：&#10;$$q(x_{1:T}|x_0) = \prod_{t=1}^T q(x_t|x_{t-1}), \quad q(x_t|x_{t-1}) := \mathcal{N}(x_t; \sqrt{1-\beta_t} x_{t-1}, \beta_t I)$$&#10;&#10;反向去噪过程通过训练一个噪声预测模型 $\epsilon_\theta(x_t, t)$ 来近似。对于动作序列 $a^{[1:n]}$，去噪步骤为：&#10;$$a^{[1:n]}_{t-1} = \frac{1}{\sqrt{\alpha_t}} \left( a^{[1:n]}_t - \frac{1-\alpha_t}{\sqrt{1-\bar{\alpha}_t}} \epsilon_\theta(a^{[1:n]}_t, t | s) \right) + \sigma_t z$$&#10;&#10;**2. 验证器设计**&#10;&#10;-   **成功分类器（Success Classifier）**：训练一个二分类器 $C(s_t, a_t, t)$，预测给定 $(s_t, a_t, t)$ 是否属于成功轨迹。损失函数为二元交叉熵损失（BCE Loss）加上一个辅助的对比损失（Contrastive Loss）：&#10;    $$L = L_{BCE} + \lambda_{aux} \cdot L_{aux}$$&#10;    其中对比损失为：&#10;    $$L_{aux} = \max \left( 0, \epsilon - \|z(s^+, a^+, t^+) - z(s^-, a^-, t^-)\|_2 \right)$$&#10;    该损失旨在拉大成功与失败样本在特征空间中的距离。&#10;&#10;-   **时间-成功估计器（Time-to-Success Estimator）**：本质上是学习一个Q函数。由于使用稀疏的最终成功信号作为奖励，且数据是**在线**的，Q函数可以简化为：&#10;    $$Q(s_t, a_t, t) = \gamma^{T-t} \cdot r_T$$&#10;    其中 $T$ 是轨迹结束的时间步，$r_T$ 是最终奖励（成功为1，失败为0），$\gamma$ 是折扣因子。通过最小二乘回归来拟合这个目标。&#10;&#10;**3. 引导策略**&#10;&#10;-   **Best-of-N 选择**：从基础策略中采样 $N$ 个候选动作 $A_{prop} = \{a_t^0, a_t^1, ..., a_t^{N-1}\}$，然后选择验证器得分最高的一个：&#10;    $$a_{selected} = \arg\max_{a_t \in A_{prop}} C(s_t, a_t, t)$$&#10;&#10;-   **分类器引导（Classifier Guidance）**：在扩散模型的去噪过程中，利用验证器的梯度来扰动预测的干净动作 $\hat{a}_0$，使其朝着更高成功概率的方向移动（如算法2所示）：&#10;    $$\hat{a}_0' = \hat{a}_0 + \lambda \nabla_{\hat{a}_0} \log C(s_t, \hat{a}_0, t)$$&#10;    其中 $\lambda$ 是引导强度。&#10;&#10;### 3.3 模型、训练与数据集&#10;&#10;-   **基础策略**：使用**扩散策略（Diffusion Policy）**，具体为DDPM。在仿真中，使用Robomimic数据集训练的U-Net架构。在真实实验中，使用Aloha系统上的ResNet18作为视觉骨干的U-Net。&#10;-   **验证器**：使用轻量级的**MLP（多层感知机）**。输入包括状态、动作和经过正弦嵌入（Sinusoidal Embedding）的时间步 $t$。对于图像输入，使用基础策略的冻结视觉编码器提取特征。&#10;-   **数据集**：&#10;    -   **仿真**：Robomimic套件中的Transport和Square任务（低维状态和图像），以及Libero基准测试中的11个任务（用于多任务VLA模型）。&#10;    -   **真实**：在Aloha双机械臂系统上收集了5个真实操作任务的数据，每个任务100条演示用于训练基础策略，60条评估轨迹用于训练验证器。&#10;&#10;### 3.4 实验设置与结果&#10;&#10;-   **仿真实验（单任务）**：在Robomimic的四个任务上，UF-OPS（特别是C×BoN和Q×CG组合）在成功率上显著优于基础策略，并超越了V-GPS、SAILOR和DSRL等基线方法（见表I）。消融实验（表II）表明，对比损失在Transport任务中对分类器性能至关重要。&#10;-   **仿真实验（多任务VLA）**：在Libero基准的11个任务上，使用π0.5模型，UF-OPS（Q×CG）将平均成功率从25.5%提升至75.3%，提升了近50%（见表III）。&#10;-   **真实实验**：在5个Aloha真实任务上，UF-OPS（C×BoN和Q×BoN）在所有任务上都提升了基础策略的成功率，平均提升49%，最高提升80个百分点（见图5）。在长时域任务（笔帽插入）中，时间-成功估计器（Q函数）表现更优。&#10;-   **在线 vs. 离线数据实验**：表IV的结果明确显示，使用其他策略的离线数据（off-policy）进行引导无法提升性能，证明了**使用策略自身在线数据（on-policy）** 是UF-OPS成功的关键。&#10;&#10;### 3.5 技术细节&#10;&#10;-   **避免确定性策略**：对于单任务扩散策略，为防止其变得过于确定性而无法进行Best-of-N采样，作者会提前停止训练以保留随机性。&#10;-   **分类器引导的挑战**：标准分类器引导需要验证器能处理所有噪声水平的动作，但实践中发现这会导致验证器忽略动作信息。因此，本文采用**前向通用引导（Forward Universal Guidance）**，即只在预测的干净动作 $\hat{a}_0$ 上应用梯度。&#10;-   **多任务验证器**：对于VLA模型，验证器会额外拼接一个语言嵌入（如MUSE）以区分不同任务。&#10;-   **引导强度超参数**：分类器引导的强度 $\lambda$ 是一个需要针对每个任务调整的敏感超参数，这是该方法的一个局限性。&#10;&#10;## 4. 意义与影响（Significance and Impact）&#10;&#10;-   **解决的问题与贡献**：&#10;    -   **核心问题**：解决了行为克隆策略脆弱、需要昂贵数据或微调才能改进的问题。&#10;    -   **主要贡献**：提出了UF-OPS，一种新颖的、免更新的策略引导框架。它证明了利用策略自身被忽视的评估数据（尤其是失败数据）进行自我改进的巨大潜力。该方法轻量、高效、通用，适用于黑盒模型。&#10;&#10;-   **对未来研究/应用的影响**：&#10;    -   **自我改进的新范式**：为机器人策略的持续学习和自我改进提供了一种低成本、可扩展的新思路。未来机器人可以在日常运行中自动收集数据，通过UF-OPS不断自我提升。&#10;    -   **与基础模型的结合**：该方法特别适用于大型、昂贵的视觉-语言-动作（VLA）基础模型，因为无需微调即可提升其在特定任务上的表现。&#10;    -   **数据效率**：强调了“在线数据”的价值，可能引导社区更多地关注如何有效利用部署过程中产生的数据。&#10;&#10;-   **局限性与开放问题**：&#10;    -   **验证器泛化**：验证器是针对特定任务训练的，未验证其泛化到新任务的能力。&#10;    -   **人工标注**：在真实场景中，仍需人工标注成功/失败轨迹，虽然成本远低于收集新演示，但仍是一个开销。&#10;    -   **引导强度敏感性**：分类器引导方法对引导强度超参数敏感，在真实机器人上调节存在安全风险。&#10;    -   **与在线微调的对比**：虽然UF-OPS更高效，但DSRL等在线微调方法在获得足够多数据后性能可能超越它，表明两者有互补性。&#10;&#10;## 5. 澄清与简化（Clarifications and Simplifications）&#10;&#10;-   **类比：考试后的错题本**&#10;    -   **基础策略**：就像一个学生，通过看标准答案（专家演示）学会了做题。&#10;    -   **评估数据**：就是学生的一次模拟考试，里面既有做对的题（成功轨迹），也有做错的题（失败轨迹）。&#10;    -   **验证器**：就像一个“错题分析器”，它能分析出在某个特定步骤（状态-动作-时间）上，学生做对的可能性有多大。比如，它能识别出“在插入笔帽这个步骤，这个动作很容易失败”。&#10;    -   **引导过程**：就像学生再次做题时，不再盲目自信，而是参考“错题分析器”的建议。当遇到“插入笔帽”这个步骤时，分析器会告诉他“这个动作风险高，试试另一个”，从而引导他选择更稳妥的动作，最终成功完成任务。整个过程**不需要**重新学习整个知识体系（不更新模型参数）。&#10;&#10;-   **为什么在线数据这么重要？**&#10;    -   想象一个学生，他的错题本（在线数据）里记录的都是他**自己**容易犯的错误，比如“总是把杯子放歪”。另一个学霸的错题本（离线数据）里记录的可能是“总是忘记关火”。用学霸的错题本来指导这个学生，显然无法解决他“放歪杯子”的问题。UF-OPS的核心就是利用**自己**的失败经验来纠正**自己**的特定错误，所以在线数据至关重要。&#10;&#10;-   **Best-of-N vs. 分类器引导**&#10;    -   **Best-of-N**：就像让一个犹豫不决的人（基础策略）一次提出10个备选方案，然后让一个经验丰富的顾问（验证器）从中选出最好的一个。简单直接，但需要策略能产生多样化的方案。&#10;    -   **分类器引导**：就像顾问（验证器）直接指导这个人的思考过程，在他想出一个方案时，就告诉他“这个方向偏左了一点，往右调整一下”。这种方法更精细，但需要顾问能提供“方向性”的建议（即梯度），并且调整的力度（引导强度）要恰到好处，否则容易矫枉过正。&#10;&#10;## 6. 补充说明（Additional Notes）&#10;&#10;-   **相关工作关联**：&#10;    -   与 **DAgger** 和 **RoboCat** 等需要收集新数据并微调策略的方法相比，UF-OPS 是免更新的。&#10;    -   与 **V-GPS** 类似，都使用验证器（V-GPS使用Q函数）进行引导。但V-GPS的Q函数是在一个大型通用离线数据集上训练的，而UF-OPS的验证器是在策略**自身**的在线数据上训练的，更专注于**自我改进**，且避免了离线RL中棘手的悲观主义参数调整问题。&#10;    -   与 **DSRL** 相比，DSRL在潜空间进行强化学习，需要大量在线交互和模型访问，而UF-OPS更轻量、高效。&#10;&#10;-   **最重要的图表**：&#10;    -   **图1**：直观展示了UF-OPS的核心理念：利用评估数据（成功+失败）训练验证器，在推理时引导策略，无需更新策略。&#10;    -   **图2**：清晰展示了UF-OPS的四步流程，是理解方法整体架构的关键。&#10;    -   **图4**：通过2D导航的直观例子，生动展示了验证器如何识别“安全”和“危险”的动作区域，并引导策略避开失败模式。&#10;    -   **表I &amp; 表III**：定量证明了UF-OPS在仿真单任务和多任务场景下相对于基线和现有方法的优越性。&#10;    -   **图5**：展示了UF-OPS在真实世界任务上的显著性能提升，证明了其实用价值。&#10;    -   **表IV**：关键性的消融实验，有力地证明了“在线数据”对于UF-OPS成功的必要性。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Behavior Cloning (BC) policies, from single-task diffusion policies to large Vision-Language-Action (VLA) models, are often brittle and struggle with precise manipulation. Test-time steering with a learned verifier is an appealing way to improve them without retraining, but the common approach of re-ranking sampled actions can only choose among what the policy already proposes. We propose \algoname, an Update-Free On-Policy Steering method that instead steers the frozen policy with \textit{gradient-based guidance}, applying the verifier's gradient to a single-step estimate of the clean action at each denoising step, so the verifier's inputs stay close to the clean actions it was trained on and the method applies to both diffusion and flow-matching policies. The verifiers are trained on the base policy's own evaluation rollouts, labeled only with sparse episode success. On 11 unseen Libero tasks, guidance raises a pretrained pi0.5 VLA from 25.5% to 75.3% average success, compared with 56.3% for best-of-N re-ranking with the same verifier. On-policy verifiers trained on another policy's data recover less than half of these gains and degrade the base policy on several tasks. On real robots, guidance with on-policy verifiers improves three single-task diffusion policies by 35 to 70 percentage points, and two flow-matching VLAs, pi0.5-DROID and MolmoAct2-DROID, by 60 and 58 percentage points on average, respectively.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.19314v1" target="_blank" class="paper-title">Robotic Reward-R1: RL-Based Reward Model Training for World-Model-Driven VLA Policy</a>
+                        <span class="paper-date">2026-12-11</span>
+                    </div>
+                                        <span class="paper-comment">📝 11 pages, 5 figures, 5 tables. Model: https://huggingface.co/pkulium/RoboReward-R1</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We present Robotic Reward-R1, a video-language reward model that reasons before it scores and that replaces the task-specific success classifier in world-model-based policy optimization without any in-domain reward training. Learned world models let Vision-Language-Action (VLA) policies improve by reinforcement learning in imagination, but the reward is still a classifier trained on labeled frames of each target task suite, and this classifier stops working outside the suite it was trained on. Robotic Reward-R1 is a vision-language model trained with Group Relative Policy Optimization (GRPO) to produce chain-of-thought reasoning followed by a five-level progress score, and it is paired with a clip-construction recipe that controls how many frames, and at what resolution, of an imagined rollout the model sees. On RoboRewardBench, Robotic Reward-R1 lowers mean absolute error from 0.597 to 0.499 relative to the supervised RoboReward model of the same size, with the gain concentrated on RoboArena, the subset of real policy rollouts (0.992 to 0.694). Measured against simulator ground truth on LIBERO, Robotic Reward-R1 detects success with 87.5%, 93.8%, and 71.9% accuracy on three task suites it has never seen, whereas a classifier trained on a different suite is at chance (44-51%); used as the reward inside a video world model on LIBERO-Spatial, it yields the same policy success as the in-domain classifier (60.0% vs. 60.3%). Clip construction is decisive: showing the model 8 frames at 256 px recovers 9% of true successes, and showing it 33 frames at 512 px recovers 83%.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
                         <a href="https://arxiv.org/abs/2612.19034v1" target="_blank" class="paper-title">PLAMI: Efficient Robot Agents for Long-Horizon Manipulation</a>
                         <span class="paper-date">2026-12-11</span>
                     </div>
@@ -1082,10 +1175,7 @@
                         <span class="paper-date">2026-12-11</span>
                     </div>
                     
-                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：解决内镜逆行胰胆管造影（ERCP）中，因解剖变异、镜面反射、组织遮挡等视觉干扰导致的自主导航可靠性不足问题。&#10;&#10;🛠 **方法**：提出BiliVLA框架，将胆道内镜导航建模为指令条件化的视觉运动学习问题，结合场景感知监督（增强语义目标一致性）和安全感知恢复监督（诱导退缩行为），并采用两阶段训练范式（基础监督微调+组相对策略优化）。&#10;&#10;✨ **主要贡献**：在真实体模实验中，BiliVLA在三个ERCP子任务上达到91.96%的平均动作精度和84.85%的整体成功率，验证了语义定位、场景感知学习与奖励引导优化对提升感知-动作对齐及鲁棒自主导航的有效性。">
-                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
-                        <div class="ai-content markdown-body"></div>
-                    </details>
+                    
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Endoscopic retrograde cholangiopancreatography (ERCP) demands precise endoscopic navigation and stable biliary cannulation within a narrow monocular field characterized by specular reflections, partial occlusions, and frequent tissue contact. Although recent robotic systems and vision-based assistance techniques improve operator ergonomics and provide perceptual cues, their performance degrades under pronounced anatomical variability and safety-critical visual artifacts, which hinders reliable autonomy in cannulation-grade procedures. Here, we present BiliVLA, a scene-aware Vision-Language-Action (VLA) framework that formulates biliary endoscopic navigation as an instruction-conditioned visuomotor learning problem. Given an endoscopic observation and a stage-specific language instruction, BiliVLA jointly predicts the target category, a grounded bounding box, and a discrete three-degree-of-freedom (3-DoF) motor command for a continuum endoscope. The proposed framework incorporates scene-aware supervision to improve semantic target consistency and safety-aware recovery supervision to induce conservative retreat behaviors under luminal wall contact. A key component of BiliVLA is a two-stage training paradigm that combines grounding-enhanced supervised fine-tuning (SFT) with Group Relative Policy Optimization (GRPO), thereby improving action reliability and decision consistency during closed-loop navigation. Across three ERCP subtasks, BiliVLA achieves the best overall performance in physical phantom experiments, with a total mIoU of 0.9625, an overall action precision of 91.96\%, and an overall success rate (SR) of 84.85\%. These results indicate that integrating semantic grounding, scene-aware learning, and reward-guided optimization strengthens perception--action alignment and enables more robust autonomous biliary endoscopic navigation.</p>
@@ -1907,97 +1997,13 @@
                         <p>Long-horizon manipulation is inherently non-Markovian, as successful execution depends on task-relevant events that are no longer observable in the current input. While memory-augmented policies retain past experience, most actions merely move the robot, and only the few that cause a task-relevant change warrant a memory update. Effectively maintaining and utilizing semantic-guided online memory raises two coupled challenges: identifying when the observation stream provides sufficient evidence to record such a change, and how the retained history can be turned into actionable context for subsequent execution. We introduce RoboMemo, a semantic-guided online memory framework that couples memory maintenance with policy execution. For memory maintenance, a lightweight Status Head uses the current and preceding action chunks to anticipate when evidence of a task-relevant change is likely to emerge, while an execution controller localizes the corresponding evidence window as execution unfolds. A frozen multimodal writer then determines what semantic change is supported by the collected evidence and adds, revises, or removes memory terms accordingly. For memory utilization, the retained memory and localized visual evidence are jointly reasoned over to derive a short-horizon subgoal and a task-relevant visual keyframe that condition the vision-language-action (VLA) policy for subsequent execution. RoboMemo achieves 60.13% average success over the 16 RoboMME tasks and 42.5% over four real-robot tasks, outperforming the strongest baselines at 56.83% and 35.0%. With the same architecture and memory pipeline, it also surpasses the methods proposed with RMBench and RoboMemArena, reaching 76.2% and 43.5% task success.</p>
                     </details>
                 </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.14355v1" target="_blank" class="paper-title">Bind-and-Reconstruct Post-Training for VLA In-Context Learning</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 Project page: https://twkang43.github.io/projects/bridge</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Vision-Language-Action (VLA) policies are fine-tuned to perform new tasks. However, fine-tuning for each newly encountered task incurs cumulative computational costs and task execution delays. Recent approaches thus enable In-Context Learning (ICL) in VLA policies through post-training, since pretrained VLA policies do not readily support ICL. Yet these approaches do not fully utilize demonstration information given as context, limiting task adaptation. To address this, we propose BRIDGE (Binding and Reconstruction for In-context Demonstration-Guided Execution), a post-training recipe that enhances the use of multimodal information in demonstrations by (1) binding action tokens to observation and instruction tokens within each demonstration to better capture their mappings and (2) reconstructing demonstration actions to encourage the use of demonstration information when predicting actions for the query. Experiments on multiple VLA backbones and benchmarks show that BRIDGE enables effective adaptation to new tasks, making use of multimodal information and outperforming state-of-the-art VLA ICL methods.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2609.32698v2" target="_blank" class="paper-title">SEES: A Self-Evolving Embodied System via Failure-Guided VLA Policy Adaptation</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Recent vision-language-action (VLA) policies demonstrate promising generalization across diverse short-horizon tasks. However, they remain unreliable on long-horizon tasks, partly because the large-scale training data is biased toward single-stage manipulation tasks that are cheaper to demonstrate. A single weak atomic skill can cause failures across multiple multi-stage tasks. To address such failures, existing methods often require experts to identify the bottleneck and provide additional demonstrations, making the improvement costly and potentially impractical after deployment. To this end, we present a Self-Evolving Embodied System (SEES) that learns from failures and improves the VLA policy without additional expert demonstrations. SEES decomposes long-horizon tasks into atomic tasks and routes them to corresponding family policies. Each family consists of related atomic skills that share one VLA adapter. During execution, the system automatically monitors atomic-task outcomes to identify the most frequently failing atomic skills as the current bottlenecks. To overcome these bottlenecks, SEES constructs tailored RL tasks in simulation by restoring previously encountered states and generating task-specific success criteria with an LLM. Online RL updates the shared family adapters to promote positive transfer among related atomic skills and cumulative improvement across evolution rounds. Extensive experiments show that SEES can be integrated with different VLA backbones to progressively improve their long-horizon performance. We also observe that continued gains on unseen tasks indicate transfer beyond the evolution setting.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.14342v1" target="_blank" class="paper-title">RayWrist: Geometry-Guided Wrist-Token Completion for Frozen Vision-Language-Action Models</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Pretrained vision-language-action models (VLAs) heavily rely on wrist views that may be unavailable at deployment. We introduce RayWrist, a learned adapter that completes missing wrist features while keeping the pretrained visual encoder and policy frozen. Robot-camera geometry selects a tool-centered crop to expose local interaction cues and organizes its features in a tool-frame grid. A learned readout aggregates spatial evidence along wrist-camera rays to complete the policy's native wrist tokens. Deployment uses retained RGB observations, robot state, and camera calibration, without depth sensing or additional cameras. Since pretrained weights stay unchanged, the same policy can handle both full-view and missing-wrist settings by enabling adapters only as needed. With full-view conditioning alignment during adapter training, RayWrist exceeds native fine-tuning on LIBERO without wrist RGB by 7.7pp and 5.15pp for $π_{0.5}$ and GR00T N1.7, respectively. Experiments on RoboTwin 2.0 and a bimanual real robot further demonstrate effective adaptation to wrist-view loss. Beyond adaptation, jointly training RayWrist with the policy also improves head-camera-only learning on RoboCasa.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.00634v2" target="_blank" class="paper-title">PREM: Prediction-Regulated Recurrent Memory for Robot Manipulation</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 23 pages, 7 figures</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>A robot's next action can depend on recent motion or earlier visual evidence absent from its current observation. We introduce Prediction-Regulated Recurrent Memory (PREM), a recurrent visual-memory framework for vision-language-action policies. At its core, a recurrent visual memory (RVM) maintains a fixed-size spatial state across action decisions. It integrates incoming visual features with the preceding state and supplies historical context alongside current observations for action generation. This recurrence provides a common memory interface for recent motion and earlier task-relevant evidence, with state size independent of episode length. The memory is trained jointly with the policy, and action-conditioned future-feature prediction provides additional temporal supervision for learning its contents. Prediction discrepancy further enhances the recurrent updates by regulating how much candidate content is incorporated at each spatial location. Built on $π_{0.5}$, PREM improves average success rate from 9.63% to 20.74% on DOMINO dynamic manipulation tasks and from 14.4% to 83.8% on the RMBench M(1) memory-dependent setting. Evaluations on LIBERO and LIBERO-Pro also show improvements in general manipulation and robustness to spatial perturbations. PREM incurs a mean inference overhead of 7.7 ms on a single NVIDIA H800 GPU. The code will be available.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.14234v1" target="_blank" class="paper-title">Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 25 pages, including supplementary material. Project page: https://vanlinlin.github.io/instruction-writeback/</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, $π_{0.5}$ aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like $π_{0.5}$, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action expert without retraining, masks, or action-space guidance. At every call, it writes the frozen model's own difference between the instruction and a neutral prompt back at a fixed norm, needing no competing prompt. On fresh held-out starts, it lifts named-mug picks from 50.8% to 94.2% (a same-size random direction does nothing), outperforms tuned action guidance and Pathway-Separated Guidance in paired runs, and doubles LIBERO-CF success (11.4% to 22.8%) at a 4.05-point cost on original LIBERO.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.14139v1" target="_blank" class="paper-title">Gaia-VLA: A Geometric Spatial-Adaptive Vision-Language-Action Model</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Vision-language-action (VLA) models have shown strong performance in robotic manipulation, but their performance can degrade when camera viewpoints and object poses differ from those encountered during training. Existing VLAs enhance spatial perception through multi-view fusion or explicit geometric representations, yet often cannot effectively model the relative geometry between visual observations and the robot's end-effector or integrate this geometry into action generation. To address this limitation, we propose Gaia-VLA, a hierarchical VLA framework with Visual-Action Spatial Guidance. Gaia-VLA transforms spatial geometric embeddings corresponding to external-view image regions into the end-effector coordinate frame, with global task semantics extracted by a vision-language model (VLM). With a task-guided geometry-aware attention mechanism, the model jointly fuses global task semantics, explicit visual-action geometric representations, and local observations for low-level action generation. This builds an explicit spatial bridge between high-level task understanding and local action execution. We evaluate Gaia-VLA on robosuite, ManiSkill, LIBERO-Spatial, and a real robotic platform. Across three simulation benchmarks, Gaia-VLA achieves the highest average success rates among the compared baselines under all three out-of-distribution settings. Under jointly unseen object and camera poses, Gaia-VLA achieves an average success rate of 59.3%, outperforming the representative geometry-aware VLA baseline and a large-scale VLA model by 7.3% and 14.3%, respectively.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.14078v1" target="_blank" class="paper-title">GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models</a>
-                        <span class="paper-date">2026-12-08</span>
-                    </div>
-                                        <span class="paper-comment">📝 24 pages, 13 figures</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Vision-Language-Action (VLA) models have recently made significant progress in manipulation tasks; however, they still struggle with multi-stage, long-horizon, and non-Markovian tasks. These tasks require memory beyond current observations, often requiring the retention of both fine-grained visual information from past observations and task-specific knowledge accumulated across events. Existing approaches use keyframes, context-window scaling, textual memory, or explicit records, and some combine multiple representations. However, combining these representations does not guarantee that both effectively contribute to action generation: task-level descriptions may lack the spatial grounding needed for precise actions, while naive integration of textual history can degrade performance. We argue that these complementary requirements are best addressed through memory pathways that serve different functional roles. In this work, we introduce GPS-VLA, a dual-memory design that equips pretrained VLA policies with complementary perceptual and symbolic memory. Perceptual memory provides a compressed visual history of the entire episode and directly modulates action execution. In contrast, symbolic memory provides a structured task-state representation and semantic relationships to capture past events and track progress that perceptual memory may not explicitly represent. A training-only goal-cell loss makes the policy act on the symbolic records rather than merely receive them. Extensive real-world, simulation, and OoD experiments validate GPS-VLA's effectiveness in long-horizon, memory-dependent manipulation tasks. Project page: https://kumarmanas.github.io/GPS-VLA/</p>
-                    </details>
-                </div>
             </div>
         </section>
 
         <footer class="footer">
             <p>👤 <strong>Hongkun Luo (罗宏昆)</strong> · <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent)">Academic Page</a> · <a href="https://github.com/luohongk" target="_blank" style="color:var(--accent)">GitHub</a></p>
             <p style="margin-top:8px">🤖 Generated automatically from <a href="https://arxiv.org" style="color:var(--accent)">arXiv</a> · <a href="https://github.com/luohongk/Embodied-AI-Daily" style="color:var(--accent)">GitHub Repo</a></p>
-            <p style="margin-top:4px">Last update: 2026-12-14 (Beijing Time)</p>
+            <p style="margin-top:4px">Last update: 2026-12-15 (Beijing Time)</p>
         </footer>
     </main>
 
