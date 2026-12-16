@@ -2,7 +2,7 @@
 
 > **72 papers** fetched from arXiv for the keyword **Graph Optimization**.
 
-> Last update: 2026-12-15
+> Last update: 2026-12-16
 
 [← Back to README](../README.md)
 
