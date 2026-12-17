@@ -2,7 +2,7 @@
 
 > **74 papers** fetched from arXiv for the keyword **Path Planning**.
 
-> Last update: 2026-12-17
+> Last update: 2026-12-18
 
 [← Back to README](../README.md)
 
