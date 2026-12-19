@@ -2,7 +2,7 @@
 
 > **80 papers** fetched from arXiv for the keyword **Dexterous Manipulation**.
 
-> Last update: 2026-12-19
+> Last update: 2026-12-20
 
 [← Back to README](../README.md)
 
