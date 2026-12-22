@@ -2,7 +2,7 @@
 
 > **75 papers** fetched from arXiv for the keyword **Domain Randomization**.
 
-> Last update: 2026-12-22
+> Last update: 2026-12-23
 
 [← Back to README](../README.md)
 
