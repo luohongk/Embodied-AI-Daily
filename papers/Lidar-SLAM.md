@@ -2,7 +2,7 @@
 
 > **79 papers** fetched from arXiv for the keyword **Lidar SLAM**.
 
-> Last update: 2026-12-23
+> Last update: 2026-12-24
 
 [← Back to README](../README.md)
 
