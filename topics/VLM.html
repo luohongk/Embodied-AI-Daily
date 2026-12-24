@@ -675,7 +675,7 @@
                 <a href="Kalman-Filter.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#8b5cf6"></span>
                     <span class="nav-label">Kalman Filter</span>
-                    <span class="nav-count">58</span>
+                    <span class="nav-count">57</span>
                 </a>
                 <a href="Loop-Closure-Detection.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#a855f7"></span>
@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">61</span>
+                    <span class="nav-count">63</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">74</span>
+                    <span class="nav-count">75</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -730,7 +730,7 @@
                 <a href="Model-Predictive-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#14b8a6"></span>
                     <span class="nav-label">Model Predictive Control</span>
-                    <span class="nav-count">41</span>
+                    <span class="nav-count">38</span>
                 </a>
                 <a href="Whole-Body-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#06b6d4"></span>
@@ -894,7 +894,7 @@
             <a href="Kalman-Filter.html" class="nav-item">
                 <span class="nav-dot" style="background:#8b5cf6"></span>
                 <span class="nav-label">Kalman Filter</span>
-                <span class="nav-count">58</span>
+                <span class="nav-count">57</span>
             </a>
             <a href="Loop-Closure-Detection.html" class="nav-item">
                 <span class="nav-dot" style="background:#a855f7"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">61</span>
+                <span class="nav-count">63</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">74</span>
+                <span class="nav-count">75</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -949,7 +949,7 @@
             <a href="Model-Predictive-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#14b8a6"></span>
                 <span class="nav-label">Model Predictive Control</span>
-                <span class="nav-count">41</span>
+                <span class="nav-count">38</span>
             </a>
             <a href="Whole-Body-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#06b6d4"></span>
@@ -1028,6 +1028,42 @@
                 <span class="topic-count">79 papers</span>
             </div>
             <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.39637v1" target="_blank" class="paper-title">SPAR: Learning VLM Risk from Structured Peer Agreement</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at ICLR 2027. 22 pages, 4 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Vision--language models can be confidently wrong, and their confidence scales transfer poorly across architectures and tasks. We study fixed-focal selective prediction, where heterogeneous peers help decide whether to accept or abstain on the fixed answer of a designated model (the focal VLM). Common multi-VLM uncertainty scores compress this evidence into scalar agreement, even though the same mean disagreement can arise when peers agree with one another but oppose the focal answer, or when they disagree among themselves. We introduce SPAR, a Structured Peer-Agreement-based Risk estimator for fixed-focal selective prediction. It decomposes focal disagreement into focal isolation and peer ambiguity, and combines this decomposition with relative peer confidence. Percentile-rank alignment makes continuous features comparable across models and datasets, allowing a single risk scorer to be applied unchanged across different settings. Across five focal VLMs and three multimodal benchmarks, SPAR achieves the best aggregate AURC and consistently outperforms the evaluated peer-based and repeated-sampling alternatives. Under simultaneous model-family and dataset shift, it reduces macro-AURC by 7.05% over the strongest baseline (Consensus Entropy), with gains in every setting, while achieving up to a $10.1\times$ generation-time speedup over the strongest repeated-sampling comparison. Structured peer agreement thus provides a transferable signal for selective VLM prediction. We have released the code at https://github.com/Leo-Yuyang/SPAR.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.39196v1" target="_blank" class="paper-title">ConWise-FT: Fine-Tuning and Blending the Image Projector for Few-Shot Biomedical VLM Adaptation</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 19 pages, 1 figure, 11 tables. Submitted to MIDL 2027. Code: https://github.com/alperbahcekapili/conwise-ft-midl2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Recent methods for few-shot adaptation of biomedical vision-language models (VLMs) add prompts, prototype learners or adapters to the model. These additions complicate training and, in some methods, inference as well, often unnecessarily. We propose ConWise-FT, a new few-shot adaptation method that fine-tunes only the image projection layer of BiomedCLIP and adds no new parameters. It keeps the image encoder and the full text pipeline frozen and updates the image projection layer with a cross-entropy loss and a supervised contrastive term. Selecting hyperparameters on just a few validation examples is unreliable, and some few-shot methods avoid validation altogether. Since training is lightweight (fine-tuning only one layer, the projector, on cached features), ConWise-FT instead trains projectors for all configurations of a fixed hyperparameter grid in one batched run. Then, it blends each trained projector back towards the pre-trained weights with a mixing weight chosen on validation, and averages the blends into a single projector. Once the features are cached, the whole procedure takes a median of under two minutes on one GPU. The VLM's inference path is kept intact, so inference costs the same as zero-shot BiomedCLIP. On the 11-dataset BiomedCoOp benchmark and among methods that keep BiomedCLIP's inference path, including BiomedCoOp, CLIP-SVD and ProLIP, ConWise-FT has the highest average accuracy at every shot count when compared on the same datasets (67.70% on average over 1 to 16 shots, against 64.17% for BiomedCoOp). It also has the highest average accuracy on unseen target datasets (domain generalization) among the compared methods, and a higher base-to-novel harmonic mean than BiomedCoOp at some cost in novel-class accuracy. Code is publicly available at https://github.com/alperbahcekapili/conwise-ft-midl2027</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.39045v1" target="_blank" class="paper-title">Difficulty Is Not Capability: A Systematic Study of Specialist-VLM Fusion under Accuracy-Cost Constraints</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 22 pages, 9 figures, supplementary material (29 pages). Code and evaluation outputs: https://github.com/vmiclea/difficulty-is-not-capability</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Combining specialised perceptual models with generative vision-language models (VLMs) can exploit complementary visual capabilities. However, difficulty for one model does not necessarily indicate that another can provide a useful or cost-effective alternative. We analyse heterogeneous fusion through a common correction-breakage framework that separates complementary competence, harmful overrides and inference cost. This framework guides a systematic study of four connected decisions: when to fuse, what information to transfer, how to decompose the task, and how much reasoning to allocate. Our evaluation spans six visual capability types and five VLMs, using strong inexpensive references, paired comparisons, held-out operating points and measured costs. In recognition, confidence-based deferral rarely outperforms fusion with a second encoder. Substantial gains are nevertheless possible when the VLM combines high conditional competence with low breakage, albeit at considerably higher cost. Transferring specialist information improves fusion primarily by suppressing harmful overrides rather than increasing correction, with benefits that depend on the model and task. Role decomposition is particularly effective when semantic interpretation and perceptual execution require complementary capabilities, gaining 24-34 gIoU points over the re-ranked specialist pipeline in reasoning segmentation when the VLM rewrites the query from the image or localises the target itself. Additional reasoning can substantially improve compositional verification, but its benefits vary across models and visual capabilities. These findings show that complementary capabilities alone do not guarantee effective fusion. Their utility depends on how models are selected, informed, assigned roles and allocated computation. We derive empirically grounded design guidelines and release reproducible evaluation outputs.</p>
+                    </details>
+                </div>
                 <div class="paper-card">
                     <div class="paper-header">
                         <a href="https://arxiv.org/abs/2612.36406v2" target="_blank" class="paper-title">RoamBench: What's Next for VLMs in General Mobility Beyond Arrival?</a>
@@ -1941,42 +1977,6 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>While most general-purpose multimodal models can answer questions based on 2D images, they lack explicit object-level grounding in metric 3D space, limiting their ability to comprehend spatial relationships and depth cues in 3D scenes. We propose N3D-VLM, a unified framework that predicts full 3D bounding boxes directly from RGB-D input and uses them as an explicit intermediate representation for spatial reasoning. Unlike conventional end-to-end models that map images to answers, our model first localizes the referred objects in metric 3D space and then reasons over its own predicted boxes, yielding interpretable and structured spatial understanding. To supervise both abilities, we develop a scalable data construction pipeline that leverages depth estimation to lift large-scale 2D annotations into 3D space, yielding a dataset over six times larger than the largest existing single-image 3D detection dataset, together with spatial question-answering data carrying geometry-derived chain-of-thought (CoT) reasoning. The method remains robust across tested monocular estimators and noisy depth inputs. Experimental results demonstrate that our unified framework achieves the best grounding performance among the compared methods under our evaluation protocols and outperforms the evaluated baselines across three spatial-reasoning benchmarks. Project page: https://n3d-vlm.github.io/</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.14553v1" target="_blank" class="paper-title">Gaze-Aware VLMs for Object Grounding in Human-Robot Interaction</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 2 pages, 1 table. Extended abstract presented as a Late-Breaking Results poster at the 2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), Pittsburgh, PA, USA</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>In embodied human-robot interaction, people often refer to objects with underspecified language and behavioral cues such as gaze, for example saying "clean that" while looking at a vase. Vision-language models (VLMs) can read such behavior from images but cannot directly use the precise gaze direction a robot's sensors record. We study how to feed gaze directly into a VLM's input for object grounding, in three stages. Because the source interaction data contain no images, we first reconstruct the scenes in a virtual environment and render them from user, robot, and distributed viewpoints, and we train a gaze-alignment model that predicts when the user is attending to the target. Stage 1 then compares design choices in a fully crossed experiment: which camera view to use, whether to keep all frames or only the single predicted target-attended frame, and how to inject gaze (none, a visible marker on the frame, or patch-level feature weighting). Task-specific adaptation mattered most: the fine-tuned model outperformed both its untuned base and GPT-4o on target-related questions, and keeping the whole frame sequence beat using one frame. Gaze was not uniformly useful, since drawing it on every frame can hide the object and reduce accuracy on object type, color, and shape. Stage 2 therefore adopts a hybrid design that shows the gaze marker only on the predicted target-attended frame and leaves the rest of the clip untouched; it was the most balanced across question types, and no alternative significantly outperformed it. In Stage 3, a model adapted only on the virtual data improved on instructions collected in a real office, most clearly for relative position, which suggests that virtual reconstruction is a practical way to gather behavior-grounded interaction data.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2609.23139v2" target="_blank" class="paper-title">QwenVLConnector: A Fast, Unified Medical VLM Chatbot for Fine-Grained Clinical Perception and Text Generation</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 MICCAI FLARE 2025</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Most medical vision-language models (VLMs) excel at open-ended report generation and VQA but provide limited support for structured, fine-grained clinical perception within a unified interface. We present QwenVLConnector, a Qwen2.5-VL-based medical chatbot that unifies classification, multi-label classification, textualized detection, counting, regression, and free-form report generation under a single next-token objective. Our key component is a lightweight dense multi-layer Connector that aggregates low- and high-level visual features, aligns them through the pretrained vision Merger, and fuses them with the final visual representation without increasing sequence length. This design enriches visual tokens with complementary spatial and semantic cues while preserving efficiency. On FLARE-2D, QwenVLConnector improves detection F1 from 0.55 to 0.85, raises single-label classification from 0.37 to 0.51, and boosts report-generation GREEN by up to 18.3 points over the Qwen2.5-VL baseline. We further explore multimodal in-context learning for report generation, showing additional improvements without updating model parameters. Overall, QwenVLConnector offers a unified and efficient framework for combining structured medical perception with open-ended clinical text generation. Our code can be found at https://github.com/plnguyen2908/QwenConnector.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.14308v1" target="_blank" class="paper-title">Consensus Is Not Evidence: Rethinking Self-Reward for Test-Time VLM Improvement</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 Accepted at AAAI-27. This version includes the supplementary material</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Label-free, model-intrinsic test-time methods often improve vision-language models (VLMs) by sampling multiple responses and treating their agreement as evidence of correctness, either for response selection or model adaptation. Repeated sampling can reduce stochastic variation, but the reliability of the resulting consensus still depends on how agreement is measured, how certain the response distribution is, and whether repeated answers are grounded in the current visual input rather than a shared response bias. We therefore ask: when is such consensus actually reliable? Across constrained and open-vocabulary visual question answering benchmarks, we identify three recurring failures. Exact matching splits semantically equivalent responses and underestimates support for the same answer. Consensus becomes less reliable when sampled responses are divided among more competing answers. Moreover, highly consistent predictions can remain unchanged after image intervention, showing that repeated agreement does not necessarily reflect evidence from the image. Test-time self-improvement thus requires that semantic agreement, group uncertainty, and visual dependence be expressed as label-free candidate-level signals, rather than group-level statistics. We introduce PROVE, a unified verifier that measures semantic support, adjusts reward sharpness according to group uncertainty, and estimates image dependence through visual intervention. PROVE requires neither external supervision nor an auxiliary model. The same score supports both test-time scaling (TTS) and test-time reinforcement learning (TTRL). Across eleven benchmarks, PROVE outperforms the strongest TTS baseline by 4.08/6.69 points and the strongest TTRL baseline by 2.56/12.55 points on constrained/open-vocabulary tasks, showing that reliable consensus must be semantic, uncertainty-aware, and visually grounded.</p>
                     </details>
                 </div>
             </div>

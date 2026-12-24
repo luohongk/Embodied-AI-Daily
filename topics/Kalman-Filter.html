@@ -675,7 +675,7 @@
                 <a href="Kalman-Filter.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#8b5cf6"></span>
                     <span class="nav-label">Kalman Filter</span>
-                    <span class="nav-count">58</span>
+                    <span class="nav-count">57</span>
                 </a>
                 <a href="Loop-Closure-Detection.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#a855f7"></span>
@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">61</span>
+                    <span class="nav-count">63</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">74</span>
+                    <span class="nav-count">75</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -730,7 +730,7 @@
                 <a href="Model-Predictive-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#14b8a6"></span>
                     <span class="nav-label">Model Predictive Control</span>
-                    <span class="nav-count">41</span>
+                    <span class="nav-count">38</span>
                 </a>
                 <a href="Whole-Body-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#06b6d4"></span>
@@ -894,7 +894,7 @@
             <a href="Kalman-Filter.html" class="nav-item active">
                 <span class="nav-dot" style="background:#8b5cf6"></span>
                 <span class="nav-label">Kalman Filter</span>
-                <span class="nav-count">58</span>
+                <span class="nav-count">57</span>
             </a>
             <a href="Loop-Closure-Detection.html" class="nav-item">
                 <span class="nav-dot" style="background:#a855f7"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">61</span>
+                <span class="nav-count">63</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">74</span>
+                <span class="nav-count">75</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -949,7 +949,7 @@
             <a href="Model-Predictive-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#14b8a6"></span>
                 <span class="nav-label">Model Predictive Control</span>
-                <span class="nav-count">41</span>
+                <span class="nav-count">38</span>
             </a>
             <a href="Whole-Body-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#06b6d4"></span>
@@ -1025,9 +1025,21 @@
         <section class="topic-section">
             <div class="topic-header">
                 <span class="topic-badge" style="background:#8b5cf6">Kalman Filter</span>
-                <span class="topic-count">58 papers</span>
+                <span class="topic-count">57 papers</span>
             </div>
             <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.26855v2" target="_blank" class="paper-title">Coherent Moment Propagation: Epistemic Uncertainty for Pre-trained Robot Policies</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at the Fifteenth International Conference on Learning Representations (ICLR 2027). Webpage: https://comp-uq.github.io/comp-uq/</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Flow matching policies underpin the state-of-the-art in robot learning, with impressive results ranging from long-horizon planning to dexterous manipulation. However, they provide no measure of whether their predicted commands can be trusted, particularly in novel situations outside their training set. Epistemic uncertainty reflects uncertainty about the model's weights and quantifies this ignorance, but calculating it at inference time from a flow matching policy is not trivial. Actions are produced by an ODE solver, requiring uncertainty to be propagated through the entire integration process. BayesDiff addresses this problem for diffusion models by propagating the mean and variance of the state through the denoising chain under a last-layer Laplace posterior approximation, but it severely underestimates the epistemic uncertainty. In this paper we: i) prove that, for flow matching and diffusion ODEs, BayesDiff's total variance decays at rate $O(1/T)$ as the number of Euler steps $T$ used by the solver increases; ii) introduce Coherent Moment Propagation (CoMP), two recursions inspired by the extended and unscented Kalman filters that fix this problem by carrying the cross-covariance between state and weights; and iii) widen the last-layer posterior with observation embeddings the policy already computes, improving uncertainty estimates without retraining for CoMP and several test-time estimators alike. We demonstrate these benefits on three manipulation benchmarks with applications in failure detection and demonstration selection for fine-tuning, where CoMP corrects BayesDiff's variance collapse while matching or outperforming several uncertainty estimators.</p>
+                    </details>
+                </div>
                 <div class="paper-card">
                     <div class="paper-header">
                         <a href="https://arxiv.org/abs/2611.34857v2" target="_blank" class="paper-title">An offset--drift Kalman filter for continuous emotion recognition from sparse human reviews</a>
@@ -1701,30 +1713,6 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Prior-map localization is widely used for mobile robot navigation. However, fast and reliable global localization remains challenging at startup without an initial pose estimate. After off-map travel, accumulated drift can prevent local registration from restoring map constraints. This letter proposes LP-LIL, a tightly-coupled LiDAR-inertial localization system for routes with incomplete map coverage. We tightly fuse IMU measurements and scan-to-map measurements using an iterated error-state Kalman filter. When prior-map constraints become insufficient, we switch to local LiDAR-inertial odometry for state estimation and restore map-based localization through landmark-pair relocalization upon re-entry. Our landmark-pair relocalizer combines the relative geometry of landmark pairs with the normals of multiple planes associated with each landmark to reduce matching ambiguity. Extensive experiments in parking lots, building complexes, and urban roads were conducted. On six fully mapped sequences, LP-LIL achieved centimeter-level localization accuracy, reducing the position root mean square error (RMSE) by 40.5% compared with the loosely-coupled method. Across six sequences containing 13 departures from mapped areas, LP-LIL successfully restored prior-map constraints after every departure. In global relocalization experiments, the landmark-pair relocalizer achieved a higher success rate (from 67.9% to 95.5%) with lower storage and processing costs than an adapted triangle-descriptor baseline.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.41213v1" target="_blank" class="paper-title">An Adaptive Physics-Guided Framework for Lithium-Ion Battery Temperature Forecasting</a>
-                        <span class="paper-date">2026-11-30</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Accurate forecasting of lithium-ion battery temperature is essential for proactive thermal management and safe battery operation. However, existing approaches may inadequately capture historical operating information, inter-variable dependencies, and variations across battery cells. This study proposes an adaptive physics-guided framework for battery surface temperature forecasting. A second-order equivalent circuit model (ECM) with hysteresis and an extended Kalman filter (EKF) estimates the state of charge, polarisation voltages, and hysteresis state. These physically interpretable states complement measured current, voltage, and temperature with historical electrical information. An inverted Transformer (iTransformer) and a gated recurrent unit (GRU) jointly capture inter-variable dependencies and temporal dynamics. Low-rank adaptation (LoRA) enables parameter-efficient online adaptation using only previously observed temperature targets. The framework is evaluated on two experimental datasets comprising LCO and NMC batteries under diverse loading profiles and ambient temperatures from 5 to 45 degrees Celsius. At prediction horizons of 10, 100, and 300 s, the adaptive framework achieves root mean squared errors of 0.0491, 0.1703, and 0.5867 degrees Celsius on the LCO dataset and 0.0065, 0.1037, and 0.2556 degrees Celsius on the NMC dataset, respectively. It significantly outperforms all evaluated learned baselines at all three horizons on the LCO dataset and at the 10 s horizon on the NMC dataset. These findings demonstrate the potential of integrating physics-guided state representation, channel-temporal learning, and online adaptation for battery temperature forecasting.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.40878v1" target="_blank" class="paper-title">Diffeomorphic Motion Priors For Robust Cell Tracking in Dense, Non-Linear Migration Regimes: A Kalman-LDDMM framework</a>
-                        <span class="paper-date">2026-11-30</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Automated cell tracking in time-lapse microscopy enables systematic analysis of RBC hemodynamics, rheology, and microvascular transit. Tracking pipelines in high-throughput microfluidic systems are largely constrained by reliable state estimation under severe shape deformation and robust data association in dense flow fields. Existing methods based on nearest-neighbor and constant-velocity motion models fail in densely packed populations, where hydrodynamic interactions and shear forces induce non-linear, non-rigid trajectories. We present a principled tracking framework that couples a Kalman filter for recursive Bayesian state estimation with a diffeomorphic deformation field estimated using Large Deformation Diffeomorphic Metric Mapping (LDDMM) to construct an image-informed flow prior. LDDMM registration solves a geodesic flow optimization over the group of diffeomorphisms to estimate a smooth, invertible, topology-preserving deformation between consecutive frames as RBCs squeeze through microchannels. Unlike nucleated somatic cells, mature RBCs are non-proliferative and move passively; thus, LDDMM is leveraged exclusively to map non-rigid morphology shifts across frames rather than topological division events. Integrating this fluid-deformation motion prior to bias state prediction, our approach substantially improves Multiple Object Tracking Accuracy (MOTA) for densely populated sequence(Slits dataset) from 33.8% to 55.3% and reduce identity switched by over 44% relative to a nearest-neighbor baseline, while maintaining identical localization precision (MOTP), and for less densely populated sequence(U-Shaped Channel dataset), MOTA score improved from 56.6% to 58.0% and reduced identity switches by 33.4%, without any MOTP changes. As migration dynamics become non-linear and migration becomes dense, performance gains from the diffeomorphic prior become increasingly pronounced.</p>
                     </details>
                 </div>
             </div>
