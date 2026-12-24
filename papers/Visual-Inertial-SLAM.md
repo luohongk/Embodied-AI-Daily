@@ -2,7 +2,7 @@
 
 > **78 papers** fetched from arXiv for the keyword **Visual Inertial SLAM**.
 
-> Last update: 2026-12-24
+> Last update: 2026-12-25
 
 [← Back to README](../README.md)
 
