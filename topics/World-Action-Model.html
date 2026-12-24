@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">57</span>
+                    <span class="nav-count">61</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">77</span>
+                    <span class="nav-count">74</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">57</span>
+                <span class="nav-count">61</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">77</span>
+                <span class="nav-count">74</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -1028,6 +1028,78 @@
                 <span class="topic-count">80 papers</span>
             </div>
             <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.23334v3" target="_blank" class="paper-title">LAW: Unifying Language, Action, and World Modeling for Agentic Physical Intelligence</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>World-action models jointly predict actions and future world states, but long-horizon manipulation further requires language reasoning to plan subtask objectives, assess execution progress, and guide action selection. We present LAW, a closed-loop VLM--WAM framework that unifies language reasoning, action generation, and world modeling through semantic subtask progress. Within the LAW agent, a hybrid-expert vision-language model plans the remaining subtasks, estimates the values of and fuses actions proposed by a world-action model, and asynchronously assesses execution status to support continued execution and subtask transitions. Within the world-action model, Mixture-of-Transformer Experts integrates modality-specific and shared computation for joint video--action modeling. Dual-stream hierarchical visual memory maintains temporal context for both models, while subtask-local value learning aligns action evaluation with semantic objectives and preserves supervision from successful prefixes of failed trajectories. LAW achieves 94.21% average success across 50 RoboTwin tasks. Replacing the WAM backbone with OpenWAM-$alpha$ further raises the average success rate to 95.56%, establishing a new open-source state of the art on RoboTwin. Despite having only 2B parameters, our VLM also outperforms variants using Embodied-R1.5 and GPT-5.5 High. On three long-horizon real-robot tasks, LAW achieves 65% average success, compared with 28.33% for $pi_{0.5}$ and 25% for Fast-WAM.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38369v1" target="_blank" class="paper-title">HIVE: History-Initialized Visuomotor Evolution with a Compact Visual Bottleneck for Robotic Manipulation</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>World-action models jointly predict future actions and visual outcomes, but noise-initialized generation can require costly iterative refinement. While some policies initialize generation from semantically informative priors, they predict actions alone without jointly forecasting visual outcomes. We present HIVE (History-Initialized Visuomotor Evolution), a flow-matching framework that uses historical actions and observed visual outcomes as the starting state for joint future prediction. This structured prior starts closer to the target than Gaussian noise, enabling more accurate generation with fewer integration steps while retaining the predictive visual supervision of world-action models. To keep joint modeling efficient, we introduce an Action-Centric Visual Bottleneck (ACVB), a lightweight 28.5M-parameter compressor that reduces 196 frozen DINOv3 patch tokens to very few compact, manipulation-informative tokens per frame. Dense-feature and policy supervision preserve local interaction information in a shared representation for history and future targets. Causal temporal attention captures action--outcome dependencies. Across 18 RoboTwin tasks, six-step HIVE improves mean success by 12.06 percentage points over its action-only prediction variant, and by 13.84 and 9.34 points over six- and ten-step noise-initialized variants, respectively. Compared with the ten-step variant, it reduces mean inference latency by 56.3% per eight-action chunk. Using ACVB instead of global CLS features improves mean success by 17.89 points over HIVE-CLS. It achieves 71% mean success on five real-world tasks, supporting effective and efficient history-initialized visuomotor prediction.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.34417v2" target="_blank" class="paper-title">TreeHarness: Verified Task-Decomposed Search Trees for Experience Retrieval and a Causal Data Engine toward Recursive Self-Improvement</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 28 pages, including supplementary material</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>World action models (WAMs) succeed on most atomic manipulation tasks but fail on long-horizon composite tasks, as they tend to forget the task state across interdependent subtasks. Unaware of the causal effects of their actions, they are also unable to determine where to backtrack after a failure. We cast long-horizon execution in simulation as a search problem and present TreeHarness, a harness that decomposes each task into Task, Subtask, Manipulation, and Step and attributes every failure to the layer where it occurs. Action candidates come from the WAM prompted at multiple task layers and from analytic actions, which improves the exploration of the capability space of the model. The resulting search trees serve as experience for similar situations and as a causal data engine that reveals the capability deficits of the WAM. Fine-tuning the WAM with this engine strengthens its ability to follow instructions at every task layer, which fundamentally improves long-horizon success and points toward recursive self-improvement. On RoboCasa365, TreeHarness with a frozen WAM reaches 78.7% on the official protocol and 75.6% in unseen kitchens without restoring any state, above the policy alone and agent harnesses on the same policy, and 90.6% and 89.6% with checkpoint restore.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.05381v2" target="_blank" class="paper-title">CLoSe-WAM: Closed-Loop Self-Correction for World-Action Driving Models</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Driving world-action models (WAMs) jointly generate future video and vehicle trajectories. A WAM trained on human driving logs sees the outcomes of the driver's actions but receives no feedback on its own plans. We introduce CLoSe-WAM, which uses closed-loop self-correction to improve both the plans it generates and how closely the vehicle follows them. During training, the WAM drives in scenes reconstructed from real logs until a privileged teacher takes over. This slow loop trains the WAM on both the teacher's recovery trajectory and the video rendered along it. In a second round, we train on counterfactual pairs of drives through the same scene. For example, the teacher demonstrates how to respond both when a lead vehicle brakes and when it keeps moving. At deployment, the fast loop compares requested turns with measured heading changes and increases the lateral displacement of the next plan when the vehicle consistently turns less than requested. This calibration requires neither retraining nor a controller model. On the NavSafe closed-loop benchmark, our 16B model achieves a mean driving score of 75.8 across three evaluation seeds, setting a new state of the art for both world-action models and end-to-end planners.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38068v1" target="_blank" class="paper-title">WAM-Guard: Three Weak Signals Make a Stronger Failure Monitor for World Action Models</a>
+                        <span class="paper-date">2026-12-22</span>
+                    </div>
+                                        <span class="paper-comment">📝 9 pages, 6 figures, 7 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>A robot that acts on its own should notice when it is about to fail. World action models are a new kind of robot policy that, along with each action, also imagines what the robot will see next and estimates how well the task is going. We ask whether these by-products can warn us of failure. Each one alone is a weak warning sign. WAM-Guard reads three of them (how much the estimated progress rises, how much change the model imagines, and what its internal features look like), puts them on one scale, and averages them. We froze this design and then tested it in closed loop on new starting states, with Cosmos Policy on ten long manipulation tasks and in seven settings, including faster and compressed versions of the policy. WAM-Guard separates failures from successes better than every one of its signals (average AUROC 0.795 against 0.725 for the best one). At 10% false alarms it catches 51% of failures on average, against 37%; this second gap is certain only in a larger secondary sample. The reason is simple: the signals make nearly unrelated mistakes, and which one is best changes from test to test, so an average is the safer choice. We also report practical lessons for testing robot policies, among them that changing nothing but the random noise flips the outcome of one episode in eight.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.27445v2" target="_blank" class="paper-title">Improving Generalist Policies via Contrastive Flow at Test-Time</a>
+                        <span class="paper-date">2026-12-22</span>
+                    </div>
+                                        <span class="paper-comment">📝 Code: github.com/dwipddalal/ContrastFlow</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Generalist robot policies often generate actions that follow the action distribution learned in the training scenes, even when the current observation differs. We make an interesting observation: such a policy already localizes the action-relevant visual regions in its text-to-vision attention, yet the generated actions remain under-conditioned on those regions. To ground the actions in these regions, we propose ContrastFlow, a test-time method that needs no additional training and no auxiliary models. ContrastFlow masks the attended visual tokens to obtain a negative reference from the policy itself, and amplifies the contrast between the velocity predictions with and without those tokens during flow integration. We show that ContrastFlow substantially improves the vision-language-action model $π_{0.5}$ and the world action model Cosmos3 on the out-of-distribution tests of LIBERO-PRO and the 120 tasks of RoboLab in simulation. In real-world evaluations across four fine-grained manipulation tasks, our method improves the performance of five models ($π_{0.5}$, MolmoAct2, Anchor-Align, Cosmos3-Edge, and Qwen-GR00T) spanning three architectures while incurring minimal inference overhead. We further show, through a detailed analysis, that ContrastFlow shifts action plans toward the target and reduces their variance by about half. Project Page: contrastflow.github.io</p>
+                    </details>
+                </div>
                 <div class="paper-card">
                     <div class="paper-header">
                         <a href="https://arxiv.org/abs/2612.37738v1" target="_blank" class="paper-title">Ordered Action Transport for Generative Robot Policies</a>
@@ -1209,18 +1281,6 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Fine-grained manipulation is often decided by millimeters, yet robot agents built on large language models (LLMs) plan mainly from images and observe contact forces only after an action has failed. We introduce FoCo-WAM, a force-enhanced counterfactual world action model that equips an LLM planner with physical foresight before acting. Given a proposed motion, FoCo-WAM predicts how contact forces and physical outcomes (such as jamming, slip, or obstructed motion) will change relative to holding still, so the planner can identify failure modes and refine the action before execution. We pre-train visuo-tactile priors on 1,000 h of human demonstrations and transfer them into a single task-agnostic dual-arm model trained with scale-normalized objectives that prevent action-ignoring shortcuts. At inference time, FoCo-WAM evaluates local action perturbations at low latency, calibrates force scale online to unseen contact stiffnesses, and uses uncertainty gating to regulate when counterfactual guidance modifies a proposed action. Across five contact-rich bimanual tasks in RoboDojo, an LLM agent equipped with FoCo-WAM more than doubles average stage progress over vision alone (20.8 to 42.2 out of 100) and outperforms reactive force feedback (24.1) by 18.1 points; on a physical dual-arm robot, it lifts task success from 30% to 70% over vision alone. We will release our code, pre-trained models, and human visuo-tactile dataset.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.34417v1" target="_blank" class="paper-title">TreeHarness: Verified Task-Decomposed Search Trees for Experience Retrieval and a Causal Data Engine toward Recursive Self-Improvement</a>
-                        <span class="paper-date">2026-12-21</span>
-                    </div>
-                                        <span class="paper-comment">📝 28 pages, including supplementary material</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>World action models (WAMs) succeed on most atomic manipulation tasks but fail on long-horizon composite tasks, as they tend to forget the task state across interdependent subtasks. Unaware of the causal effects of their actions, they are also unable to determine where to backtrack after a failure. We cast long-horizon execution in simulation as a search problem and present TreeHarness, a harness that decomposes each task into Task, Subtask, Manipulation, and Step and attributes every failure to the layer where it occurs. Action candidates come from the WAM prompted at multiple task layers and from analytic actions, which improves the exploration of the capability space of the model. The resulting search trees serve as experience for similar situations and as a causal data engine that reveals the capability deficits of the WAM. Fine-tuning the WAM with this engine strengthens its ability to follow instructions at every task layer, which fundamentally improves long-horizon success and points toward recursive self-improvement. On RoboCasa365, TreeHarness with a frozen WAM reaches 78.7% on the official protocol and 75.6% in unseen kitchens without restoring any state, above the policy alone and agent harnesses on the same policy, and 90.6% and 89.6% with checkpoint restore.</p>
                     </details>
                 </div>
                 <div class="paper-card">
@@ -1669,18 +1729,6 @@
                 </div>
                 <div class="paper-card">
                     <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.27445v1" target="_blank" class="paper-title">Improving Generalist Policies via Contrastive Flow at Test-Time</a>
-                        <span class="paper-date">2026-12-16</span>
-                    </div>
-                                        <span class="paper-comment">📝 Code: github.com/dwipddalal/ContrastFlow</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Generalist robot policies often generate actions that follow the action distribution learned in the training scenes, even when the current observation differs. We make an interesting observation: such a policy already localizes the action-relevant visual regions in its text-to-vision attention, yet the generated actions remain under-conditioned on those regions. To ground the actions in these regions, we propose ContrastFlow, a test-time method that needs no additional training and no auxiliary models. ContrastFlow masks the attended visual tokens to obtain a negative reference from the policy itself, and amplifies the contrast between the velocity predictions with and without those tokens during flow integration. We show that ContrastFlow substantially improves the vision-language-action model $π_{0.5}$ and the world action model Cosmos3 on the out-of-distribution tests of LIBERO-PRO and the 120 tasks of RoboLab in simulation. In real-world evaluations across four fine-grained manipulation tasks, our method improves the performance of five models ($π_{0.5}$, MolmoAct2, Anchor-Align, Cosmos3-Edge, and Qwen-GR00T) spanning three architectures while incurring minimal inference overhead. We further show, through a detailed analysis, that ContrastFlow shifts action plans toward the target and reduces their variance by about half. Project Page: contrastflow.github.io</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
                         <a href="https://arxiv.org/abs/2612.27229v1" target="_blank" class="paper-title">Cardea: Learning How Much Robot Policies Should Rely on Imagination</a>
                         <span class="paper-date">2026-12-16</span>
                     </div>
@@ -1941,54 +1989,6 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>World action models often struggle with synthesizing redundant pixels rather than modeling object physical dynamics. To address this, we introduce ScaleMore, a new framework that shifts the focus from pixel generation to spatiotemporal, object-centric motion generation. Our approach comprises three key components: 1) an embodiment-agnostic spatiotemporal motion representation extracting object dynamics from 3D foundation models without cross-embodiment alignment; 2) a large-scale motion pretraining paradigm on unannotated, multi-source videos that exhibits predictable empirical scaling laws; and 3) a joint motion-action post-training integrating motion priors into downstream robot policies via bidirectional attention. By enabling anticipated object dynamics to guide action generation, ScaleMore significantly improves physical reasoning and control. Extensive experiments across diverse simulated and real-world manipulation benchmarks demonstrate that grounding robot policies in scalable object motion representations yields superior generalization and execution performance.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.22613v1" target="_blank" class="paper-title">DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving</a>
-                        <span class="paper-date">2026-12-14</span>
-                    </div>
-                                        <span class="paper-comment">📝 Project Page: https://driversi.github.io/</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>World action models (WAMs) generate ego trajectories together with future scene dynamics, enabling them to anticipate the consequences of driving decisions. However, existing WAMs do not use their imagination for self-improvement: it serves only action generation, and post-training in driving relies on external rewards derived from hand-designed rules or separate simulators. Inspired by recursive self-improvement (RSI) in LLM-based agents, we present DriveRSI, an RSI framework built around a single WAM with a mixture-of-transformers (MoT) architecture. The WAM uses role-specific transformer weights and a joint attention for three roles: a policy that proposes candidate trajectories, a simulator that imagines the future associated with each trajectory, and an evaluator that assesses each candidate together with its imagined future. DriveRSI improves itself iteratively through a failure-set-driven two-step process: Failure Mining and Joint Post-Training. Specifically, it first probes the model on the training scenes and collects those on which it still fails, and then post-trains the policy on these scenes with Group Relative Policy Optimization (GRPO), while the evaluator is trained jointly with the policy on the same candidates and corresponding imagined futures. Each round re-selects the failure sets, increases the exploration strength and refines the evaluator, so that the model also improves its own improvement process. With a single trajectory and no video generation at inference time, DriveRSI achieves state-of-the-art (SOTA) results on four benchmarks: NAVSIM navtest with 92.1 PDMS (v1) and 91.8 EPDMS (v2), navhard with 40.1 two-stage EPDMS, and HUGSIM with a zero-shot closed-loop HD-Score of 45.1.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2610.18855v3" target="_blank" class="paper-title">ILA: Interaction Latents as Actions for Contact-Rich Manipulation</a>
-                        <span class="paper-date">2026-12-14</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Contact-rich manipulation requires robots to coordinate not only where to move, but also how contact and force should evolve throughout an interaction. Yet most robot policies represent actions primarily as motion trajectories, using tactile signals as inputs or auxiliary prediction targets without explicitly encoding contact dynamics in the action representation. We propose ILA (Interaction Latents as Actions), which uses decodable interaction latents that jointly capture the evolution of motion, contact, and force application as policy action units, providing a shared representation for action generation, evaluation, and offline improvement. We learn these latents through visually conditioned joint action-tactile reconstruction with a time-conditioned implicit decoder. Using them as flow-matching generation targets supports post-training of pretrained vision-language-action models (VLAs) and world action models (WAMs), as well as training flow-matching policies from scratch. A shared decoder maps generated latents to executable actions. For offline improvement, we learn a tactile-conditioned expert reference model from interaction latents encoded from expert demonstrations. The resulting expert-consistency rewards guide weighted learning from successful rollouts, while observation-compatible expert references guide correction of low-reward predictions from failed rollouts. Across three policy families, ILA improves success rates averaged over four real-world tasks by 21.0-36.5 percentage points relative to tactile-conditioned direct-action baselines. Controlled comparisons support joint motion-contact encoding, with further evidence of representation transfer on new tasks, policy gains in simulation, and expert-guided offline improvement. Project website: https://mrsecant.github.io/ILA/.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.22137v1" target="_blank" class="paper-title">GaLaDrive: An Efficient World-Action Model in Semantic Gaussian Latent Space</a>
-                        <span class="paper-date">2026-12-14</span>
-                    </div>
-                                        <span class="paper-comment">📝 16 pages, 6 figures, including supplementary material. Corresponding author: Sibing Yang (syangkay@iis.u-tokyo.ac.jp)</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>World-action models (WAMs) support predictive planning for autonomous driving by jointly learning future world states and driving actions. Most existing WAMs build on video generation models, which must capture both scene dynamics and visual appearance. These methods typically rely on large pretrained video generation models, resulting in high parameter counts and inference costs. We therefore ask whether a compact 3D semantic scene representation can provide more direct information about world dynamics for planning, without making visual appearance the prediction target. We propose GaLaDrive, an efficient WAM that models world dynamics in semantic Gaussian latent space. GaLaDrive first fuses multi-view camera observations into a unified 3D semantic Gaussian scene. An autoencoder then compresses this scene into a compact latent representation. A Mixture-of-Transformers architecture connects world and action experts through world-to-action attention. With 421M online parameters, GaLaDrive achieves 90.0 and 36.7 EPDMS on NAVSIM v2 Navtest and Navhard, respectively. These results show that compact semantic Gaussian latents can provide useful predictive information for driving, offering a lightweight and efficient alternative to video-based world-action modeling.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.18403v2" target="_blank" class="paper-title">WorldMemory: Unifying Recall and Prediction in World Action Models</a>
-                        <span class="paper-date">2026-12-14</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>World action models (WAMs) generate robot actions while predicting how these actions will change the scene. Nearly identical scenes may call for very different actions depending on what happened earlier. In long-horizon manipulation, a robot may need to keep an event in memory to choose the right action many steps later. During the intervening steps, a WAM can accurately predict scene changes and act correctly yet fail to retain the information needed for that decision. To address this problem, we introduce WorldMemory, an efficient WAM with native memory, in which a single visual diffusion transformer (World DiT) unifies historical recall and future prediction. The World DiT updates its memory recurrently based on the current observation. During training, it uses the same memory to predict future scenes and reconstruct video clips from different points in the past. Past observations thus provide direct supervision for memory updates, helping to reduce forgetting over long interactions. We also use roughly 3,500 hours of diverse robot manipulation trajectories for memory pretraining. At inference, the model reads a fixed number of memory tokens to predict future scenes and generate actions without recall queries, so the cost of processing history per decision does not grow with trajectory length. WorldMemory achieves task success rates of 86.67% on RMBench and 82.46% on RoboMemArena, surpassing the strongest baseline on each benchmark. Across four real-world manipulation tasks, it achieves a mean success rate of 70.83%, outperforming the strongest baseline by 30 percentage points. Project page: https://liujiahao2077.github.io/WorldMemory.github.io/</p>
                     </details>
                 </div>
             </div>

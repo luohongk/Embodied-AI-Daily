@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">57</span>
+                    <span class="nav-count">61</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">77</span>
+                    <span class="nav-count">74</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">57</span>
+                <span class="nav-count">61</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">77</span>
+                <span class="nav-count">74</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -1028,6 +1028,42 @@
                 <span class="topic-count">76 papers</span>
             </div>
             <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38731v1" target="_blank" class="paper-title">Task and Motion Planning on Scene Graphs for Long-Horizon Object Rearrangement</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 22 pages, 14 figures, 4 tables. Accepted for publication in IEEE Transactions on Robotics (T-RO). Project page at https://g-tamp.pages.dev/</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Conventional Task and Motion Planning (TAMP) frameworks typically rely on flat symbolic representations that decouple high-level reasoning from low-level geometric constraints, causing computationally expensive backtracking in cluttered environments and creating a misalignment between perceptual observations and the scene representation. To address this, we propose G-TAMP, a TAMP framework grounded in the augmented contact graph ($cg^+$): a hierarchical scene representation that explicitly encodes object semantics, geometric attributes, and topological relationships. Unlike traditional forward-search methods, G-TAMP adopts a bilevel paradigm: first, the framework synthesizes a physically feasible goal graph from under-specified semantic instructions using a hybrid evolutionary strategy; this effectively prunes the search space by enforcing structural stability and collision constraints a priori. Subsequently, the framework derives an initial action skeleton via Graph Edit Distance (GED) and refines it into an executable motion plan through a constraint-aware topological sort. This process iterates between both levels to achieve an integrated TAMP framework. Extensive simulations demonstrate that G-TAMP scales favorably to complex rearrangement tasks requiring over 30 sequential actions, maintaining efficient planning performance as task complexity increases. Furthermore, real-world experiments validate the system's practical effectiveness. When integrated with a perception module, G-TAMP successfully resolves semantic ambiguities and satisfies complex physical constraints in long-horizon object rearrangement tasks.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38127v1" target="_blank" class="paper-title">Propose, then Execute: A Fine-Tuned VLM Navigator with a Lattice Map Executor for Human-Aware VLN</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 RoboWorld Challenge 2026 Technical Report, Track 2 (HA-VLN 2.0), Focus AI x Safe AI. 7 pages, 2 figures, 1 table</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>In human-aware vision-and-language navigation, an agent must follow route instructions while avoiding people in motion. We separate route interpretation from motion planning. A Qwen3-VL-4B navigator initialized from SimpleVLN proposes short moves. A map executor uses onboard RGB-D and the agent's pose to plan each move with lattice A*, accounting for nearby people and learned collision risk. We train the navigator with rejection-sampling fine-tuning (RFT) and group relative policy optimization (GRPO) with the executor in the loop. On the 300 val_unseen episodes used for model selection, adding only the map executor raised SimpleVLN's local score from 20.58 to 38.57. Our final system scored 45.05. Our team placed fifth in Track 2 on the official test set and passed the organizers' reproducibility check.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2511.17450v3" target="_blank" class="paper-title">Verify Before You Generate: Sketch-Guided Efficient Motion-Planning for Video Generation</a>
+                        <span class="paper-date">2026-12-22</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at WACV 2027, website: https://sketchverify.github.io/</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Recent video generation approaches increasingly rely on planning intermediate control signals like object trajectories to improve temporal coherence and motion fidelity. However, these methods mostly employ single-shot plans that are typically limited to simple motion instructions, leading to suboptimal motion quality, or iterative refinement which requires multiple calls to the video generator and incurs high computational cost. To address this trade-off, we propose SketchVerify, a training-free framework whose key insight is to verify motion plans using lightweight video sketches before invoking the expensive video generator. This lightweight planning space enables efficient comparison of multiple candidate trajectories and bounded iterative refinement before a single final video-generation pass. Given a prompt and a reference image, SketchVerify samples multiple candidate trajectories and renders each as a lightweight video sketch by compositing the moving objects over a static background. A vision-language verifier then ranks these sketches according to instruction alignment and visual motion consistency, allowing unsuitable trajectories to be rejected before full video synthesis. The motion plan is iteratively refined until a satisfactory one is identified, then passed to a trajectory-conditioned generator for final synthesis. Experiments on WORLDMODELBENCH and PHYWORLDBENCH demonstrate consistent improvements in instruction following and temporally coherent, visually plausible motion. Using the same ATI-14B generator, SketchVerify improves the aggregate WorldModelBench score from 7.71 to 8.71. Compared with full-video iterative refinement, it achieves a 13.1x planning-stage speedup and a 3.6x end-to-end speedup.</p>
+                    </details>
+                </div>
                 <div class="paper-card">
                     <div class="paper-header">
                         <a href="https://arxiv.org/abs/2509.18609v2" target="_blank" class="paper-title">PIE: Perception and Interaction Enhanced End-to-End Motion Planning for Autonomous Driving</a>
@@ -1902,42 +1938,6 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Table tennis, a dynamic, compact, and popular sport, has for many years received significant attention as a robotics benchmark. Most of the research has focused on the rally aspect -returning an incoming ball-requiring high-speed vision, agile motion planning, and tight closed-loop control. On the other hand, getting robots to serve competitively remains a rather unexplored research problem, which in fact requires pushing physics modeling and control to the extremes. In this work, we present the first-ever approach capable of generating official rule-compliant serves that produce ball spins of up to 550 rad/s and speeds of up to 6.7 m/s, matching and even surpassing the capabilities of elite table tennis players. In official matches against these competitors, our serves score direct points in up to 21% of attempts and push the win rate of robot-initiated rallies above 50%. The motion plans for serving are generated in simulation by combining optimization-based control and Bayesian optimization, and are executed zero-shot in open-loop on our hardware.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2511.17450v2" target="_blank" class="paper-title">Verify Before You Generate: Sketch-Guided Efficient Motion-Planning for Video Generation</a>
-                        <span class="paper-date">2026-11-20</span>
-                    </div>
-                                        <span class="paper-comment">📝 Accepted by WACV 2027, website: https://sketchverify.github.io/</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Recent video generation approaches increasingly rely on planning intermediate control signals like object trajectories to improve temporal coherence and motion fidelity. However, these methods mostly employ single-shot plans that are typically limited to simple motion instructions, leading to suboptimal motion quality, or iterative refinement which requires multiple calls to the video generator and incurs high computational cost. To address this trade-off, we propose SketchVerify, a training-free framework whose key insight is to verify motion plans using lightweight video sketches before invoking the expensive video generator. This lightweight planning space enables efficient comparison of multiple candidate trajectories and bounded iterative refinement before a single final video-generation pass. Given a prompt and a reference image, SketchVerify samples multiple candidate trajectories and renders each as a lightweight video sketch by compositing the moving objects over a static background. A vision-language verifier then ranks these sketches according to instruction alignment and visual motion consistency, allowing unsuitable trajectories to be rejected before full video synthesis. The motion plan is iteratively refined until a satisfactory one is identified, then passed to a trajectory-conditioned generator for final synthesis. Experiments on WORLDMODELBENCH and PHYWORLDBENCH demonstrate consistent improvements in instruction following and temporally coherent, visually plausible motion. Using the same ATI-14B generator, SketchVerify improves the aggregate WorldModelBench score from 7.71 to 8.71. Compared with full-video iterative refinement, it achieves a 13.1x planning-stage speedup and a 3.6x end-to-end speedup.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.26858v1" target="_blank" class="paper-title">Staleness Deadlines for Motion Plans during Onboard Reasoning</a>
-                        <span class="paper-date">2026-11-19</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Language models may enable general autonomy in robot planning, but onboard their reasoning can run for most of a minute while the robot and nearby pedestrians keep moving. The robot must then decide how long to follow a plan that the pending answer may overturn. Here we present staleness deadlines, which hand that decision to the robot's clock. Calibrated prediction regions for pedestrians and deviation tubes for the robot set the deadline. When the language model answers, a graph planner rebuilds the route, which the robot adopts only after it passes the same clearance check against walls and predicted pedestrians. Exact binomial tests determine which prespecified budget-selection policies keep close calls, wrong decisions and late arrivals below their targets at each inference profile. Candidate policies either fix one budget or set each query's budget from how long the robot can continue its plan before it must brake. We study corridor signs that close routes and delivery requests whose destination the language model must infer. In 81,000 simulated missions with recorded Qwen3-4B answers, full reasoning cuts wrong decisions about twentyfold, and tracking until the deadline cuts late arrivals by up to 64%. The robot never collides while it moves, although pedestrians who never yield still walk into the stopped robot in 23% of offline and 32% of live missions. On a Jetson AGX Orin under perception load, short budgets fail the wrong-decision target, and full reasoning the lateness target. Between these extremes, a fixed-budget policy passes for corridor signs and per-query policies pass for deliveries. Live Orin runs match offline replay on all three losses in 24 of the 32 missions where either run records a loss. The deadline turns slower reasoning into measurable mission outcomes, which let designers test how much reasoning each inference profile can support.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.26763v1" target="_blank" class="paper-title">Search-Informed MPPI for Kinodynamic Motion Planning via Monte Carlo Tree Expansion</a>
-                        <span class="paper-date">2026-11-19</span>
-                    </div>
-                                        <span class="paper-comment">📝 24 pages, 12 figures, 2 tables. Project page with videos: https://ihabmohamed.github.io/SI-MPPI/</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Kinodynamic motion planning in large-scale, cluttered environments remains challenging, as dynamically feasible, collision-free trajectories must be computed efficiently over long horizons. Monte Carlo Tree Search (MCTS) can strategically explore long-horizon alternatives but faces large branching factors in continuous control spaces and often relies on random default-policy rollouts, whereas Model Predictive Path Integral (MPPI) efficiently optimizes local trajectories yet remains susceptible to obstacle-induced local minima. To overcome these challenges, we propose Search-Informed MPPI (SI-MPPI), a unified framework that embeds MPPI trajectory optimization within MCTS-based tree search. The core concept is to fuse the expansion and default-policy simulation stages of MCTS into a single MPPI expansion stage guided by structured intermediate targets, termed baits. During each expansion, an adaptive bait-handling rule retains geometrically valid baits as local targets for GPU-batched MPPI optimizations that generate dynamically feasible candidate motion segments. Feasibility gating then checks these candidates for collision safety and sufficient progress, and top-$k$ selection admits the lowest-cost accepted candidates as tree edges, yielding sparse, directed tree growth; thereafter, effective sample size (ESS)-guided adaptation warm-starts subsequent expansions, while cost-based backpropagation updates tree statistics. Extensive simulations across four large-scale, cluttered 2D occupancy-grid maps demonstrate that SI-MPPI consistently produces the smallest search trees and smoothest angular control profiles compared with three kinodynamic baselines, while maintaining competitive planning times and path lengths. Ablation results further highlight the importance of GPU batching, adaptive bait handling, and retaining multiple expansion candidates for planning efficiency and robustness.</p>
                     </details>
                 </div>
             </div>

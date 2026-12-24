@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">57</span>
+                    <span class="nav-count">61</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">77</span>
+                    <span class="nav-count">74</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">57</span>
+                <span class="nav-count">61</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">77</span>
+                <span class="nav-count">74</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -1028,6 +1028,57 @@
                 <span class="topic-count">79 papers</span>
             </div>
             <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2606.15587v3" target="_blank" class="paper-title">Perfect Demo Makes Poor Teacher: Learning Robust Alignment from Critical Motion Segments</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                    
+                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：在机器人精细操作任务中，流畅的专家演示反而导致策略学习失败，因为关键的对齐与恢复动作被压缩在极短时间窗口内，而大量冗余的自由空间运动占据了训练数据，使策略在决定成败的精确时刻缺乏监督。&#10;&#10;🛠 **方法**：在数据层面，通过减慢对齐附近的速度和重采样关键片段来扩展恢复状态的覆盖范围；在表征层面，提出STAIR（时空特征作为机器人学习接口），将轨迹中已记录的短时运动蒸馏为密集的运动感知监督，桥接视觉语言模型与动作专家。&#10;&#10;✨ **主要贡献**：发现数据层面的改进主要来自拓宽恢复状态覆盖而非重新加权帧；STAIR仅使用流畅数据即可恢复大部分刻意演示的性能提升（从50.0%提升至62.2%，接近刻意演示的64.4%），呼吁机器人数据应优化机器可学习性而非仅人类效率。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Expert demonstrations are widely assumed to be the gold standard for robot imitation learning. Yet for fine-grained manipulation such as insertion, stacking, and alignment, we uncover a counterintuitive failure mode: fluent demonstrations can be poor teachers. A skilled teleoperator compresses the decisive moments of alignment and recovery into a brief temporal window, leaving the policy flooded with redundant free-space motion and starved of supervision exactly where precision determines success. We address this bottleneck at two levels. At the data level, slowing down near alignment and resampling critical segments both help, yet the gain comes mainly from broadening the coverage of recovery states the policy must learn, not from reweighting frames it already has. Such data-side fixes, however, leave the policy's per-frame view untouched: a single image still maps directly to an action, and the local motion that governs correction stays implicit. We therefore turn to the representation level and introduce STAIR (\textbf{S}patio-\textbf{T}emporal feature \textbf{A}s an \textbf{I}nterface for \textbf{R}obot learning), a compact dynamic feature that bridges the vision-language model and the action expert, distilling the short-horizon motion already recorded in each trajectory into dense, motion-aware supervision. Trained on fluent data alone, STAIR recovers most of the deliberate-demonstration gain ($50.0$ to $62.2\%$ overall, approaching the $64.4\%$ of deliberate demonstrations). These results call for a more pedagogical view of robot data, optimized for machine learnability rather than human efficiency alone.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38318v1" target="_blank" class="paper-title">2CWAIL: Disentangling Suboptimality from Dynamics Mismatch in Cross-Domain Imitation Learning</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted for publication in the Findings of AAMAS 2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Imitation Learning (IL) usually assumes demonstrations that are optimal, action-labelled, and generated in the same domain as the learner. We study the setting in which all three assumptions fail at once: suboptimal, action-free demonstrations collected in a source domain whose transition dynamics differ from the learner's. Existing confidence-based methods use source-quality information to reweight imperfect demonstrations. Such information alone does not establish whether a source transition is compatible with target dynamics, motivating an additional target-compatibility signal. We propose Cross-domain Confidence Weighted Adversarial Imitation Learning (2CWAIL), a unified framework with three components: (i) a cycle-consistent latent alignment module that maps source expert observations into the target latent space without paired data; (ii) an Inverse Dynamics Model (IDM) that recovers proxy actions in the target domain, enabling imitation without expert actions; and (iii) a cross-domain confidence weighting scheme that adjusts supplied or predicted source-confidence scores using the Kullback-Leibler (KL) divergence between learned transferred and target transition models, and reweights the Generative Adversarial Imitation Learning (GAIL) objective accordingly. Extensive experiments on continuous-control benchmarks with imperfect demonstrations demonstrate that 2CWAIL consistently outperforms existing confidence-based IL methods, both within the source domain and under cross-domain transfer.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38187v1" target="_blank" class="paper-title">Exo-UMI: An In-the-Wild Robot Teaching System with Exoskeleton Tracking and the Action-Conditioned Tactile Expert</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 8 pages</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Portable robot demonstration collection can scale imitation learning efficiently, but appearance-based tracking and vision-only policies remain brittle in contact-rich tasks. We present Exo-UMI, a portable robot teaching system that utilizes robust exoskeleton-based positioning. In a 30cm workspace, Exo-UMI achieves an average position error of 3.6mm, comparable to VR tracking at 3.5mm and substantially lower than T265 visual-inertial tracking at 15.6mm. For thin and durable piezoresistive tactile sensing, we introduce the Three-Channel Contact Image (TCCI), which assigns fixed semantics to contact magnitude, occupancy, and temporal change. We further introduce the Action-Conditioned Tactile Expert (ACTE) for general-purpose robot policies. A probe-selected action memory predicts the touch implied by a tactile-free plan. The discrepancy between measured and predicted touch then drives bounded corrections to undispatched actions while the semantic planner remains frozen. Across seven data-collection tasks on two robot platforms, Exo-UMI collects 1407 demonstrations in 479 minutes and achieves 80% mean success. The full ACTE model raises soft-cube stacking success from 65% to 90% over the no-tactile baseline. Our tactile pretraining shows a 5%-10% success advantage over the compared alternatives.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38141v1" target="_blank" class="paper-title">The Price of Noise in Online Imitation Learning</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 33 pages, 2 figures, 3 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>An expert can teach by example even if it makes mistakes. In online imitation learning, the learner attempts the task and asks the expert what to do in every situation it reaches. We let each answer come from a known corruption distribution with probability $η$ and ask how many episodes the learner needs to match the trajectories of the clean expert. Known guarantees grow with $H^2$ for the horizon $H$ or with the number $|Π|$ of candidate policies. Does the cost come from frequent mistakes or from long tasks? Up to constant factors, the optimal number of episodes for a squared Hellinger error $\varepsilon$ is $\log|Π|/\varepsilon$ times the price of noise $(1-η+η\min(κ,H/\varepsilon))/(1-η)^2$, where $κ$ bounds how much more often the noise plays an action than the candidates do. A single algorithm attains this number, in expectation and with high probability. Neither the error rate nor the horizon sets the price alone. Mistakes on actions that candidates rarely play are expensive, and the horizon matters only when such mistakes hide small differences at many steps. The main tool is a comparison inequality for stochastic policies judged on each other's trajectories. Measured in reward, the price contains $H$ instead of $H/\varepsilon$.</p>
+                    </details>
+                </div>
                 <div class="paper-card">
                     <div class="paper-header">
                         <a href="https://arxiv.org/abs/2505.13820v7" target="_blank" class="paper-title">Structured Agent Distillation for Large Language Model</a>
@@ -1145,10 +1196,7 @@
                         <span class="paper-date">2026-12-21</span>
                     </div>
                                         <span class="paper-comment">📝 Accepted at AAAI 2027 (Main Technical Track). 8 pages, 6 figures, 3 tables. Revised manuscript with clarified methodology and updated figures. Project page: https://ethanwu962.github.io/AffordTrajDP-project/</span>
-                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：现有基于静态affordance（如固定接触点）的模仿学习方法在精度要求高或物体位置扰动时，会导致接触后轨迹漂移，缺乏时间一致性和状态感知能力。&#10;&#10;🛠 **方法**：提出动态框架AffordTrajDP，通过物体中心的时间传播构建affordance轨迹——利用检索到的锚定affordance（末端执行器与目标物体的期望接触点），以物体SE(3)位姿为传播媒介向前传播，生成随时间一致、状态感知的引导轨迹，用于渐进式操作过程。&#10;&#10;✨ **主要贡献**：在ManiSkill3上达到70.0%平均成功率，超越强基线最高17.8%；在Galaxea A1和UR7e机械臂上完成6种真实世界任务（含未见物体实例），验证了在物体位置变化和外观变化下的鲁棒性，消融实验证实各组件有效性。">
-                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
-                        <div class="ai-content markdown-body"></div>
-                    </details>
+                    
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Affordance-guided imitation learning supports robotic manipulation by compressing visual perception into task-specific geometric cues, such as semantic contact points and post-contact motion. However, transferred affordance guidance can become inconsistent with the object's evolving state during execution, particularly in precision-critical tasks or under object placement variations. To address this issue, we propose AffordTrajDP, a dynamic framework that constructs affordance trajectories via object-centric temporal propagation to guide visuomotor policy learning. Specifically, given an RGB-D observation, we retrieve and transfer an anchor affordance that specifies a semantic contact location on the target object. The anchor remains fixed in the object's local coordinate frame and is propagated through predicted SE(3) pose keyframes to construct a world-space contact trajectory. Updated from observed object-pose history during execution, this trajectory provides contact-centered motion guidance for a diffusion policy. Across six ManiSkill3 tasks, AffordTrajDP achieves a 70.0% average success rate, exceeding SPOT (62.1%) by 7.9 percentage points and DP3 (52.2%) by 17.8 percentage points. Real-world experiments on Galaxea A1 and UR7e cover six distinct tasks across seven platform-task pairs: StackCube, PickCup, AdapterInsertion, Ring-on-Peg, Put-in-Bowl, and USB Insertion. These experiments evaluate performance across varied object placements and geometries, including seen and unseen object instances on Galaxea A1. Component ablations support the effectiveness of the complete conditioning representation in the evaluated settings.</p>
@@ -1932,54 +1980,6 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Imitation learning is a powerful paradigm for training robotic policies, yet its performance is limited by compounding errors: minor policy inaccuracies could drive robots into unseen out-of-distribution (OOD) states in the training set, where the policy could generate even bigger errors, leading to eventual failures. While the Data Aggregation (DAgger) framework tries to address this issue, its reliance on continuous human involvement severely limits scalability. In this paper, we propose WM-DAgger, an efficient data aggregation framework that leverages World Models to synthesize OOD recovery data without requiring human involvement. Specifically, we focus on manipulation tasks with an eye-in-hand robotic arm and only few-shot demonstrations. To avoid synthesizing misleading data and overcome the hallucination issues inherent to World Models, our framework introduces two key mechanisms: (1) a Corrective Action Synthesis Module that generates task-oriented recovery actions to prevent misleading supervision, and (2) a Consistency-Guided Filtering Module that discards physically implausible trajectories by anchoring terminal synthesized frames to corresponding real frames in expert demonstrations. We extensively validate WM-DAgger on multiple real-world robotic tasks. Results that our method significantly improves success rates, achieving a 93.3\% success rate in soft bag pushing with only five demonstrations. The source code is publicly available at https://github.com/czs12354-xxdbd/WM-Dagger.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.09076v1" target="_blank" class="paper-title">PowerVLA: A Progress-Guided and Execution-Aware Vision-Language-Action Framework for Power Distribution Operations</a>
-                        <span class="paper-date">2026-12-05</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Live working and switching operations in power distribution networks require precise manipulation and reliable execution under strict grid safety codes and procedural constraints. Existing Vision-Language-Action (VLA) models lack explicit modeling of arm-hand coordination and task progress in complex electrical maintenance scenarios. Moreover, conventional imitation learning underutilizes historical trajectories of varying quality, while high-voltage safety risks limit further policy improvement through online reinforcement learning (RL). To address these limitations, this work proposes PowerVLA, an execution-aware dexterous VLA framework for autonomous power distribution operations. PowerVLA employs Dexterous VLA to achieve coordinated control of the robotic arm and dexterous hand, uses a progress execution expert together with an execution state machine to monitor critical operation steps, and further exploits progress signals for offline trajectory relabeling and value-based policy optimization. Experiments on real wheeled humanoid robot and bipedal humanoid robot show that PowerVLA achieves an average success rate of 90% across typical distribution tasks (e.g., knob switching, plug insertion), long-horizon tasks, and tool-based inspection tasks, outperforming the strongest external baseline by 31 percentage points and the variant without offline RL by 12 percentage points. The results demonstrate that using task progress as a unified signal can effectively connect execution monitoring with offline policy optimization, thereby improving the operational reliability of intelligent inspection and maintenance robots in power distribution scenarios without requiring risky online RL interactions.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.08282v1" target="_blank" class="paper-title">Can an Off-the-Shelf Robot Policy Guide Camera Placement?</a>
-                        <span class="paper-date">2026-12-04</span>
-                    </div>
-                                        <span class="paper-comment">📝 6 pages, 6 figures, 1 table</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>In conventional imitation learning, cameras are typically placed before collecting local demonstrations, and training on the collected data allows the policy to adapt to the selected views. Deploying an off-the-shelf robot policy reverses this order: the exterior camera must be placed for an already-trained policy. This raises a fundamental question: how can we identify suitable camera poses for a pretrained policy before execution, without costly or unsafe trial rollouts? In the same scene, changing only the checkpoint or task instruction can reverse which unobstructed exterior pose achieves higher success, showing that camera pose selection depends on both the policy and the task. We hypothesize that the deployed policy's own pre-execution response can identify suitable poses without training-side view references, and test this by examining how that response varies across candidate views in both predicted-action consistency and how those actions respond to the task objects across the exterior and wrist views through backpropagation. Across 30 simulated tasks and four checkpoints, selecting poses from this combined response improves mean closed-loop success by 6.3-11.1 percentage points over uniform placement and outperforms baseline choices based on visibility or task attention alone; on five real-world Franka tasks, the resulting placements reach 76% success, compared with 44% expected under uniform placement.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.06973v1" target="_blank" class="paper-title">SHARP: Surgical Hybrid Asymmetric Residual Policy with Visuomotor Reinforcement Learning</a>
-                        <span class="paper-date">2026-12-04</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Surgical manipulation requires precise control under partial observations and limited demonstrations. Imitation learning suffers from compounding errors, while reinforcement learning requires extensive exploration. We introduce Surgical Hybrid Asymmetric Residual Policy (SHARP), which augments a frozen imitation policy with learned closed-loop corrections. SHARP combines an asymmetric actor-critic architecture using privileged simulation information, demonstration-guided residual learning, and scheduled exploration. Across image-based surgical tasks in SurRoL, SHARP improves over non-residual policies and residual reinforcement learning baselines, achieving success rates above 90% on general tasks and up to a twofold gain on challenging bimanual tasks. We also replay policy-inferred trajectories on a physical robot with simulation-matched initial configurations, demonstrating execution across seven surgical manipulation tasks.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.04919v2" target="_blank" class="paper-title">Post-Grasp Retrieval in Cluttered Scenes via Zero-Shot VLM-guided Spatial Reasoning and Active Perception</a>
-                        <span class="paper-date">2026-12-04</span>
-                    </div>
-                                        <span class="paper-comment">📝 10 pages, 8 figures, 9 tables, accepted to RA-L 2026</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Safe manipulation in cluttered scenes requires robots to retrieve grasped objects while limiting unintended disturbance to surrounding objects that may be in contact with, supporting, or constraining the target. Conventional planners can fail or become overly conservative when the grasped object is already touching nearby objects, while most learning-based policies do not account for disturbance during the retrieval stage. To address this, we propose a disturbance-aware post-grasp retrieval framework that selects a 3D extraction direction for retrieving a grasped object from clutter. The voxel-based active perception module acquires informative views, while the VLM aggregation converts image-level directional reasoning into a 3D retrieval direction field. Combined with TSDF-based geometric scoring, our method selects directions that balance semantic plausibility and geometric feasibility. Experiments in simulation and the real-world show that our method reduces environmental disturbance, maintains a consistently high post-grasp success rate, and remains robust to incomplete geometry. In simulation, it reduces translational and rotational disturbance by 48.9% and 37.8% compared with cuRobo planning with incomplete geometry, and by 56.8% and 51.3% compared with the FetchBench imitation learning baseline. We make our code available at https://github.com/HFTshoon/post-grasp-retrieval.git.</p>
                     </details>
                 </div>
             </div>

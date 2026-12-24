@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">57</span>
+                    <span class="nav-count">61</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">77</span>
+                    <span class="nav-count">74</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">57</span>
+                <span class="nav-count">61</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">77</span>
+                <span class="nav-count">74</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -1028,6 +1028,81 @@
                 <span class="topic-count">80 papers</span>
             </div>
             <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.30851v2" target="_blank" class="paper-title">ADAPT for Science: A Multi-Agent System for Self-Evolving Scientific Optimization</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Scientific discovery often requires identifying a small number of high-performing designs in vast, constrained search spaces. This is difficult when evaluations are costly, feasible solutions are sparse, parameters are strongly coupled, and physical constraints are strict. Recent AI for AI methods can automatically improve algorithms and optimization procedures. However, general purpose approaches are not designed around scientific priors, physical constraints, and limited evaluation budgets. We introduce ADAPT for Science, a multi-agent framework that treats scientific optimization as two coupled decisions: where to search and how to search. ADAPT uses historical designs to identify promising and diverse initial conditions, progressively concentrates computation on favorable search directions, and evolves the optimization procedure from execution feedback. We evaluate ADAPT on the design of gravitational wave detectors using a differentiable physics simulator and eight unseen detector topologies. Under matched scientific evaluation budgets across 10 random seeds, ADAPT achieves a mean loss of 0.208 $\pm$ 0.098, reducing loss by 59.8% relative to the best classical optimizer and by 63.2% relative to the best general purpose agentic evolution baseline. ADAPT achieves the lowest overall mean loss across the eight unseen topologies among the evaluated baselines. We further evaluate ADAPT on aerodynamic shape optimization, providing evidence of its transferability to a distinct scientific design problem. ADAPT provides a step toward scientific optimization systems that continuously learn from prior experience and their own search outcomes.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38495v1" target="_blank" class="paper-title">Continual Learning Without Forgetting? An Empirical Study of Optimizer Choice</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Muon, an optimizer that orthogonalizes its updates, has shown promising retention in continual learning. We ask whether this reflects better preservation of existing capabilities or simply weaker adaptation. On Llama-3.2-3B-Instruct, we train LoRA adapters with AdamW, Whole Muon and Per-Head Muon on medical, legal and code data at four ranks, using a shared learning rate. Both Muon variants retain more out-of-domain performance, but they also reduce the training-domain validation loss far less; pooled across 36 specialists, stronger adaptation goes with greater forgetting (Spearman $ρ= -0.92$). Muon takes smaller update steps that spread over more singular directions, yet neither property alone explains retention. In sequential Medical-to-Legal-to-Code training, the Muon variants keep more general performance but at rank 32 lose about 15 percentage points on Code execution, with one-fifth of their direct outputs failing to parse. Domain-specific response formats can also break answer extraction and inflate measured forgetting. Merging independently trained adapters preserves general performance better than sequential training in all 24 three-domain comparisons. Optimizers for continual learning should be compared at matched adaptation strength.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38324v1" target="_blank" class="paper-title">Boosting Class-Incremental Learning with Vision-Language Model via Test-Time Calibration</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted by the 41st AAAI Conference on Artificial Intelligence (AAAI-27), 2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Continual learning (CL) aims to enable models to continuously acquire knowledge through sequential tasks. Class-incremental learning (CIL) is a representative CL setting, where each task involves new categories, and the updated model is required to recognize all learned classes without a given task boundary. Recent CIL approaches typically integrate learnable modules into a pretrained backbone for each task, while freezing existing parameters to avoid catastrophic forgetting of prior knowledge. However, due to the unavailability of data from other tasks for learning the current task, these task-specific modules always fail to distinguish in-task (IT) data (belonging to the associated task) from out-of-task (OOT) data (originating from other tasks) in the inference stage. In this work, motivated by the latest discovery that the visual similarity among OOT samples is significantly higher than that between OOT and IT samples, we propose a CIL framework that leverages vision-language models via a test-time calibration strategy. Specifically, we introduce separate OOT and IT calibration modules, each maintaining a task-specific cache that stores visual features and logits of selected OOT and IT samples. Given a test image, its raw logits are first calibrated by the OOT module to suppress overconfident predictions, and then processed by the IT module to reinforce confident ones. This two-stage calibration widens the confidence margin between the ground-truth class (within the correct IT task) and competing classes (from OOT tasks), thereby facilitating the retrieval of the optimal task-specific adapter. Extensive studies on multiple benchmarks of class-incremental learning demonstrate the superiority of the proposed method.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2607.26358v3" target="_blank" class="paper-title">Post-Training at the Edge of Detectability: A Game-Theoretic Approach to Fine-Tuning</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted to ICLR 2027</span>
+                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：在语言模型微调中，如何在不依赖启发式或超参数搜索的情况下，合理设置KL正则化系数以平衡奖励最大化与策略偏离参考策略之间的权衡。&#10;&#10;🛠 **方法**：提出一个博弈论框架，将微调过程建模为智能体与监控者之间的序贯博弈，智能体最大化累积奖励，监控者检测策略输出是否偏离参考策略，并通过凹-凸分式规划将均衡策略转化为KL正则化强化学习问题，从而自动学习最优正则化系数。&#10;&#10;✨ **主要贡献**：首次从统计可区分性角度解释KL正则化系数的意义，提供了一种无需手动调参的均衡系数学习方法，并在Qwen3-8B和Llama-3.2-1B上验证了该方法在持续学习场景中能实现更优的奖励-保留权衡，同时可用于审计API提供商的模型服务行为。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Reinforcement learning (RL) fine-tuning is widely used in language model training to improve performance on a target task while limiting drift from a reference policy. A standard way to balance this trade-off is via a KL-regularized RL objective, although this formulation does not by itself provide a principled way to set the regularization coefficient. In practice, the coefficient is typically chosen heuristically or via hyperparameter search, which can lead to unnecessary overhead in training cost or undesirable reward-retention trade-offs. We instead propose a game-theoretic framework that gives this trade-off an explicit statistical interpretation. Specifically, we study a sequential game in which an agent chooses a policy to maximize cumulative reward while a monitor observes policy outputs over time and tests for deviations from the reference policy. Although not originating from the same perspective, we show that the resulting equilibrium policy can nonetheless be expressed as the solution to a KL-regularized RL problem for an optimal regularization parameter that can be viewed as maximizing reward per unit of statistical distinguishability. Drawing on classical results from concave-convex fractional programming, we provide a principled method for learning this equilibrium coefficient via reduction to the KL-regularized RL objective, thus allowing for flexible integration into standard fine-tuning pipelines. In experiments with Qwen3-8B and Llama-3.2-1B, we show that our methods result in competitive reward-retention trade-offs in a continual learning setting, and illustrate how our framework may be used to audit API providers serving open-source models.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.37957v1" target="_blank" class="paper-title">Ordering Matters: Domain Sequence Outweighs Methods Choice in Continual Object Detection</a>
+                        <span class="paper-date">2026-12-22</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at VISAPP 2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Continual learning for object detection is studied almost exclusively in the class-incremental setting, while deployment usually fixes the set of categories and varies the acquisition conditions instead. In that domain-incremental setting, the sequence in which the domains are learned is a free parameter, and what it is worth has not been measured. To quantify it, we introduce PalletShift, a rendered dataset of five domains of pallet-handling scenes annotated with a single class. Under the naive protocol, the order of the domains moves $\mathrm{mAP}_{50}$ by up to $0.271$, more than switching from that protocol to EWC or LwF, and the effect shrinks as the method forgets less. Because the domain sequence can be optimized in advance, we propose a greedy heuristic that selects a near-optimal ordering in $n^{2}$ trainings instead of the $Θ(n!)$ an exhaustive search requires.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.37880v1" target="_blank" class="paper-title">Motion Boundary Detection with Pooled Global Context: Early Exit and Continual Learning on CompMo</a>
+                        <span class="paper-date">2026-12-22</span>
+                    </div>
+                                        <span class="paper-comment">📝 17 pages, 6 figures, 8 tables. Both authors contributed equally to this work</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We study TA-HRM, a fast-slow architecture with pooled global attention for detecting semantic boundaries in 3D motion. On CompMo, a fixed one-cycle exit was fastest on the same multidepth-supervised backbone and nearly matched the best deployable test F1@5 in both full-sequence and final-stage continual evaluation. Neither the learned halt-continue head nor a confidence rule showed a clear F1 gain over one cycle in paired test-sequence resampling. With frozen weights and the same decoder, overlapping attention windows improved the local Transformer from 0.8096 to 0.8162 IID F1@5 and raised recall near the original window edges, at about 31% higher forward latency. In shared-output domain-incremental evaluation, the window midpoint alone achieved 0.400 macro-F1@5, highlighting a positional prior in the annotation-defined task.</p>
+                    </details>
+                </div>
                 <div class="paper-card">
                     <div class="paper-header">
                         <a href="https://arxiv.org/abs/2612.37178v1" target="_blank" class="paper-title">Mode-Avoiding Unlearning via Negative-Order Rényi Divergence</a>
@@ -1914,78 +1989,6 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Vision-language-action (VLA) policies must keep acquiring skills after deployment, but fine-tuning them on a new task can erase the skills they already have. We present, to the best of our knowledge, the first study of weight-space programming (WSP) for continual learning of VLA manipulation policies, in which a language-model agent reads and edits network weights directly. In our learn-then-edit method, ALTER (Agent-Led Tuning-free Editing for Robots), gradient-based LoRA fine-tuning learns the new task; an LLM agent, GPT-6 Astra, then writes a short, gradient-free program that keeps the low-rank update active on new-task inputs and suppresses it on old-task inputs, using seven tools and a fixed budget of closed-loop practice rollouts. On $π_{0.5}$ with LIBERO-PRO tasks that swap the objects of a known instruction, LoRA raises new-task success from 20.0% to 73.7% but lowers old-task success from 97.5% to 26.0%. In four independent agent sessions of under one hour each, editing cuts this forgetting by 88-94%. Fixed editing programs retain 30-58 points more old-task success than EWC-, O-LoRA- and InfLoRA-style training at comparable new-task success, and the effect holds across tasks, seeds and a two-task sequence.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.16519v1" target="_blank" class="paper-title">Dissecting In-Context Continual Learning Under Passive and Active Non-Stationarity</a>
-                        <span class="paper-date">2026-12-10</span>
-                    </div>
-                                        <span class="paper-comment">📝 37 pages, 11 figures</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Large language models (LLMs) must adapt in-context to non-stationary environments, spanning passive external shifts (drifting tasks or preferences) and active shifts as agents react to them. Yet it remains unclear how close frontier LLMs are to Bayes-optimal learners, what drives post-shift regret, and whether passive skill transfers to reactive settings. We evaluate 20 LLMs on Non-Stationary Bandit, Exogenous Repeated Rock-Paper-Scissors (RPS), and Endogenous RPS, using counterfactuals to disentangle shift detection, stale-context interference, and stationary exploration or inference. The best model matches a Bayesian change-point Gittins baseline on raw histories and frontier models show no cumulative plasticity loss, yet every frontier model suffers negative transfer from obsolete context. Moreover, passive strength does not reliably transfer to active dynamics: strong passive models can fall below a simple reactive heuristic when "win-stay" backfires, whereas weaker ones often outperform them.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.16430v1" target="_blank" class="paper-title">Towards Robust Continual Learning with Semantic-Gradient Coherence</a>
-                        <span class="paper-date">2026-12-10</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Continual learning methods typically assume clean training streams, an assumption that breaks down in open-world deployments where adversaries can inject poisoned samples into sequentially arriving tasks and such a setting is called Continual Learning under Data Poisoning (CLDP). This forces the model to simultaneously resist malicious supervision signals and mitigate catastrophic forgetting. Although the recent parameter-efficient adaptation methods based on Low-Rank Adaptation (LoRA) have achieved excellent performance in continual learning, they fail to deal with CLDP due to the lack of the robust mechanism. Therefore, we propose a LoRA-based dynamically expandable framework that tackles malicious supervision signals and mitigates forgetting within a CLDP paradigm. At its core, Dual-View Poison Sample Credibility Estimation (DVPSCE) performs prototype discovery on the hyperspherical feature manifold induced by a frozen pretrained vision transformer, combining label-consistency and semantic nearest-prototype confidence to produce reliable credibility estimates even when observed labels are corrupted. Building on these estimates, we introduce a Gradient-Coherent Sample Recovery and Optimization (GCSRO) that measures the alignment between sample-induced gradients and class-prototype gradients to recover informative supervision signals from suspicious samples, which are then incorporated via adaptive reliability weighting. The empirical results demonstrate that our approach achieves the state-of-the-art performance with substantially smaller degradation.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.15488v1" target="_blank" class="paper-title">On the science of autonomous research and discovery I</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 124 pages, 69 figures, 6 tables</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup. In the first installment of this series, we focus on both synthetic physics-style theoretical models and realistic experiments (frontier LLMs hill-climbing real optimization tasks in a simple harness loop). Our theoretical model allows us to measure the dependence of performance on details of the task and agent, monitor the idea diversity of solutions, and tune the task structure from fully sequential to fully parallelizable. We (empirically and theoretically) find that continual learning monotonically increases up to a certain time and compute scale, after which it saturates and switches to an extremal value behavior, where growth is driven by generation of novel ideas. Looking into where fresh ideas are generated, we define core diversity metrics that allow us to measure diversity collapse and cluster ideas into identifiable families. Finally, we characterize multiagent acceleration by a tradeoff between computational cost and time and show that compute efficiency and acceleration exhibit a power law scaling with the agent count. In our synthetic model, we find that a tuned single agent is almost always more compute efficient than a multiagent team, while the computational cost of acceleration from parallelization depends on the communication pattern, agent strategy, and the task.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.15207v1" target="_blank" class="paper-title">Rank Directions Matter: Retaining, Reallocating, and Reactivating LoRA Directions for Continual Learning</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 15 pages, 2 figures. Includes a 6-page technical appendix. Accepted at AAAI 2027</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Continual learning (CL) requires models to learn from sequential tasks while preserving knowledge acquired from earlier tasks. Low-rank adaptation (LoRA) adapts foundation models parameter-efficiently, yet sequentially updating a shared adapter can overwrite earlier knowledge, whereas accumulating task-specific components increases storage and may require component routing at inference. Within a shared adapter, LoRA's rank-one decomposition lets us select a fixed number of active directions from a persistent pool. Under this global budget, preserving important directions shrinks trainable capacity as module demands shift, while deactivating unselected directions removes the gradients needed to assess their relevance to subsequent tasks. We formulate continual LoRA as temporal role allocation and propose $\mathrm{R}^3$-LoRA, which Retains, Reallocates, and Reactivates directions. It retains historically important directions, scores active candidates using history and current-task sensitivity, and scores inactive candidates using module-conditioned evidence. Both groups then compete globally for the remaining slots across modules. $\mathrm{R}^3$-LoRA stores no past training examples and uses a single shared adapter without task-dependent routing at inference. Experiments on CLIP-based class-incremental learning and multimodal continual instruction tuning demonstrate improved continual performance, with reduced adaptation storage and efficient merged inference in the latter setting.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.14931v1" target="_blank" class="paper-title">Lock the Start, Soften the Rest: Split-Position Knowledge Distillation for Input-Free Continual Learning</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 31 pages, 8 figures</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Can a frozen teacher preserve earlier tasks when it sees their answers without their original inputs? Under a strictly input-free protocol, we store only task prompts and compact output prototypes, requiring just 1.73 KiB for all stored intent labels. Applying uniform distillation across every output position works well on short streams, yet accuracy degrades as tasks accumulate, as labels compete under a shared prompt, or when adaptation updates only the low-rank adapter's output factor. Because unrelated current text can reorder the teacher's first-token preferences while a supplied answer prefix shifts deep-layer attention away from the input, continuation gradients retain useful direction even though their norms grow disproportionately in the output factor at unit temperature. Split-Position Knowledge Distillation (SPKD) follows this asymmetry by protecting valid first-token probability mass with a one-sided lock and distilling softened continuation distributions. Under a shared prompt, SPKD outperforms sequential fine-tuning and uniform distillation, reaching 73.22% exact match with orthogonal updates at the 8B scale while producing the fewest invalid outputs. It delivers its largest gain of 12.42 points when combined with an adapter that updates only the output factor, leads the fifteen-task classification stream with orthogonal updates, and strengthens retention across repeated mixed-generation runs.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2602.00722v3" target="_blank" class="paper-title">Spectral Imbalance Causes Forgetting in Low-Rank Continual Adaptation</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 21 pages, 7 figures</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Parameter-efficient continual learning aims to adapt pre-trained models to sequential tasks without forgetting previously acquired knowledge. Most existing approaches treat continual learning as avoiding interference with past updates, rather than considering what properties make the current task-specific update naturally preserve previously acquired knowledge. From a knowledge-decomposition perspective, we observe that low-rank adaptations exhibit highly imbalanced singular value spectra: a few dominant components absorb most of the adaptation energy, thereby (i) more likely to disrupt previously acquired knowledge and (ii) making the update more vulnerable to interference from subsequent tasks. To enable explicit balance among components, we decouple the magnitude of the task update from its directional structure and formulate it as a constrained optimization problem on a restricted Stiefel manifold. We address this problem using a projected first-order method compatible with standard deep-learning optimizers used in vision-language models. Our method mitigates both backward and forward forgetting, consistently outperforming continual learning baselines. The implementation code is available at https://github.com/haodotgu/EBLoRA.</p>
                     </details>
                 </div>
             </div>

@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">57</span>
+                    <span class="nav-count">61</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">77</span>
+                    <span class="nav-count">74</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">57</span>
+                <span class="nav-count">61</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">77</span>
+                <span class="nav-count">74</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -1030,6 +1030,42 @@
             <div class="paper-list">
                 <div class="paper-card">
                     <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38754v1" target="_blank" class="paper-title">Generalizable Racing at the Limit Directly from Hardware Interaction via Reinforcement Learning</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 8 pages, 5 figures. Accepted for publication in IEEE Robotics and Automation Letters (RA-L), 2026. Code and videos: https://github.com/dsubhasish09/Infoprop-JAX</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Reinforcement learning (RL) is a popular method for pushing agile robots to their performance limits. Most RL approaches train policies in randomized simulation and deploy them on hardware. However, doing so requires substantial engineering to design accurate simulators and domain randomization strategies that capture complex near-limit dynamics. In this work, we instead learn aggressive, generalizable racing directly from hardware interaction on a challenging, unstable platform, the Mini Wheelbot. Central to our approach is Infoprop Dyna, a recent model-based RL algorithm whose principled uncertainty quantification yields reliable long-horizon rollouts. This enables us to treat the learned dynamics model as a trusted simulator. Therefore, we can readily adopt strategies from the sim-to-real playbook, such as task context randomization and large-scale parallelization. We introduce a model-based data augmentation scheme that exploits the system's dynamics invariances to generalize beyond the strict support of real-world data. From just nine minutes of hardware interaction on a single track, we achieve more than three times the average speed of a joystick-driven nonlinear model predictive controller. The learned policy generalizes to tracks never seen in the real world, discovering aggressive corner-braking strategies absent from this operator-driven controller. It also outperforms model-based and model-free RL baselines given the same amount of hardware interaction. We release our large-scale parallel training pipeline as an open-source, robot-agnostic library, along with training and evaluation videos: https://github.com/dsubhasish09/Infoprop-JAX.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38079v1" target="_blank" class="paper-title">Terrain-Aware Whole-Body MPC for Agile Quadrupedal Locomotion</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 11 pages, 10 figures, 5 tables, https://youtu.be/U8LSuHdxcJ8</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We present a terrain-aware whole-body model predictive controller (MPC) for agile quadrupedal locomotion that jointly optimizes whole-body motion, contact forces, and continuous foothold placement under explicit physical bounds. To run full rigid-body dynamics in real time, we introduce a reduced inverse-dynamics formulation that eliminates unactuated base accelerations while preserving exact base-joint inertial coupling and imposing explicit nonlinear bounds on recovered actuator torques. From an online local elevation map, we extract soft foothold references, fitted contact planes, oriented friction cones, and edge-aware touchdown regions, coupling the optimizer to hardware via contact-aided estimation, delay prediction, measured contact feedback, and asynchronous inverse-dynamics tracking. On 448 frozen test problems under a 12 ms solve budget, our sequential quadratic programming (SQP) solver reaches deployment-grade physical tolerances on 100% of stance, trot, and takeoff problems and 81-89% of flight and landing problems, matching acados in acceptance while reaching acceptable iterates 1.4-2.2x faster and outperforming ProxDDP. In simulation, we show that our sensed-map controller matches an exact map across stairs, rough ground, and ramps where blind planning fails as difficulty increases, completing 108/120 obstacle-course runs, 30/30 in-place jumps, 27/30 flat forward jumps, and 63/90 platform jumps up to 20 cm. On a physical Unitree Go2, we achieve 100/100 successive in-place jumps across ten runs with every solve under 12 ms, and 22/30 operator-driven crossings of a 15 cm pallet on the online sensed map with fewer than 1% of solves over budget. We further verify fully onboard execution at 48 Hz in a sample trotting run and demonstrate push recovery, jumping, and uneven-terrain traversal on hardware with the same unified controller. Video: https://youtu.be/U8LSuHdxcJ8</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.08970v2" target="_blank" class="paper-title">HULK: Learning Whole-Body Forceful Loco-Manipulation for Humanoids</a>
+                        <span class="paper-date">2026-12-22</span>
+                    </div>
+                                        <span class="paper-comment">📝 16 pages, 7 figures, IEEE International Conference on Robotics and Automation 2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Humanoid loco-manipulation of large, heavy objects demands forceful interaction across the entire body. However, such payloads shift a humanoid's center of mass and impose sustained loads across the upper body, challenging balance and command tracking. We present HULK, a whole-body control framework for forceful loco-manipulation. Using model predictive control (MPC) to guide reinforcement learning with predictions of the loaded dynamics, we train two teachers: one tracks arm motions under wrist forces, and the other locomotes while holding large objects against the body. A capture-point control barrier function augments the wrist-force teacher during training to improve balance under load. We distill both teachers into a single policy. Evaluation spans simulation and the Unitree G1. In simulation, the teacher with the barrier function achieves the lowest forward and lateral velocity tracking errors at 10 kg per arm among evaluated controllers and reduces aggregate divergent component of motion (DCM) excursion magnitude by 35.7% relative to MPC-guided reinforcement learning alone. Our wrist-force teacher withstands torso push disturbances of up to 130 N.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
                         <a href="https://arxiv.org/abs/2612.37544v1" target="_blank" class="paper-title">Decouple to Plan, Recouple to Control: Long Horizon Goal Reaching using a World Model</a>
                         <span class="paper-date">2026-12-22</span>
                     </div>
@@ -1121,10 +1157,7 @@
                         <span class="paper-date">2026-12-19</span>
                     </div>
                                         <span class="paper-comment">📝 8 pages, 4 figures, 4 tables</span>
-                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：在障碍密集环境中，基于优化的局部规划与控制需要高效评估碰撞避免约束，但计算负载常成为控制周期瓶颈。  &#10;🛠 **方法**：提出多边形符号距离函数（PSDF），通过无权重、无分支的张量化几何管线实现GPU批量执行与自动微分，并嵌入基于序列二次规划的模型预测控制（PSDF-MPC），分离CPU/GPU计算。  &#10;✨ **主要贡献**：PSDF在几何精度与计算效率间取得平衡，微基准测试显示其符号距离查询性能优于基线；闭环仿真与真实导航实验证明PSDF-MPC在密集多边形环境中保持实时可行性与鲁棒碰撞避免。">
-                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
-                        <div class="ai-content markdown-body"></div>
-                    </details>
+                    
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>In optimization-based local planning and control, repeated evaluation of collision-avoidance constraints over a prediction horizon can become a bottleneck for complex robot and obstacle geometries. We present a training-free polygonal signed distance function (PSDF) that returns the minimum of the exact signed distances between a convex polygonal robot footprint and convex obstacle components. A fused CUDA kernel computes pairwise signed distances and their state gradients, then performs a minimum reduction over obstacle components for each pose in a batch. We integrate PSDF into model predictive control (MPC) using a real-time iteration scheme based on sequential quadratic programming, yielding PSDF-MPC. The CPU solves a sparse quadratic program with one linearized safety constraint per prediction stage. Its size and sparsity pattern are independent of obstacle and edge counts. Query microbenchmarks show that the GPU implementation of PSDF maintains nearly constant mean latency across the tested obstacle counts. Closed-loop comparisons in simulation and real-world experiments demonstrate real-time, collision-free navigation with PSDF-MPC in dense polygonal environments.</p>
@@ -1488,42 +1521,6 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Navigation in dynamic environments requires mobile robots to make progress toward their goals while respecting motion limits and avoiding surrounding obstacles. Learned subgoal policies can guide model predictive control beyond its local prediction horizon, but a geometrically suitable subgoal does not necessarily lead to a successfully solved control problem. This paper proposes OASIS, a hierarchical navigation framework that incorporates recent optimization outcomes into reinforcement learning-based subgoal generation. A high-level policy trained using Soft Actor--Critic generates local subgoals, while a nonlinear model predictive controller tracks them subject to motion limits, geometric collision-avoidance constraints, and embedded high-order control barrier function constraints. The outcomes of controller optimizations over each subgoal interval are summarized and provided to the policy at its next decision, without requiring additional optimization calls. The framework is evaluated in five navigation scenarios with static and moving obstacles, including dense interactions and sensing uncertainty. Comparisons with hierarchical and direct-goal control variants show that OASIS achieves the highest aggregate navigation success. Matched comparisons across three training seeds further show a consistent success advantage over the otherwise identical hierarchy without optimization-status input. The selected-policy comparison also shows fewer primary optimization failures with similar mean controller time.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2604.10358v2" target="_blank" class="paper-title">COSMIK-MPPI: Scaling Constrained Model Predictive Control to Collision Avoidance in Close-Proximity Dynamic Human Environments</a>
-                        <span class="paper-date">2026-12-10</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Human-robot collaboration at close range requires active avoidance of unintended collisions. Model predictive control offers a general framework for this problem, but scaling to many collision pairs poses computational and numerical challenges. We present COSMIK-MPPI, a complete solution integrating markerless human perception with scalable and numerically robust model predictive path integral (MPPI) control for real-time collision avoidance along the entire arm. The method formulates constraints as terminations to bound the cost of clearance violations while preserving the relative weights of feasible trajectories. The framework also comes with theoretical guarantees for enforcing a strict non-collision constraint. An exact sparse evaluation reduces computation and memory requirements while preserving trajectory scores. We evaluate the method using a reproducible benchmark of recorded human motions and systematic experiments on a compliant Franka robot arm with 11 participants across several manipulation tasks. Comparisons include gradient-based model predictive control and MPPI with additive penalties. At the same sampling budget, COSMIK-MPPI improves task performance (>10% more tasks completed) and motion quality (>20% lower integrated squared jerk per unit progress), without increasing overlap events. These results demonstrate the feasibility of integrating perception and predictive decision-making to sustain robot operation in dynamic human environments.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.15255v1" target="_blank" class="paper-title">Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Soft continuum arms offer inherent compliance, making them well suited for manipulation tasks where tolerance to positioning errors is essential. However, their integration with aerial platforms introduces significant control and planning challenges due to collision constraints, coupled UAV-arm motion, and inaccuracies in modelling soft arm deformations. This paper presents a hierarchical planning and control framework for a whole-body system comprising a soft continuum arm mounted on a fully actuated UAV, designed for grasping tasks. The proposed method combines constrained Inverse Kinematics (IK) for terminal configuration selection, RRT* for global collision-free path planning, and Nonlinear Model Predictive Control (NMPC) for real-time trajectory generation, complemented by a Gaussian Process (GP)-based correction to improve end-effector prediction accuracy. Extensive software-in-the-loop (SITL) experiments across two scenarios demonstrate the framework's ability to plan and execute grasping missions while satisfying system's physical and collision constraints. The GP correction reduced arm-model error by 60% on a bench and approximately one-third during flight, improving the grasp success from 20% to 80% in the cluttered obstacle scenario.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2609.09380v2" target="_blank" class="paper-title">AccelMPC: High-Rate, Low-Power FPGA-Accelerated Model Predictive Control for Tiny Drones</a>
-                        <span class="paper-date">2026-12-09</span>
-                    </div>
-                                        <span class="paper-comment">📝 Accepted to RA-L 11/2026, 8 pages, 7 figures, 2 tables</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Unlocking the potential of tiny aerial robots requires improving both the speed and energy efficiency of embedded edge control. Although recent cached model predictive control (MPC) solvers can handle the fast dynamics and constraints of agile flight, on resource-constrained tiny robots, with microcontrollers (MCUs) for compute, they must run at reduced control rates. AccelMPC overcomes this challenge through end-to-end hardware-algorithm co-design, jointly optimizing the solver algorithm, numerical representation, hardware mapping, and physical integration. AccelMPC pairs a co-designed FPGA-accelerated alternating direction method of multipliers (ADMM)-based MPC solver with a custom 6 g PCB, providing high-bandwidth communication for deployment on a 35 g Crazyflie. AccelMPC provides solve times as much as 1.35x to 36.7x faster and energy-delay products as much as 1.96x to 1181x lower than state-of-the-art FPGA and MCU baselines, respectively. It also scales to problems with more than 28,000 variables and a comparable number of constraints. Hardware experiments demonstrate 1 kHz onboard constrained MPC with dynamic obstacles at less than 1 W of compute power.</p>
                     </details>
                 </div>
             </div>
