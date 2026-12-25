@@ -2,7 +2,7 @@
 
 > **43 papers** fetched from arXiv for the keyword **GNSS**.
 
-> Last update: 2026-12-25
+> Last update: 2026-12-26
 
 [← Back to README](../README.md)
 
