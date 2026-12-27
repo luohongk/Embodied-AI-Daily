@@ -2,7 +2,7 @@
 
 > **80 papers** fetched from arXiv for the keyword **3D Foundation Model**.
 
-> Last update: 2026-12-27
+> Last update: 2026-12-28
 
 [← Back to README](../README.md)
 
