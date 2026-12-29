@@ -2,7 +2,7 @@
 
 > **79 papers** fetched from arXiv for the keyword **Loop Closure Detection**.
 
-> Last update: 2026-12-28
+> Last update: 2026-12-29
 
 [← Back to README](../README.md)
 
