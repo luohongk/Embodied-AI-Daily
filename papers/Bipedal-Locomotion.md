@@ -2,7 +2,7 @@
 
 > **79 papers** fetched from arXiv for the keyword **Bipedal Locomotion**.
 
-> Last update: 2026-12-31
+> Last update: 2027-01-01
 
 [← Back to README](../README.md)
 

@@ -600,7 +600,7 @@
                 <a href="LLM.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
                     <span class="nav-label">LLM</span>
-                    <span class="nav-count">79</span>
+                    <span class="nav-count">77</span>
                 </a>
                 <a href="VLM.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f97316"></span>
@@ -670,7 +670,7 @@
                 <a href="Autonomous-Driving.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#6366f1"></span>
                     <span class="nav-label">Autonomous Driving</span>
-                    <span class="nav-count">79</span>
+                    <span class="nav-count">80</span>
                 </a>
                 <a href="Kalman-Filter.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#8b5cf6"></span>
@@ -690,12 +690,12 @@
                 <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ec4899"></span>
                     <span class="nav-label">Deep Learning</span>
-                    <span class="nav-count">68</span>
+                    <span class="nav-count">66</span>
                 </a>
                 <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#f43f5e"></span>
                     <span class="nav-label">Reinforcement Learning</span>
-                    <span class="nav-count">74</span>
+                    <span class="nav-count">77</span>
                 </a>
                 <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#ef4444"></span>
@@ -730,7 +730,7 @@
                 <a href="Model-Predictive-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#14b8a6"></span>
                     <span class="nav-label">Model Predictive Control</span>
-                    <span class="nav-count">45</span>
+                    <span class="nav-count">46</span>
                 </a>
                 <a href="Whole-Body-Control.html" class="mobile-nav-item" onclick="closeMenu()">
                     <span class="nav-dot" style="background:#06b6d4"></span>
@@ -784,7 +784,7 @@
         <div class="sidebar-header">
             <h1><a href="../index.html" style="background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🚀 Embodied AI Daily</a></h1>
             <div class="update">by <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:500;">Hongkun Luo</a> (罗宏昆)</div>
-            <div class="update" style="margin-top:2px">Last update: 2026-12-31</div>
+            <div class="update" style="margin-top:2px">Last update: 2027-01-01</div>
         </div>
             <a href="Continuous-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#6366f1"></span>
@@ -819,7 +819,7 @@
             <a href="LLM.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
                 <span class="nav-label">LLM</span>
-                <span class="nav-count">79</span>
+                <span class="nav-count">77</span>
             </a>
             <a href="VLM.html" class="nav-item">
                 <span class="nav-dot" style="background:#f97316"></span>
@@ -889,7 +889,7 @@
             <a href="Autonomous-Driving.html" class="nav-item">
                 <span class="nav-dot" style="background:#6366f1"></span>
                 <span class="nav-label">Autonomous Driving</span>
-                <span class="nav-count">79</span>
+                <span class="nav-count">80</span>
             </a>
             <a href="Kalman-Filter.html" class="nav-item">
                 <span class="nav-dot" style="background:#8b5cf6"></span>
@@ -909,12 +909,12 @@
             <a href="Deep-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#ec4899"></span>
                 <span class="nav-label">Deep Learning</span>
-                <span class="nav-count">68</span>
+                <span class="nav-count">66</span>
             </a>
             <a href="Reinforcement-Learning.html" class="nav-item">
                 <span class="nav-dot" style="background:#f43f5e"></span>
                 <span class="nav-label">Reinforcement Learning</span>
-                <span class="nav-count">74</span>
+                <span class="nav-count">77</span>
             </a>
             <a href="PPO.html" class="nav-item">
                 <span class="nav-dot" style="background:#ef4444"></span>
@@ -949,7 +949,7 @@
             <a href="Model-Predictive-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#14b8a6"></span>
                 <span class="nav-label">Model Predictive Control</span>
-                <span class="nav-count">45</span>
+                <span class="nav-count">46</span>
             </a>
             <a href="Whole-Body-Control.html" class="nav-item">
                 <span class="nav-dot" style="background:#06b6d4"></span>
@@ -1030,6 +1030,210 @@
             <div class="paper-list">
                 <div class="paper-card">
                     <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2605.24869v3" target="_blank" class="paper-title">Lngram: N-gram Conditional Memory in Latent Space</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Sequence modeling requires both compositional reasoning and local static knowledge retrieval, yet standard Transformers handle both through dense computation. Engram partially decouples retrieval from the backbone, but its token-based keys remain tied to text tokenization and hash compression. We propose Lngram, a latent-space conditional memory module that learns discrete symbols directly from hidden states and performs N-gram lookup over these symbols. This design removes the dependence on tokenizer IDs and allows lookup over non-text representations. In our pretraining experiments, Lngram improves average performance over Transformer and Engram baselines and consistently reduces cumulative prefix perplexity in long-context language modeling. With the pretrained backbone frozen, training only Lngram improves accuracy on two driving benchmarks, providing evidence that Lngram can inject domain knowledge. Joint training with the backbone outperforms full fine-tuning on both benchmarks. Vision-language and vision-language-action experiments provide preliminary evidence that Lngram can be applied beyond text. Analyses with LogitLens and CKA suggest earlier alignment with final predictions and deeper baseline representations.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.48608v1" target="_blank" class="paper-title">SPINE: A 3D-Stacked, Private Near-Memory Architecture for On-Robot Multi-Rate VLA Inference</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Dual-system vision-language-action (VLA) policies pair a slow vision-language model (VLM) as System 2 (S2) with a fast action generator as System 1 (S1). However, running both in parallel on one GPU incurs severe shared-DRAM bandwidth contention even under compute partitioning, stalling S1 execution and causing deadline misses. Moreover, each S1 call is bound by both memory bandwidth and compute to repeatedly stream and process all weights, and merely accelerating S1 cannot resolve stale visual context between S2 updates due to costly per-call recomputation from new images. To address these challenges, we propose SPINE, a 3D-stacked, private near-memory architecture that partitions memory by rate class, much as the spinal cord closes fast reflex loops without waiting for the brain. SPINE keeps S2 on the GPU and its DRAM, while isolating the weights of S1 and the context handed off by S2 in a private hybrid-bonded 3D-stacked DRAM with dedicated high bandwidth. Meanwhile, it integrates a dataflow-sized engine of weight-streaming matrix tiles and vector units on the logic die, executing entire S1 calls locally with deadline-driven multi-head scheduling. Furthermore, a low-rank visual refresh algorithm is co-designed to update the handed-off context from new camera frames on the same engine, eliminating repeated S2 computation. Comprehensive system evaluation using a simulator validated on Jetson AGX Thor shows that SPINE with visual refresh delivers 3.8-7.0x the call rate at 3.0-6.9x lower energy per call than baselines, along with up to 21.4% higher success rate on dynamic tasks, indicating its great potential for future embodied AI infrastructure.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.45130v2" target="_blank" class="paper-title">S$^2$Ctrl: Speculative Steering for Non-Blocking VLA Control</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 20 pages, 8 figures. Project page: https://chujie-wang.github.io/S2Ctrl/</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>General-purpose vision-language models (VLMs) offer strong semantic understanding and reasoning, yet their high inference latency and potential for harmful interventions limit their deployment in real-time robot control. We introduce S$^2$Ctrl, a speculative steering framework for non-blocking vision-language-action (VLA) control. While the VLA continuously executes actions, S$^2$Ctrl employs an independent VLM for asynchronous lookahead reasoning and a lightweight Cross-Temporal Semantic Alignment (CTSA) module to selectively apply external steering signals based on the current execution state. With both foundation models frozen, S$^2$Ctrl trains only 1.71M parameters, enabling concurrent reasoning and execution without blocking the control loop. Across 10,000 paired episodes on LIBERO and LIBERO-Pro, S$^2$Ctrl improves the average success rate of $π_{0.5}$ by 3.31 percentage points over four perturbation types and by 7.15 points under position and task perturbations. On standard LIBERO, it maintains comparable in-distribution performance. Ablation studies further show that CTSA reduces harmful interventions by 90.4%. Moreover, S$^2$Ctrl transfers across VLMs and VLA implementations without retraining, offering a lightweight, non-blocking, and transferable paradigm for coordinating independently pretrained VLMs and VLAs.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.48454v1" target="_blank" class="paper-title">When the Robot's Eye is Captured: Diagnosing and Suppressing Object-Anchored Visual Shortcuts in Deployed Robot Foundation Models</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Robot foundation models (RFMs) have made remarkable progress in general-purpose robotic manipulation, yet our empirical analysis shows that such models acquire object-anchored visual shortcuts, driven by the frequent co-occurrence of affordance-rich objects with contact-rich actions in training data. In open-world settings, these objects often appear only as task-irrelevant distractors, capturing attention and degrading manipulation sharply.To address this issue, we introduce COPC (Contact-Object Preference Calibrator), a training-free plug-in for any RFM that redirects robot from contact-object preference to the instructed target, counteracting adverse effect of learned shortcuts, with no retraining required. Specifically, COPC first probes a RFM with semantically inconsistent language prompts and treats the regions that remain highly activated in RFM across all prompts as shortcut candidates, since no instruction alone can account for that activation. Then, semantic grounding of the instruction-referred region supplies the counter-evidence of what the task actually needs. Guided jointly by this candidate saliency and task-grounded evidence, COPC suppresses the biased response and redirects robot from visual shortcuts to task-relevant objects. Experiments on mainstream RFMs, including vision-language-action models (VLAs) and world-action models (WAMs), show that COPC reduces shortcut-driven attention and significantly improves robustness of existing RFMs in simulation and real-world scenes for reliable robot control.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.48327v1" target="_blank" class="paper-title">Interject: Measuring the Value of Interrupting a Robot Policy</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 82 pages, 27 figures, 78 tables. Ziying Song, Zejian Kang and Lei Yang contributed equally. Chen Lv is the corresponding author. Project page at https://modaxiansheng.github.io/Interject-Project/</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>A language model can correct a vision-language-action (VLA) policy at run time, but an episode that succeeds after a correction does not show that the correction helped. The policy may have recovered on its own, and the supervisor may only know its tasks. We introduce Interject, a protocol that measures what an interruption adds to a frozen VLA. From one simulator state it runs every correction and an uninterrupted continuation under the same deadline, and credits only the margin over a second, fresh continuation. In closed loop it pairs whole episodes from the same start and adds a task lookup and held-out tasks as controls. For three policies on LIBERO-PRO, RoboCasa365 and RoboTwin 2.0, these controls change which interventions look useful. On LIBERO-PRO, repositioning the gripper gains 9.0 points at likely failures but costs 38.3 at likely successes. At stalls where the policy fails 74% of the time, it changes success by -2.4 points [-8.3, 4.2]. On RoboCasa365, a stall rule turns 180 failures into successes, yet in 109 of them it never acted. On 2,048 shared LIBERO-PRO starts, supervisors trained with the task succeed 6.4 points more often [2.6, 10.2] than those trained without it. No controller reliably beats a task lookup that judges no image but, on LIBERO-PRO, knows the perturbation type. A supervisor should be credited only with what it adds to letting the robot continue and to knowing the task.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.48262v1" target="_blank" class="paper-title">CR-VLA: Compression-Robust Vision-Language-Action Models for Remote Deployment</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Under limited bandwidth, remotely deployed Vision-Language-Action (VLA) models often require visual compression to meet runtime frequency demands, which inevitably degrades perception and manipulation performance. To address this issue, we propose a Compression-Robust VLA (CR-VLA) for remote deployment, enabling fast adaptation to varying compression levels while preserving task performance. Specifically, we design a two-stage compression adapter, consisting of Compression Prior Extraction (CPE) and Compression-Aware Modulation (CAM). CPE employs a pretrained compression-adaptive extractor to derive a compact compression prior from compressed inputs and aligns it with the scale of the vision tokens. CAM uses these priors to refine visual tokens. During training, an auxiliary head aligns intermediate VLM features with their clean counterparts, efficiently improves the model's perception and understanding under compression. To enhance manipulation robustness, the compression prior is further injected into the action expert to guide correct action generation. Extensive experiments in both simulation and real-world settings demonstrate that CR-VLA maintains robust performance across varying compression levels while requiring substantially fewer task-specific training iterations.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.48217v1" target="_blank" class="paper-title">Adversarially Robust Failure Monitoring for Vision--Language--Action Policies</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Vision-language-action (VLA) policies map camera images and natural-language instructions to robot actions, enabling a single model to perform a wide range of manipulation tasks. Runtime failure monitors are needed to promptly detect executions that are likely to be unsuccessful without repeatedly interrupting successful ones. Existing monitors, such as SAFE, control the probability of a false alarm via conformal calibration, assuming that successful calibration and test rollouts are exchangeable. However, this guarantee may not hold under inference-time adversarial attacks to the VLA, which indirectly modify the inputs of the failure detector. Furthermore, conformal calibration requires a sufficiently large number of successful calibration rollouts, which may be costly to collect for robotic rollouts. We introduce two complementary monitoring schemes. ARMOR calibrates the alarm threshold on certified upper bounds of the rollout scores, guaranteeing false-alarm control for all perturbations within a declared budget, which can be calibrated from data so as to cover the direct effect of attacks on the VLA with high probability. AVERSE accumulates likelihood-ratio evidence against a family of models. Unlike ARMOR, AVERSE controls the probability of false alarm without requiring exchangeable calibration data, as long as the true distribution of successful scores under the given attack belongs to the assumed family. Experiments on the LIBERO simulator with OpenVLA under the known, non-adaptive patch attacks of Wang et al. (2025) demonstrate that the empirical false-alarm rate of SAFE exceeds its nominal level on five of the six attacks, while ARMOR and AVERSE keep it below the nominal level on all of them. Furthermore, AVERSE is shown to detect failures without requiring held-out calibration data, in a regime in which conformal thresholds of SAFE and ARMOR are infinite.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2604.17800v2" target="_blank" class="paper-title">ReFineVLA: Multimodal Reasoning-Aware Generalist Robotic Policies via Teacher-Guided Fine-Tuning</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 arXiv admin note: substantial text overlap with arXiv:2505.19080</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Vision-Language-Action (VLA) models have gained much attention from the research community thanks to their strength in translating multimodal observations with linguistic instructions into desired robotic actions. Despite their advancements, VLAs often overlook explicit reasoning and learn the functional input-action mappings, omitting crucial logical steps, which are especially pronounced in interpretability and generalization for complex, long-horizon manipulation tasks. In this work, we propose ReFineVLA, a multimodal reasoning-aware framework that fine-tunes VLAs with teacher-guided reasons. We first augment robotic datasets with reasoning rationales generated by an expert teacher model, guiding VLA models to learn to reason about their actions. Then, we fine-tune pre-trained VLAs with the reasoning-enriched datasets with ReFineVLA, while maintaining the underlying generalization abilities and boosting reasoning capabilities. We also conduct attention map visualization to analyze the alignment among visual observation, linguistic prompts, and to-be-executed actions of ReFineVLA, reflecting the model is ability to focus on relevant tasks and actions. Through this additional step, we explore that ReFineVLA-trained models exhibit a meaningful agreement between vision-language and action domains, highlighting the enhanced multimodal understanding and generalization. Evaluated across a suite of simulated manipulation benchmarks on SimplerEnv with both WidowX and Google Robot tasks, ReFineVLA achieves state-of-the-art performance, in success rate over the second-best method on the both the WidowX benchmark and Google Robot Tasks.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2608.15026v2" target="_blank" class="paper-title">PACE: Phase-Progress-Aware Credit for Long-Horizon Embodied Manipulation</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 9 pages, 6 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Post-training of vision-language-action (VLA) models typically relies on expert demonstrations and policy interaction trajectories. However, in long-horizon manipulation, a single episode often spans hundreds of control steps and multiple phases, while success or failure is only revealed at episode termination. Policy improvement therefore requires step-level credit signals to distinguish behaviors that advance the task from those that stall or regress. We present PACE, a credit-assignment framework for post-training on long-horizon manipulation, centered on a phase-progress-aware critic. PACE consists of two key modules: (1) the Global-Local Cooperative Value-Correction Critic (GLC-Critic) aggregates visual and motion-difference features within local temporal windows to infer the phase and intra-phase progress of each step, and applies residual correction to a discretized remaining-cost distribution accordingly, enabling step-level credit assignment; (2) Progressive Policy Distillation (PPD) converts credit into positive and negative conditions via task-wise thresholds and trains a credit-conditioned action generation policy: it first protects the pretrained policy with high-credit positive samples, then incorporates all positive and negative credits to learn the quality boundary, and at inference amplifies high-credit behaviors through the difference between conditional outputs. Extensive simulation experiments and diverse real-world robotic-arm experiments demonstrate that PACE consistently achieves significant improvements over the strongest baseline.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47940v1" target="_blank" class="paper-title">Characterizing and Predicting Stage Contention in Heterogeneous Vision-Language-Action Serving</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Robot factories offload heterogeneous vision-language-action (VLA) inference to shared multi-GPU servers under strict latency service-level objectives (SLOs). Executing one stage at a time underutilizes streaming multiprocessors and stalls urgent requests. Although overlapping heterogeneous stages reclaims idle GPU capacity, it introduces asymmetric interference across combinations too numerous to profile. Our characterization of VLA serving reveals that this interference decomposes into per-stage properties when multiple stages run concurrently under CUDA stream priorities. We present ROCADE, a multi-GPU serving system that calibrates each stage against a small reference pool to predict slowdowns for unseen overlaps, guiding cross-GPU dispatch and priority-aware stage scheduling. Across two datacenter GPU generations under heterogeneous multi-model fleets, ROCADE serves up to 2.62$\times$ as many robots as the strongest baseline while meeting per-variant latency SLOs.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47917v1" target="_blank" class="paper-title">RoGeTA: A Hierarchical Real-to-Sim-to-Real Agentic AI Framework for General-Purpose Robotic Tasks</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deploying general-purpose service robots in everyday environments requires solving diverse, long-horizon tasks reliably with practical amounts of demonstration data. Monolithic end-to-end policies struggle with long-horizon compounding errors, whereas purely symbolic pipelines lack perceptual and execution adaptability. We present RoGeTA(Robot General Task AI), a hierarchical Real-to-Sim-to-Real agentic AI framework that integrates task data acquisition, physics-based scene virtualization, and physically grounded execution. Rather than relying on a single end-to-end policy for every decision, RoGeTA combines large language and vision-language models (LLMs/VLMs) for high-level recognition, planning, and monitoring with a hybrid primitive skill library integrating conventional robotics (navigation, kinematics, motion planning) and vision-language-action, imitation, and reinforcement learning (VLA/IL/RL) policies, guarded by an agentic physical harness. Three core modules-Task Extraction, Scene Virtualization, and Task Execution-form a closed loop connecting a full-scale daily Living Lab with articulated, domain-randomized digital twins. In simulated mobile manipulation evaluations, hierarchical decomposition substantially outperforms end-to-end visuomotor policies in both reliability and execution efficiency, enabling even compact learned skills to succeed consistently. On a physical mobile bimanual manipulator in the Living Lab, the integrated system achieves over 90% success across table clearing and multi-stage long-horizon recycling and fetch-and-deliver tasks.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47872v1" target="_blank" class="paper-title">BasisMerge: Continual Merging of Vision-Language-Action Policies with Protected Singular Subspaces</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 16 pages, 4 figures, 11 tables. Project page: https://basismerge.github.io/</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Merging multi-task vision-language-action (VLA) policies adapted from a common base lets a robot acquire new skills without jointly retraining its backbone on earlier demonstrations. Under a fixed rank budget, however, each new update can displace directions that earlier policies rely on. Even when a direction is preserved, the shared backbone's response along it may already differ from the response an earlier action head was trained to use. We propose BasisMerge, a framework that uses the accumulated update as the reference for merging and each source update as the reference for execution. During merging, BasisMerge protects the dominant left and right singular subspaces of the accumulated update. For these fixed subspaces, we derive the compatible residual that minimizes Frobenius reconstruction error within the remaining rank budget. To construct each execution branch, we use the source update's right singular vectors as input directions and retain the shared response wherever its weighted reconstruction cost is lower than the cost of suppressing it. A prototype router selects the resulting branch from the initial images and instruction. Extensive evaluations on LIBERO, LIBERO-Plus, RoboTwin 2.0, and real-world multi-task manipulation demonstrate that BasisMerge integrates skills into a shared weight update while maintaining strong performance across tasks, embodiments, and environments.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.05025v3" target="_blank" class="paper-title">Triggering Generalist Reasoning via Predictive Uncertainty for Dual-System VLA</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted by NeurIPS 2026</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Dual-system Vision-Language-Action (VLA) models improve real-time robotic control by pairing a slow, reasoning-capable generalist with a fast specialist action expert. However, existing methods invoke the generalist at a fixed frequency, ignoring the fact that decision-making complexity varies throughout a rollout. This static strategy wastes computation in easy phases and can delay renewed reasoning when the scene changes unexpectedly. We propose TUD (Triggering generalist reasoning via predictive Uncertainty for Dual-system VLA), an adaptive inference framework that selectively skips unnecessary generalist calls. TUD measures the cross-step dispersion of action re-predictions at the upcoming chunk slot under the cached generalist context, as a predictive uncertainty signal. This signal captures how much the future action plan shifts as new observations arrive and is computed from forwards the architecture already runs, requiring neither manual phase labels nor an auxiliary uncertainty model. On VLA-Arena, it achieves a higher success rate at matched call budgets than alternative uncertainty baselines while maintaining low wall-clock overhead, and more consistently separates successful from failed rollouts. Also, TUD finds a more favorable cost-success trade-off than non-adaptive baselines, tracing an entire operating curve as a single threshold is varied, and substantially reduces VLM calls at matched success rate. The same trade-off appears in our real-robot experiments, where TUD cuts generalist calls by 75% relative to the strongest fixed-interval baseline while achieving an even higher success rate. Our results suggest that predictive uncertainty provides a practical criterion for adaptive reasoning in efficient VLA control.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47722v1" target="_blank" class="paper-title">Why does $π_0$ forget to speak? Model stitching locates different captioning failures in $π_0$ and $π_{0.5}$</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at The Fourth Workshop on Unifying Representations in Neural Models (UniReps 2026)</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Fine-tuning a vision-language model (VLM) into a vision-language-action model (VLA) for robot control often costs the model its language output. Three descendants of PaliGemma show this: $π_0$ and $π_0$-FAST write no COCO captions, and yet $π_{0.5}$ captions when asked a plain question - which naturally begs the question: where in the network is the loss? We use functional diffing with the parent as a fixed reader to swap each descendant's output layers into PaliGemma, feed its intermediate hidden states into PaliGemma's upper layers through linear maps, and probe those states for image content, with the key tests pre-registered on COCO sets. We find that the losses sit in different places. Whilst $π_0$'s output layers still caption from PaliGemma's hidden states, its image tokens carry less linearly decodable object content, so its loss lies upstream of the readout. In contrast, PaliGemma captions from $π_{0.5}$'s mid-network state after a single rescaling, but $π_{0.5}$'s output head no longer reads PaliGemma's states, so its loss lies at the head and the prompt. We also find that sparse crosscoder feature counts could not make this distinction our loss attribution strategy is independent of training choice.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47505v1" target="_blank" class="paper-title">Robustness Margins for Local Visual Perturbations in Vision-Language-Action Policies with Flow Matching</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at ICLR 2027. 28 pages, 12 figures, 10 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Vision-language-action (VLA) policies often remain effective under visual disturbances such as changes in lighting, but it is not well understood why their behavior is insensitive to some perturbations and highly sensitive to others. As a first step toward understanding this robustness, we study a more local question: given a fixed observation and a perturbation to its visual conditioning, how much can the distribution of executed action chunks change? We formulate this question probabilistically and derive a local bound on the shift of the action distribution under small perturbations. The bound depends on the magnitude and direction of the input perturbation together with the sensitivity of the policy's flow to its conditioning variable, characterized through the Jacobian. This provides a way to relate perturbations in observation space to changes in the distribution of sampled actions without making assumptions about downstream task success. We empirically study this relationship in LIBERO using several classes of visual perturbations and compare the predicted sensitivity with the observed shifts in action distributions. Our results provide an initial framework for analyzing VLA robustness through the geometry of how conditioning perturbations propagate through the generative action policy.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47436v1" target="_blank" class="paper-title">Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 28 pages, 6 figures, 23 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>When a world model depicts successful task completion, will the recorded actions succeed if replayed from the same initial state? We evaluate 4,500 action sequences selected by a vision-language-action policy under visual feedback from WoVR. We replay each sequence in LIBERO and independently evaluate the same policy with simulator feedback. Among sequences classified as successful by a visual reward model, 27.0% failed on replay (95% scene bootstrap CI, 25.2%-28.8%). From the starting states of these failed replays, the policy succeeded in 71.3% of trials when allowed to respond to simulator observations. We also observed replay failures among visually accepted OpenSora rollouts. Human observers often predicted success for sequences that failed, even when they could subsequently identify discrepancies in paired videos. We therefore tested whether prior executions of the same task provide additional evidence before replay. On LIBERO-Goal, task-specific logistic regression and nearest-neighbor voting with 60 historical trials per task detected more failures at held-out initial states, at the cost of rejecting some successful sequences. Evidence of improvement was weaker on LIBERO-Spatial. These findings distinguish the reliability of a recorded action sequence from the ability of a policy to complete a task under feedback.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47340v1" target="_blank" class="paper-title">What Clean Demonstrations Cannot Teach: Identifiability, Variance, and Contact Stability in Source-Only Bimanual Manipulation</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 33 pages (8-page main text, 4-page impact statement and references, 21-page appendix), 7 figures, 22 tables, 2 algorithms. Preprint</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Vision-language-action (VLA) flow policies trained solely on clean white-table demonstrations degrade sharply under unseen textures, coupled lighting, 3D clutter, and shifted support heights. Adapting a chunked flow policy from clean data alone leaves four failure modes unresolved: constant source height and white tabletops yield zero height-sensitivity gradient or local stereo disparity information; regressing altered views onto uncoupled action targets collapses conditional action variance; independent Gaussian draws across overlapping chunks create seam discrepancies while standardized 6D rotation coordinates penalize redundant Gram-Schmidt directions; and persistent tracking bias contributes quadratically to pre-contact error covariance. We present HY-VLA-Geo, a source-only bimanual flow and control framework that keeps the VLM architecture unchanged. HY-VLA-Geo combines training-only metric 3D losses with minimum-perturbation stereo support-height transport, 10-step Euler trajectory distillation across tabletop appearance and verified 3D clutter, shared-noise cross-chunk alignment, and event-triggered pre-contact horizon switching. On the 50-task RoboTwin 2.0 Clean2Random benchmark (2,500 shared target states, no target-domain demonstrations), HY-VLA-Geo raises success from 66.40% for our aligned baseline (60.40% unaligned) to 79.08% (+12.68 pp, cluster 95% CI [+9.44, +16.24] pp, improving 42/50 tasks). Evaluated with a physical $\mathrm{SE}(3)$ tool-sphere pose metric and shared-state pre-contact replays, the sampled trajectory draw accounts for 43.1% of outcome variance across all 300 states and 73.6% on history-matched forks.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
                         <a href="https://arxiv.org/abs/2612.46896v1" target="_blank" class="paper-title">When and How to Apply Visual Instructions for Vision-Language-Action Models</a>
                         <span class="paper-date">2026-12-29</span>
                     </div>
@@ -1070,10 +1274,7 @@
                         <span class="paper-date">2026-12-29</span>
                     </div>
                     
-                                        <details class="ai-summary" data-lazy="1" data-md="好的，作为一名人工智能研究与学术论文分析专家，我将严格按照您的要求，对这篇论文进行详细的中文解读。&#10;&#10;---&#10;&#10;## 0. 概览（Concise Summary）&#10;&#10;- **主题（Topic）**：具身智能中的机器人操作，具体研究**具身思维链（Embodied Chain-of-Thought, ECoT）** 在视觉-语言-动作（VLA）模型中的应用与扩展。&#10;- **问题（Problem）**：当前VLA模型在复杂、分布外场景下表现不佳，需要“先推理后行动”的策略。然而，ECoT的有效形式、与策略的集成方式以及其可扩展性尚未被系统性地理解。具体挑战包括：1）哪种形式的ECoT对动作生成最有效？2）推理应如何与策略交互（作为前缀、潜在变量还是训练信号）？3）ECoT能否有效扩展？&#10;- **方法（Method）**：提出了**ERVLA**（Embodied Reasoning Vision-Language-Action）模型。该模型构建了迄今为止最大的ECoT数据集（包含97.8万条轨迹），并采用一种**CoT-dropout**训练策略。在训练时，模型学习生成丰富的推理轨迹；在推理时，模型可以直接预测动作而无需生成CoT，从而避免了自回归推理的误差累积和延迟问题。&#10;- **创新（Innovation）**：&#10;    1.  **大规模ECoT数据集**：构建了规模空前的结构化ECoT语料库，为系统性研究提供了基础。&#10;    2.  **CoT-dropout训练策略**：将ECoT作为训练信号而非推理时的强制前缀，解决了显式CoT在自回归解码中的脆弱性和扩展性问题。&#10;    3.  **知识截断（Knowledge Truncation）**：在动作生成模块（DiT）中，仅让其关注VLM的语义前缀部分的KV缓存，防止其利用控制查询令牌的捷径，从而获得更干净的语义记忆。&#10;    4.  **系统性分析**：通过大量实验，揭示了有效ECoT的关键在于将高层语义理解与具体的语言动作指导（如末端执行器运动、图像空间轨迹）相结合，并指出了“CoT污染”这一关键失败模式。&#10;- **意义（Significance）**：这项工作重新定义了ECoT在机器人操作中的作用，即从“输出格式”转变为“语义推理与动作学习之间的接口”。它证明了ECoT作为可扩展的预训练信号的价值，并提出了一个有效的集成框架（ERVLA），在多个仿真和真实机器人基准测试中取得了最先进的结果，为未来推理感知的机器人学习奠定了基础。&#10;- **一句话总结**：本文通过构建大规模ECoT数据集和提出CoT-dropout训练策略，论证了ECoT作为训练信号而非推理前缀的有效性，并提出了ERVLA模型，实现了在复杂场景下鲁棒且可扩展的机器人操作。&#10;&#10;## 1. 研究动机（Motivation）&#10;&#10;当前，视觉-语言-动作（VLA）模型通过将大规模预训练的视觉-语言模型（VLM）的先验知识迁移到机器人控制中，展现出了巨大潜力。然而，增强的感知能力和更广泛的语义覆盖并不能保证更好的动作生成。在需要执行前进行深思熟虑的复杂、分布外场景中，VLA模型常常表现不佳。&#10;&#10;为了解决这个瓶颈，研究者提出了“先推理后行动”（reason-before-act）的策略，即具身思维链（ECoT）。尽管已有一些初步工作，但该领域仍存在三个关键且未被解答的问题：&#10;&#10;1.  **ECoT的有效形式是什么？** 现有的ECoT方法涵盖了场景理解、子任务分解、空间定位、末端执行器轨迹预测等多种形式。但这些选择与特定的架构和训练目标紧密耦合，使得难以辨别究竟是什么真正改善了控制性能。因此，领域内缺乏对“哪种形式的具身推理真正有助于有效动作生成”的原则性理解。&#10;2.  **推理应如何与策略交互？** 早期的ECoT方法将推理建模为动作生成的前缀，这虽然简单但缓慢且脆弱。长推理轨迹增加了延迟，且动作生成严重依赖于前面的推理，导致推理时误差累积。最近的工作尝试将推理解耦为潜在变量或训练信号，但哪种方式更优仍是一个核心问题。&#10;3.  **ECoT能否有效扩展？** 随着VLA预训练数据的增加，ECoT数据的扩展行为尚不明确。由于ECoT标注成本高昂，公开的推理增强型机器人数据集非常稀缺。因此，需要一个大规模的ECoT数据集和系统的扩展性研究，以确定扩展推理监督是否能带来更强的动作生成能力。&#10;&#10;本文正是为了解决这三个核心问题，旨在系统地重新审视ECoT在机器人控制中的作用，并探索其有效形式、集成方式及扩展潜力。&#10;&#10;## 2. 创新点（Innovation）&#10;&#10;本文的关键创新点可以概括为以下四个方面：&#10;&#10;1.  **构建了最大规模的具身思维链（ECoT）数据集**：通过一个自动标注流程，将ECoT分解为任务理解、空间定位、子目标规划和动作导向的运动描述等结构化类别，并基于多个公开VLA数据集（Bridge, Fractal, Droid等）构建了包含978,743条轨迹、2.26亿样本和2592.5小时数据的语料库。这为系统性研究ECoT提供了前所未有的数据基础。&#10;2.  **提出了CoT-dropout训练策略**：这是本文最核心的创新。与将CoT作为推理时强制生成的前缀不同，ERVLA在训练时以一定概率随机丢弃CoT监督。这使得模型在训练时可以利用丰富的推理轨迹来塑造内部表征，但在推理时可以直接预测动作，无需生成CoT。这种方法有效避免了自回归推理的误差累积和延迟问题，并缓解了自动标注数据中存在的“CoT污染”问题，使得ECoT能够可靠地扩展。&#10;3.  **设计了ERVLA模型架构**：该架构创新性地集成了多个组件：&#10;    - **辅助动作查询（Auxiliary Action Queries）**：在VLM中引入可学习的动作查询令牌，并通过辅助回归损失，引导VLM主干网络不仅生成文本推理，还能理解与动作相关的语义，对齐高层推理与低层动作生成。&#10;    - **知识截断（Knowledge Truncation）**：在扩散Transformer（DiT）动作生成模块中，仅让其关注VLM输出的语义前缀部分的KV缓存，而屏蔽掉控制查询令牌（如状态、动作查询）的KV缓存。这防止了DiT利用合成查询的捷径，迫使其学习更鲁棒的、基于语义的动作生成。&#10;4.  **揭示了关键发现与失败模式**：通过大规模实验，本文首次系统性地揭示了：&#10;    - **有效ECoT的关键**：必须将高层语义理解与具体的语言动作指导（如末端执行器运动、图像空间轨迹）相结合，仅靠高层推理收益甚微。&#10;    - **CoT污染（CoT Contamination）**：大规模自动标注的ECoT数据中存在噪声标签，尤其是抖动严重的坐标信息（如不稳定的边界框、漂移的末端执行器坐标），会对语义相似的观测施加不一致的监督，阻碍模型适应具身控制。CoT-dropout可以有效缓解此问题。&#10;&#10;## 3. 主要内容（Main Content）【重点】&#10;&#10;### 3.1 设计架构与方法&#10;&#10;ERVLA的整体架构如图3所示，主要由两个模块组成：&#10;&#10;1.  **视觉-语言推理模块（VLM）**：基于Qwen3-VL-4B模型。它接收多视角图像、文本指令、可选的CoT、机器人状态、动作查询令牌和分数查询令牌。其输出包括隐藏状态和每层的键值（KV）缓存。该模块在训练时通过下一个令牌预测任务学习生成ECoT，并通过辅助动作查询损失学习与动作相关的表征。&#10;2.  **扩散动作模块（DiT）**：一个基于扩散Transformer（DiT）的动作生成器，通过流匹配（Flow Matching）生成连续的机器人动作。DiT的输入包括噪声动作、机器人状态和一个汇聚令牌。其关键创新在于**知识截断**：DiT在生成动作时，其交叉注意力机制只关注VLM输出的**语义前缀部分**的KV缓存，而不包括后续的控制查询令牌（如状态、动作查询）的KV缓存。这迫使DiT从纯粹的语义推理中学习生成动作，而不是寻找捷径。&#10;&#10;### 3.2 关键算法与数学推导&#10;&#10;1.  **VLM前向传播**：&#10;    给定图像 $I$，指令 $x$，可选CoT $c$，状态 $s$，动作查询令牌 $\{a_i\}$ 和分数查询令牌 $a_{score}$，VLM输出隐藏状态和KV缓存：&#10;    $$H_{vlm}, \{(K^{vlm}_\ell, V^{vlm}_\ell)\}^L_{\ell=1} = f_{vlm}(I, x, c, s, \{a_i\}, a_{score})$$&#10;&#10;2.  **Choice Policy分支**：&#10;    模型预测 $N$ 个候选动作块及其分数：&#10;    $$\hat{a}^{(n)}_t = g_{act}(H_a)_{t,n}, \quad t=1,...,T, n=1,...,N$$&#10;    $$\hat{r} = g_{score}(H_s)$$&#10;    其中 $H_a$ 和 $H_s$ 分别是动作查询和分数查询位置的隐藏状态。最终动作由DiT生成，而非下一个令牌预测。&#10;&#10;3.  **DiT动作生成与知识截断**：&#10;    DiT生成动作的过程如下：&#10;    $$\hat{A}^{(n)} = [\hat{a}^{(n)}_1, ..., \hat{a}^{(n)}_T] \in \mathbb{R}^{T \times D}$$&#10;    $$\hat{v}_\theta = f_{dit}(z_\tau, \tau, s | \{(K^{vlm}_\ell, V^{vlm}_\ell)\})$$&#10;    其中 $z_\tau$ 是噪声动作，$\tau$ 是扩散时间步。**知识截断**操作如下：&#10;    $$Attn(Q, [K^{KT}_\ell; K^{dit}_\ell], [V^{KT}_\ell; V^{dit}_\ell]), \quad \{(K^{KT}_\ell, V^{KT}_\ell)\} = SlicePrefix(\{(K^{vlm}_\ell, V^{vlm}_\ell)\}, m_{cond})$$&#10;    这里 $m_{cond}$ 是一个掩码，用于排除状态和动作查询令牌，使得DiT只关注语义前缀的KV缓存。&#10;&#10;4.  **训练损失函数**：&#10;    总损失函数为：&#10;    $$L = \lambda_{vlm} L_{vlm} + \lambda_{flow} L_{flow} + \lambda_{choice} L_{choice} + \lambda_{score} L_{score}$$&#10;    - $L_{vlm}$：CoT的交叉熵损失。&#10;    - $L_{flow}$：连续动作的整流流损失。&#10;    - $L_{choice}$：选择策略损失，监督最佳候选动作块：&#10;      $$L_{choice} = \frac{1}{B} \sum_{b=1}^B \min_n d^{(n)}_b, \quad d^{(n)}_b = \frac{1}{T_b D} ||\hat{A}^{(n)}_b - A^*_b||_1$$&#10;    - $L_{score}$：分数预测损失，监督预测的候选误差：&#10;      $$L_{score} = \frac{1}{B} \sum_{b=1}^B ||\hat{r}_b - sg([d^{(1)}_b, ..., d^{(N)}_b])||^2_2$$&#10;&#10;### 3.3 模型、训练与数据集&#10;&#10;- **模型**：ERVLA使用Qwen3-VL-4B作为VLM骨干，DiT作为动作头。VLM与DiT通过知识截断的KV缓存进行交互，并且整个系统是端到端可训练的（与知识绝缘的VLA训练不同）。&#10;- **训练**：&#10;    - **CoT-dropout**：训练时，每个样本以概率 $p_{cot}$ 被转换为带 `/cot` 或不带 `/no_cot` 的格式。这使得显式CoT成为一个可选的训练条件，而非强制的推理轨迹。&#10;    - **端到端训练**：流匹配损失可以从DiT反向传播到VLM骨干，使整个推理-动作系统完全端到端可训练。&#10;- **数据集**：&#10;    - **ECoT语料库**：基于Bridge、Fractal、Droid、MolmoAct和AgiBot等公开数据集构建，包含978,743条轨迹，226.3M样本，2592.5小时数据。数据格式如图2所示，包含任务理解、规划、空间定位和动作级描述等结构化字段。&#10;    - **评估基准**：LIBERO、LIBERO-Plus（更强的零样本泛化测试）、VLABench（更难的分布外测试）。&#10;&#10;### 3.4 实验设置与结果&#10;&#10;实验围绕三个核心问题展开：&#10;1.  **哪种ECoT信号对策略学习最有用？**&#10;2.  **ECoT能否作为有效的迁移接口，将更强的VLM转化为更强的VLA？**&#10;3.  **ECoT能否作为可扩展的预训练信号？**&#10;&#10;**关键实验结果**：&#10;&#10;- **ECoT信号有效性（表1）**：&#10;    - 仅使用高层推理（Goal, Planning等）收益甚微甚至下降。&#10;    - 与动作相关的信号（Movement, Point trajectory）能带来显著提升。&#10;    - 高层推理与具体动作指导结合效果最好（如Movement+Reasoning）。&#10;    - 预训练时，不稳定的坐标信号（Gripper, Bounding box）会因“CoT污染”而损害性能，而CoT-dropout可以有效缓解。&#10;&#10;- **ECoT扩展性（表2）**：&#10;    - 在自回归动作建模框架下，简单地增加ECoT预训练数据量并不能可靠地提升性能，甚至会导致性能下降。这表明显式CoT作为动作前缀的扩展性很差。&#10;&#10;- **VLM到VLA的迁移（图5左）**：&#10;    - 使用ECoT后，更强的VLM骨干（如Qwen3-VL系列）能更一致地转化为更强的VLA策略，表明ECoT是一个有效的迁移接口。&#10;&#10;- **ERVLA性能（表3、表4）**：&#10;    - 在LIBERO-Plus上，ERVLA以86.9%的平均成功率超越了所有基线，包括π0.5（85.5%）。&#10;    - 在VLABench上，ERVLA在平均成功率（53.2%）、进度分数（65.9%）和意图分数（70.4%）上均达到最优。&#10;    - 消融实验（表3、4的灰色行）证明了Choice Policy和Knowledge Truncation两个组件的必要性。&#10;&#10;- **ECoT在ERVLA中的扩展性（图5右）**：&#10;    - 与自回归方法不同，ERVLA的性能随着ECoT预训练数据的增加而稳步提升，证明了其设计的可扩展性。&#10;&#10;- **真实机器人实验（图6）**：&#10;    - 在需要处理语义歧义和长时域任务的真实场景中，ERVLA显著优于其他基线，尤其是在语义和长时域任务层级上。&#10;&#10;### 3.5 技术细节&#10;&#10;- **VLM骨干**：Qwen3-VL-4B，一个4B参数的多模态大模型。&#10;- **动作表示**：使用DiT和流匹配生成连续动作，避免了离散化误差。&#10;- **Choice Policy**：借鉴了Choice Policy的思想，让模型预测多个候选动作块并选择最佳的一个，增强了动作生成的鲁棒性。&#10;- **知识截断**：这是一个关键的工程创新，通过掩码操作，确保DiT只从VLM的语义推理部分获取信息，防止其利用控制查询令牌中的“捷径”信息，从而学习到更泛化的动作策略。&#10;- **CoT-dropout**：在训练时随机丢弃CoT，使得模型不依赖于CoT进行推理，从而在测试时可以完全跳过CoT生成，实现快速、鲁棒的推理。&#10;&#10;## 4. 意义与影响（Significance and Impact）&#10;&#10;- **解决了什么问题**：&#10;    - 系统性地回答了“哪种形式的ECoT有效”、“推理如何与策略交互”以及“ECoT能否扩展”这三个核心问题。&#10;    - 提出了一个有效且可扩展的ECoT集成框架（ERVLA），解决了显式CoT在自回归解码中的脆弱性和扩展性问题。&#10;    - 揭示了“CoT污染”这一关键失败模式，并提出了CoT-dropout作为有效的缓解策略。&#10;&#10;- **贡献**：&#10;    - **理论贡献**：重新定义了ECoT的角色，即从“输出格式”转变为“语义推理与动作学习之间的训练接口”。论证了ECoT的价值在于塑造表征空间，而非作为推理时的文字装饰。&#10;    - **实践贡献**：发布了迄今为止最大的ECoT数据集、模型检查点和代码，为社区提供了宝贵的研究资源。提出的ERVLA模型在多个基准上取得了SOTA结果，证明了其方法的有效性。&#10;&#10;- **对未来研究/应用的影响**：&#10;    - 为未来推理感知的机器人学习提供了新的范式，即利用ECoT作为强大的预训练信号，但在推理时采用更高效、更鲁棒的方式。&#10;    - 启发未来工作探索更可靠的接地监督、自适应测试时推理、更强的真实世界泛化能力，以及将推理视为从感知到动作的可学习桥梁的架构设计。&#10;&#10;- **局限与开放问题**：&#10;    - 论文本身未明确提及局限，但基于其内容可以推断：1）ECoT数据的自动标注质量仍有提升空间，尤其是坐标类信号。2）模型在极端分布外场景下的泛化能力仍需进一步验证。3）CoT-dropout策略中丢弃概率 $p_{cot}$ 的选择可能是一个需要调优的超参数。&#10;&#10;## 5. 澄清与简化（Clarifications and Simplifications）&#10;&#10;- **什么是“具身思维链（ECoT）”？**&#10;    - **通俗解释**：就像人类在完成一项复杂任务（比如“把桌上的苹果放到冰箱里”）时，会在心里默默计划：“先看到苹果，然后走过去，伸手抓住它，再走到冰箱前，打开门，放进去，关上门。” ECoT就是让机器人也学会在采取行动之前，先生成一段类似的、用自然语言描述的思考过程。这个思考过程可以包括理解任务、识别物体、规划步骤和描述动作。&#10;&#10;- **什么是“CoT-dropout”？为什么它很重要？**&#10;    - **通俗解释**：想象你在教一个学生做数学题。一种方法是让他每一步都写出解题过程（显式CoT），但这很慢，而且一旦某一步写错了">
-                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
-                        <div class="ai-content markdown-body"></div>
-                    </details>
+                    
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Embodied chain-of-thought (CoT) aims to bridge linguistic reasoning with robotic control, yet its effective form and integration remain underexplored. In this paper, we revisit embodied CoT for robotic control at an unprecedented scale. We curate the largest embodied CoT corpus to date, comprising 978,743 trajectories, 226.3M samples, and 2592.5 hours of data. Through extensive experiments, we show that effective CoT must ground high-level semantic understaning in concrete linguistic action guidance -- such as end-effector movement and image-space trajectories -- whereas high-level reasoning alone yields marginal gains. More importantly, we identify that explicit CoT does not scale reliably as an autoregressive action prefix, suffering from compounding errors during inference. To address these challenges, we propose ERVLA, a vision-language-action (VLA) model that effectively leverages linguistic reasoning in generalizable robot manipulation. ERVLA is trained using a CoT-dropout strategy, allowing the model to leverage rich reasoning traces during training while predicting actions directly without CoT during inference to bypass autoregressive instability. This approach enables reliable scaling with increasing pre-training data. ERVLA achieves state-of-the-art results on LIBERO-Plus with an 86.9\% success rate and reaches 53.2\% on VLABench, showcasing superior performance in out-of-distribution settings. Furthermore, ERVLA outperforms competitive state-of-the-art baselines in real-robot experiments, especially in handling semantic ambiguity and long-horizon tasks. Code, data, and model checkpoints are available on the project website: https://taoshuaiz.github.io/ERVLA/.</p>
@@ -1133,10 +1334,7 @@
                         <span class="paper-date">2026-12-29</span>
                     </div>
                     
-                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：现有视觉-语言-动作（VLA）模型基于马尔可夫假设，仅依赖当前观测预测动作，难以处理需要长期依赖的机器人操作任务。&#10;&#10;🛠 **方法**：提出LaMem-VLA框架，通过四个组件（策展人、搜寻者、压缩器、编织者）将历史经验重构为短期和长期潜在记忆令牌，并与当前观测和指令在连续潜在空间中融合，使记忆直接参与VLA推理。&#10;&#10;✨ **主要贡献**：首次将历史经验以潜在记忆形式无缝嵌入VLA推理过程，在SimplerEnv和LIBERO基准上验证了该方法在长时域任务中的优越性。">
-                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
-                        <div class="ai-content markdown-body"></div>
-                    </details>
+                    
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Mainstream Vision-Language-Action (VLA) models predict actions primarily from the current observation under a Markovian assumption, thus struggling with long-horizon, temporally dependent tasks. Existing memory-augmented VLAs either expand the observation window or retrieve history from the memory bank as auxiliary policy-side context. However, they leave memory outside the native latent embedding space of VLA reasoning, preventing historical experience from being fluidly interleaved with multimodal reasoning and action formation. To this end, we introduce LaMem-VLA, a latent-memory-native framework that reconstructs historical experience into latent memory tokens and directly interweaves them with VLA reasoning. At its core, LaMem-VLA introduces four coordinated components: (i) a curator that organizes historical experience into two complementary short-term and long-term memory vaults; (ii) a seeker that queries both vaults using the multimodal cognition to retrieve context-relevant evidence; (iii) a condenser that reconstructs the retrieved evidence into compact short-term and long-term latent memory tokens; and (iv) a weaver that injects these memory tokens with the current observation and instruction into one continuous embedding sequence. By representing, retrieving, and consuming historical experience entirely in the same continuous latent space, LaMem-VLA enables memory to directly participate in VLA reasoning and guide action generation under a bounded context. Extensive experiments on SimplerEnv and LIBERO demonstrate the superiority of our LaMem-VLA.</p>
@@ -1368,18 +1566,6 @@
                                         <details class="paper-abstract">
                         <summary>Show abstract</summary>
                         <p>Large Vision-Language Action (VLA) models have shown significant potential for embodied AI. However, their predominant training via supervised fine-tuning (SFT) limits generalization due to susceptibility to compounding errors under distribution shifts. Reinforcement learning (RL) offers a path to overcome these limitations by optimizing for task objectives via trial-and-error, yet a systematic understanding of its specific generalization benefits for VLAs compared to SFT is lacking. To address this, our study introduces a comprehensive benchmark for evaluating VLA generalization and systematically investigates the impact of RL fine-tuning across diverse visual, semantic, and execution dimensions. Our extensive experiments reveal that RL fine-tuning, particularly with PPO, significantly enhances generalization in semantic understanding and execution robustness over SFT, while maintaining comparable visual robustness. We identify PPO as a more effective RL algorithm for VLAs than LLM-derived methods like DPO and GRPO. We also develop a simple recipe for efficient PPO training on VLAs, and demonstrate its practical utility for improving VLA generalization. The project page is at https://rlvla.github.io</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.45130v1" target="_blank" class="paper-title">S$^2$Ctrl: Speculative Steering for Non-Blocking VLA Control</a>
-                        <span class="paper-date">2026-12-28</span>
-                    </div>
-                                        <span class="paper-comment">📝 18 pages, 7 figures. Project page: https://chujie-wang.github.io/S2Ctrl/</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>General-purpose vision-language models (VLMs) offer strong semantic understanding and reasoning, yet their high inference latency and potential for harmful interventions limit their deployment in real-time robot control. We introduce S$^2$Ctrl, a speculative steering framework for non-blocking vision-language-action (VLA) control. While the VLA continuously executes actions, S$^2$Ctrl employs an independent VLM for asynchronous lookahead reasoning and a lightweight Cross-Temporal Semantic Alignment (CTSA) module to selectively apply external steering signals based on the current execution state. With both foundation models frozen, S$^2$Ctrl trains only 1.71M parameters, enabling concurrent reasoning and execution without blocking the control loop. Across 10,000 paired episodes on LIBERO and LIBERO-Pro, S$^2$Ctrl improves the average success rate of $π_{0.5}$ by 3.31 percentage points across four generalization perturbations -- including an average gain of 7.15 percentage points under position and task perturbations -- while maintaining comparable in-distribution performance. Ablation studies further show that CTSA reduces harmful interventions by 90.4%. Moreover, S$^2$Ctrl transfers across VLMs and VLA implementations without retraining, offering a lightweight, non-blocking, and transferable paradigm for coordinating independently pretrained VLMs and VLAs.</p>
                     </details>
                 </div>
                 <div class="paper-card">
@@ -1802,205 +1988,13 @@
                         <p>Continued adaptation of task-adapted vision-language-action (VLA) policies aims to improve performance under limited training budgets. Temporal resampling reallocates training effort across trajectory moments, but uncorrected non-uniform sampling also shifts the baseline continuation objective, with uncertain effects on adaptation. We introduce Residual-Guided Temporal Resampling (ReTime), which uses Flow-Matching residuals from a frozen starting policy to prioritize high-error moments while applying importance correction to preserve the baseline continuation objective and its expected raw gradient. Across six simulation and real-world settings with Florence and Qwen backbones, ReTime achieves the highest average performance among the evaluated methods. On SimplerEnv with the Florence backbone, 500 additional updates improve success by 24.91 percentage points over the starting policy and 12.76 points over the strongest continuation baseline. In a separate ablation, adding importance correction under the same temporal proposal increases strict success by 4.69 percentage points. During extended training on the phone packing task with Florence, ReTime continues to improve after Uniform begins to decline. At epoch 60, ReTime reaches 86.7% task progress, 30.0 percentage points above Uniform. These findings highlight the complementary benefits of targeted temporal allocation and importance correction for efficient continued VLA adaptation.</p>
                     </details>
                 </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2610.14704v3" target="_blank" class="paper-title">PRISM: Precision Forcing for Generalist Vision-Language-Action Policies</a>
-                        <span class="paper-date">2026-12-26</span>
-                    </div>
-                                        <span class="paper-comment">📝 Accepted to the International Conference on Learning Representations (ICLR 2027)</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Coupling a pretrained vision-language model (VLM) with a diffusion or flow-matching action expert has become the mainstream vision-language-action (VLA) paradigm for embodied policies, yet they remain unreliable once a task demands precise manipulation, e.g., submillimeter cable insertion. We attribute this weakness to a training objective that averages flow-matching errors across contexts and flow times, allocating little supervision to the few decisive moments determining task success. Along the generative path, inference integrates a locally supervised velocity field, so equally penalized errors at different flow times can affect the executed action unequally. Consequently, precision-task performance deteriorates as physical tolerance tightens by orders of magnitude. We call this supervision imbalance across contexts and flow times Flow-Time Starvation. The remedy is to jointly align supervision allocation and representation learning with context-dependent precision demand, enabling the policy to recognize when greater precision is needed. We instantiate this precision-forcing strategy as Precision-aware Reweighting and Internalization for Skilled Manipulation (PRISM), which scores precision demand offline, strengthens flow supervision where errors are consequential and action signals are visible, and internalizes that demand in the VLM condition representation. Simulation and real-robot experiments show that PRISM preserves or improves general-task performance while raising mean end-to-end success from 38.3% to 86.7% across drive connector insertion, bimanual connector mating, and screw tightening, substantially extending the precision boundary of existing embodied policies without new sensors or observation modalities.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.42774v1" target="_blank" class="paper-title">POINSOT: A Five-Point View of Simulation-Only Training for Humanoid Loco-Manipulation</a>
-                        <span class="paper-date">2026-12-26</span>
-                    </div>
-                                        <span class="paper-comment">📝 9 pages, 6 figures, 4 tables. Project page: https://xiaodao-chen.github.io/poinsot/</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Climbing stairs to retrieve an object requires a humanoid to coordinate foot placement with a precise reach. Such demonstrations are difficult to collect through whole-body teleoperation, particularly when the terrain or object placement changes. We present POINSOT, a Five-POINt Simulation-Only Training framework for fine-tuning humanoid vision-language-action (VLA) models entirely in simulation. A five-point target specifies the position and heading of the pelvis, the pose of each palm, and the position of each ankle. We use this representation both to generate demonstrations and to command the robot. We train a whole-body tracker on flat ground and stairs using a terrain-conditioned world model and a multiscale tracking reward. The tracker achieves centimeter-level hand accuracy on flat ground and traverses stairs without direct terrain observations. To generate demonstrations, we freeze the tracker and execute each programmatically generated motion at multiple object placements. A closed-form feedback law adjusts the palm targets during execution. We pair rendered onboard views of successful rollouts with the corrected targets to fine-tune $π_{0.5}$. In a controlled comparison on simulated stair trajectories, a VLA predicting five-point targets succeeds in 98.9% of episodes, compared with 40.9% for a VLA predicting tracker latents. The five-point interface lets the tracker update position errors between VLA predictions. On a Unitree G1, a single VLA fine-tuned in simulation climbs stairs and grasps an object at the top, picks up objects from the floor, and presses a button to open a door. We will release the code.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2508.19257v4" target="_blank" class="paper-title">TTF-VLA: Temporal Token Fusion via Pixel-Attention Integration for Vision-Language-Action Models</a>
-                        <span class="paper-date">2026-12-26</span>
-                    </div>
-                                        <span class="paper-comment">📝 Accepted to AAAI 2026. Minor typo fixes; all conclusions remain unchanged</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Vision-Language-Action (VLA) models process visual inputs independently at each timestep, discarding valuable temporal information inherent in robotic manipulation tasks. This frame-by-frame processing makes models vulnerable to visual noise while ignoring the substantial coherence between consecutive frames in manipulation sequences. We propose Temporal Token Fusion (TTF), a training-free approach that intelligently integrates historical and current visual representations to enhance VLA inference quality. Our method employs dual-dimension detection combining efficient grayscale pixel difference analysis with attention-based semantic relevance assessment, enabling selective temporal token fusion through hard fusion strategies and keyframe anchoring to prevent error accumulation. Comprehensive experiments across LIBERO, SimplerEnv, and real robot tasks demonstrate consistent improvements: 4.0 percentage points average on LIBERO (72.4% vs 68.4% baseline), cross-environment validation on SimplerEnv (4.8% relative improvement), and 8.7% relative improvement on real robot tasks. Our approach proves model-agnostic, working across OpenVLA and VLA-Cache architectures. Notably, TTF reveals that selective Query matrix reuse in attention mechanisms enhances rather than compromises performance, suggesting promising directions for direct KQV matrix reuse strategies that achieve computational acceleration while improving task success rates.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.03080v2" target="_blank" class="paper-title">SafeRoute-MoE: Safety-Criticality-Aware Deterministic Routing for Real-Time Driving Vision-Language-Action Models</a>
-                        <span class="paper-date">2026-12-26</span>
-                    </div>
-                                        <span class="paper-comment">📝 23 pages, 7 figures</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Driving vision-language-action (VLA) models increasingly adopt Mixture-of-Experts (MoE) routing to balance representation capacity and computational cost across diverse driving maneuvers. However, real-world driving safety depends on rare sudden hazards near physical braking deadlines, where routine cruising logs dominate router training. Empirical diagnosis on the sudden-hazard benchmark shows that semantic MoE routers misroute 77.6% to 85.3% of sudden hazards to non-emergency experts across compute tiers. Even spatially attentive semantic routers misroute 50.2% to 60.1% of hazards. On Tier M, misrouted hazards suffer more than double the collision rate of correctly routed hazards (26.00% vs. 11.79%). This paper introduces a dual-channel deterministic routing head for real-time driving VLAs across multiple compute budgets. The method decouples a multi-query spatial-attention criticality gate from semantic skill routing and deterministically overrides the skill router to activate an isolated safety expert. Post-hoc validation temperature scaling further calibrates criticality probabilities in float64 precision across shallow and deep backbone exits. We evaluate the method over nine real-time settings (Tiers S through L) across Qwen-Drive, AutoVLA, and Impromptu-VLA. It ranks first in Col@2%FB on seven real-time settings and ranks first in hazard-versus-control AUC on 9 of 12 total tier settings. It lowers collision rates by up to 8.82 percentage points on Impromptu-VLA Tier L and 7.55 percentage points on AutoVLA Tier M. Out of 72 pairwise comparisons on Col@2%FB, 48 achieve Holm-corrected significance (p < 0.05). The routing head adds 1.44 to 1.51 ms latency on routine frames and 0.66 ms on emergency overrides. It also preserves normal-driving trajectory accuracy and generalizes under physical occlusion and fog.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.42555v1" target="_blank" class="paper-title">LIBERO-Lens: Benchmarking Vision-Language-Action Models under Lens Contamination</a>
-                        <span class="paper-date">2026-12-26</span>
-                    </div>
-                                        <span class="paper-comment">📝 17 pages, 6 figures, 14 tables</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Robot cameras look through lenses and covers that collect water drops, condensation, and dust. Such contamination stays on the lens for a whole episode and can differ between the external and the wrist camera, yet robustness benchmarks for vision-language-action (VLA) models perturb whole frames or the scene. We introduce LIBERO-Lens, a benchmark that adds seeded, lens-attached contamination to LIBERO while keeping its tasks, initial states, dynamics, and official success criterion. It renders raindrops, condensation, and dust at three severities with two separately implemented renderers, plus a raindrop level matched to real photographs, on the external camera, the wrist camera, or both, persistent or building up during the episode, and logs the image quality of every frame the policy receives. Evaluating six VLAs with the full LIBERO protocol in each condition, we find that a dirty lens costs every policy most of its success, that the two policies seeing only the external camera fail almost completely, and that policies with the same clean success differ by 57 points at the mildest raindrop level. π0.5 and π0 rely on the wrist camera, π0.5 uses the external view as a backup so that its two views interact super-additively, and image quality predicts success only for the view a policy relies on. A restoration network matched to the contamination returns the frozen policies to near-clean success, but recovers nothing on a contaminant family held out of its training, does not transfer between rendered and photographed raindrops, and under the second renderer recovers raindrops only. Fine-tuning π0.5 or π0 on contaminated demonstrations recovers near-clean success with a single network, keeps part of its gain on a held-out family, and keeps most of it under the second renderer.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.42549v1" target="_blank" class="paper-title">Bringing $π_{0.5}$ to 60 Hz: Real-Time Inference for Dynamic Dexterous Manipulation</a>
-                        <span class="paper-date">2026-12-26</span>
-                    </div>
-                                        <span class="paper-comment">📝 19 pages, 11 figures, technical report</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Responding quickly to changes in tasks and objectives is a core capability of physical intelligence. It requires a model that can run inference and replan quickly, and a control system with the bandwidth to execute the fast trajectories the model plans. In this work, we bring $π_{0.5}$, the most popular open-source vision-language-action model, to a 60 Hz replanning rate on an NVIDIA RTX 5090, a readily available edge inference device. This work focuses on supervised fine-tuning (SFT) and inference optimization of a pretrained $π_{0.5}$ model. Real-time inference runs on a single consumer-grade GPU, without online training or distributed computing. The main contributions are as follows: (1) Through optimizations to the model and the inference stack, we compress the end-to-end inference latency of $π_{0.5}$ to P50 9.64 ms per call. (2) Sensors, model inference, and the controller are scheduled on a single fixed system clock, and a new inference request is issued every control period. (3) To increase the speed and bandwidth of the actuators, we develop a low-latency arm controller, used for data collection and for executing planned actions, with a P50 end-to-end tracking latency of 25.2 ms. We validate the architecture on a highly dynamic throw-and-catch task: on a humanoid dual-arm workstation equipped with WUJI Hand 2 dexterous hands (20-DoF), a policy trained with SFT alone achieves a 99.7% success rate across 23,414 throws. The same architecture raises the execution rate of $π_{0.5}$ to 60 Hz and lets the model perform highly dynamic dexterous manipulation.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.42533v1" target="_blank" class="paper-title">ThinkBackVLA: Reason What Broke, Return to the Familiar for Retraining-Free Adaptation to Compound Mid-Task Changes</a>
-                        <span class="paper-date">2026-12-26</span>
-                    </div>
-                                        <span class="paper-comment">📝 8 pages, 7 figures, 5 tables</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>A robot is reaching for the BBQ sauce when the bottle disappears and the basket is moved. A reasoning model can work out what to do: take the ketchup, use the new basket position. But can the robot then do it? We find that a correct thought is often not enough, and neither is moving the hand to the right place: a vision-language-action (VLA) policy still fails when the scene looks unfamiliar. ThinkBackVLA closes this gap without training. It splits a plan into four pieces (what, from where, how, to where), uses tracking and reasoning to find which ones broke, repairs only those, and then shows the frozen policy the scene as it already knows it, while its moves are carried back to the real places. In 111 simulated cases that change while the arm is moving, with Qwen3-VL-4B reasoning and GR00T N1.7 acting, ThinkBackVLA succeeds in 69% on average. Telling the policy the same thought in words gives 1%; moving the hand to the right place first gives 21%. The lead is 36 points when one piece of the plan breaks and 59 when two break at once. We also report that step-by-step reasoning noticed a missing object in 86 of 86 questions but named a valid replacement in only one, and that our own reasoning steps did not pass a test against a one-sentence hint. Object positions and the familiar views come from the simulator, so the results show what the principle can achieve, not yet a deployable system.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.42510v1" target="_blank" class="paper-title">Narua-0: An Agentic-Native Model for Embodied Navigation</a>
-                        <span class="paper-date">2026-12-26</span>
-                    </div>
-                                        <span class="paper-comment">📝 20 pages. Code: https://github.com/Evoverse-Lab/Narua-0</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Agentic navigation offers a clear path toward general embodied navigation. Prior systems, however, still rely either on end-to-end vision-language-action (VLA) models trained on millions of samples or on closed frontier models hosted in the cloud that prevent onboard deployment. We introduce Narua-0, the first agentic-native navigation model built inside an embodied harness. Inside this harness, Narua-0 plans, observes, and recovers from errors without remote models or dense action prediction, while remaining compact enough for onboard deployment. To collect closed-loop supervision over long routes, we propose Autonomous Rollout with Ground-Truth-Guided Recovery (ARGR), which turns failed rollouts into clean trajectories containing realistic errors and recovery steps. After post-training inside the harness, Narua-0 reaches 71.5% success on R2R-CE and 73.3% on RxR-CE from only 4.3k simulation episodes and 18 H100 GPU-hours, lifting the base model from 9.3% and 10.4%. It outperforms zero-shot closed VLM systems and matches or exceeds large VLAs using $20\times$ to $200\times$ less training compute. Trained only in simulation, the frozen model transfers zero-shot to real-world deployment and long-horizon reconstructed scenes. Compact agentic-native models can therefore generalize across scenes and embodiments with far less data.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.42242v1" target="_blank" class="paper-title">EvoPMG-Nav: Recursive Self-Improvement for Navigation over Physical Memory Graphs</a>
-                        <span class="paper-date">2026-12-25</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Deploying generalist robots across hospitals, offices, campuses, and warehouses from natural language demands vision-language-action (VLA) policies that operate without facility retraining. However, short visual context windows trap reactive VLA controllers in spatial amnesia once landmarks leave view and decision amnesia when obstacles block an approach angle. We present EvoPMG-Nav, a training-free spatial and decision memory architecture that equips frozen VLA policies with recursive self-improvement. Online, EvoPMG-Nav fuses RGB-D streams into a persistent 3D Physical Memory Graph, aligns corridor motion with Manhattan walls, and queries Attempt Memory for sub-millisecond stagnation recovery. Offline, a four-stage safety cascade evolves coordinate-free recovery rules while erasing room maps after each run. Closed-loop Isaac Sim evaluations across four 3D buildings show that EvoPMG-Nav lifts primary route arrival from 45.0% to 81.4%, more than doubles path efficiency, and generalizes to unseen routes.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.42222v1" target="_blank" class="paper-title">TrajScale-VLA: Trajectory Aligned Scale Autoregressive Action Generation for Vision-Language-Action Models</a>
-                        <span class="paper-date">2026-12-25</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Autoregressive vision-language-action models (VLAs) rely on action tokenization to represent continuous trajectories as discrete sequences for prediction. A key challenge is that fine-grained action tokens preserve control precision but lead to long autoregressive sequences, while hierarchical tokenization can shorten decoding but does not inherently determine how trajectory information should be organized across scales. Existing tokenizers impose an ordering or multi-scale grouping on action tokens, but do not explicitly align each token group with the trajectory structure it is expected to represent. To address this challenge, we propose TrajScale-VLA, which uses trajectory supervision to guide the learning of an action token hierarchy, with early predictions capturing coarse motion and subsequent predictions recovering local detail. We first train a multi-scale residual tokenizer with a multi-scale trajectory refinement (MTR) objective that aligns cumulative reconstructions with targets at progressively finer temporal resolutions. This supervision assigns each scale a distinct reconstruction task within the action hierarchy. We then train a policy to predict the resulting token groups autoregressively across scales and in parallel within each scale, reducing the number of sequential decoding steps. TrajScale-VLA outperforms all compared StarVLA baselines, achieving success rates of 98.4% on LIBERO and 59.8% on RoboCasa-GR1. On real-world USB Pick-and-Insert, which requires coordinated transport and fine alignment, it surpasses the best baseline in each setting by 13.3 and 26.7 percentage points under in-distribution and out-of-distribution conditions. These results highlight the importance of organizing action representations through trajectory supervision for autoregressive robot control.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.41997v1" target="_blank" class="paper-title">From Trial Counts to Evidence: Effective Sample Sizes and a Reporting Standard for Real-Robot VLA Benchmarks</a>
-                        <span class="paper-date">2026-12-25</span>
-                    </div>
-                                        <span class="paper-comment">📝 35 pages, 4 figures, 11 tables. Also deposited at Zenodo, doi:10.5281/zenodo.25606951. Appendix A summarizes EEO-ERS 0.11.0-draft; the standard has since been released as 1.0.0 with no clause, rule, schema or acceptance change, so the summary applies unchanged. Reproduction package: github.com/Embodied-Evaluation-Observatory/EEO-PhAIL-analysis at commit b3922fc</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>A robot benchmark reports a number of trials, and the reader supplies a binomial standard error. PhAIL v1.0 makes that inference checkable: four vision-language-action policies, four objects, one blind randomised protocol, with per-item placement timestamps released, so the clustering behind every reported rate can be measured rather than assumed. Measured per cell, a clustered rate carries 1.5-3.4 times fewer independent observations than its trial count: the intraclass correlation of "item completed by $τ$" within an episode is 0.09-0.34 at $τ= 60$ s (median 0.21), so a cell reporting 225-240 operations carries 72-139 independent ones, and a 30-episode cell the precision of 9-20 episodes. The same 594 episodes then support four intraclass correlations - 0.66-0.71 on raw inter-operation time, 0.284 on the interval-level binary outcome, 0.198 on the item-level one, and 0.080 with cells as clusters - so $ρ$ is not a property of a benchmark, and a design effect means nothing until it names its clock, its cluster and its estimand. Three tools follow: a saturation law $n_{\mathrm{eff}} \to 1/ρ$ with a cost-aware optimal episode length $J^{*} = \sqrt{(c_0/c_1)(1-ρ)/ρ}$; a budget rule with every input printed (median 311 episodes per cell for a five-point two-arm difference, against 127 if operations were independent); and a reporting standard - a per-cell rate is read at $n_{\mathrm{eff}}$, not at $N$ - written in four rungs, so that a benchmark without per-trial rows can comply at the level its artifacts allow. A calibrated partial reproduction of PhAIL's sample-efficiency experiment reproduces the ordering of the two metrics on close pairs but not the published levels.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.41990v1" target="_blank" class="paper-title">Decoupled Counterfactual Action Distillation: Resolving the Debiasing-Manipulation Conflict in Vision-Language-Action Models</a>
-                        <span class="paper-date">2026-12-25</span>
-                    </div>
-                                        <span class="paper-comment">📝 15 pages, 3 figures, 13 tables, including references and appendices</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Vision-language-action (VLA) policies achieve high in-distribution accuracy, yet often fall back on vision shortcuts under counterfactual instructions, executing familiar scene-specific behaviors instead of acting on the requested target. Uniform action-space guidance strengthens language conditioning, but creates a debiasing-manipulation conflict that corrupts gripper commands, inflates wrist rotation, and over-accelerates nominal reaches. We propose Decoupled Counterfactual Action Distillation (DeCAD), which combines expert imitation with bounded counterfactual targets on open-gripper frames using a same-backbone empty-prompt visual prior. Unlike dual-model baselines such as VA-CAG, DeCAD distills this counterfactual behavior into a single-pass 7B policy, running at 41.65 actions/s on OpenVLA-OFT while keeping 99.87% of native LIBERO performance. At test time, our optional Stage-Dominance Latch (SDL) shares visual features between the student and prior, latches prior dominance at reach onset, removes hesitant forward acceleration while keeping lateral steering, and turns off pose guidance once gripper closure is predicted. Across four core LIBERO-CF suites, DeCAD+SDL more than doubles mean completion over VA-CAG (4.68% vs. 2.20%) at 99.48% native retention. Transferred zero-shot to $π_0$-LIBERO, SDL alone raises CF-Spatial completion by 7.00%.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.32213v2" target="_blank" class="paper-title">Which Embodied Reasoning Fields Matter? An Intervention-Guided Compact Textual Interface for VLAs</a>
-                        <span class="paper-date">2026-12-25</span>
-                    </div>
-                    
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Explicit reasoning lets a vision-language-action (VLA) model state its next move before acting, so a decision such as "close gripper" can be edited. However, full traces are costly, and a field's value for action prediction may differ from its influence on edits. Across seven reasoning fields of a 1B VLA, object boxes and gripper coordinates take a large share of decoding passes, yet replacing them with earlier values barely changes gripper accuracy near state transitions. Jointly replacing the motion command and its rationale lowers this accuracy by 20.0 points, more than the 9.2-point sum of their separate effects. We introduce SparseSpec, which retains the subtask and an editable motion command, selectively generates a spatial premise, and uses parameter-free suffix speculative decoding. It solves 91.0% of LIBERO-90 episodes; with matched inputs and decoding, a compact policy runs 3.12x as fast as full reasoning at equivalent success (2-point margin). Sustained command edits increase direction reversals and, at grasp onset, gripper opening relative to sham edits. Under matched fine-tuning, these effects are stronger in compact traces, and removing full-trace rationales narrows this difference.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.41960v1" target="_blank" class="paper-title">Don't Wait for the Brain: Latency-Aware Plan Prefetching and Re-grounding for Hierarchical VLA Agents</a>
-                        <span class="paper-date">2026-12-25</span>
-                    </div>
-                                        <span class="paper-comment">📝 8 pages, 5 figures, plus a 2-page appendix. Code: https://github.com/liuforge/dont-wait-for-the-brain</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Hierarchical robot agents pair a slow vision-language planner with a fast vision-language-action (VLA) policy. If the robot waits for each plan, planner latency multiplies completion time; if it plans ahead, cached plans carry stale coordinates and lookahead the planner does not yet know. We present a scheduler that needs no retraining of planner or VLA and requests plans before they are needed, chooses how far ahead to plan from the planner's lookahead accuracy, the remaining time and the latency, and re-grounds cached subgoals on the current image at adoption. A strong alternative is to select a fixed rule for each deployment condition on validation. In closed-loop simulation on a manipulation benchmark with injected latency, our scheduler matches such a selector with real planners without the per-condition search (the selector is up to 6 points better with a synthetic planner); when latency or deadline change after selection, the frozen selected rule falls behind in 15 of 18 transfers, by up to 38 points after a latency change and 12 after a deadline change, while the scheduler adapts at run time. With learned planner, grounder and completion detector and measured computation, the gain persists for a 17.6 s reasoning planner (on-time success 2.9% to 9.7%); no statistically significant improvement was observed with the 1.4 s local planner. Absolute success with fully learned components remains low.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2611.13030v3" target="_blank" class="paper-title">APS-VLA: Action-Guided and Future-Aware Token Pruning for Efficient Vision-Language-Action Models</a>
-                        <span class="paper-date">2026-12-25</span>
-                    </div>
-                                        <span class="paper-comment">📝 11 pages, 6 figures, 6 tables</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>Vision-language-action (VLA) policies have demonstrated strong generalization in robotic manipulation, yet processing dense visual tokens often incurs high inference latency. Visual token pruning offers a practical way to reduce this cost, but identifying a compact set of tokens that preserves reliable action generation remains challenging. Existing methods largely rely on static or immediate heuristic cues to estimate token importance. We introduce APS-VLA, a framework that learns visual token selection from robot demonstrations while keeping the pretrained VLA backbone frozen. A lightweight Decision Influence Estimator scores tokens conditioned on current visual observations, language instructions, and robot proprioception. Its training combines two complementary signals: action supervision matches both the full-input policy predictions and demonstrated actions, while an auxiliary visual transition objective uses demonstrated actions to predict subsequent visual features from the selected representation. At deployment, the estimator performs a single hard selection and packing step before the policy's native action-generation procedure; the auxiliary predictor is removed. Experiments with OpenVLA-OFT on LIBERO and with $π_{0.5}$ and XR-1 on RoboCasa365 demonstrate inference acceleration with modest changes in task success. Across five real-world tasks on two dual-arm platforms, APS-VLA reduces mean policy inference latency from 137.25 to 93.25 ms, achieving a $1.47\times$ speedup with an average success rate of 61%, compared with 60% for the unpruned baseline. Together, these results support APS-VLA as a modular, plug-in framework for efficient robotic control across VLA architectures, preserving the underlying policy parameters and native action-generation procedure.</p>
-                    </details>
-                </div>
-                <div class="paper-card">
-                    <div class="paper-header">
-                        <a href="https://arxiv.org/abs/2612.41909v1" target="_blank" class="paper-title">DexWAR: Reliable Dexterous Manipulation via World Model-Guided Action Refinement</a>
-                        <span class="paper-date">2026-12-25</span>
-                    </div>
-                                        <span class="paper-comment">📝 7 pages, 2 figures, 3 tables</span>
-                    
-                                        <details class="paper-abstract">
-                        <summary>Show abstract</summary>
-                        <p>In contact-rich dexterous manipulation, world models enable action refinement before execution by predicting action consequences. However, existing world models primarily rely on visual predictions, which struggle to distinguish physically different interactions with similar visual appearances but distinct contact states and mechanical loads. Moreover, relating short-term predictions to eventual task success and using this relationship to refine action sequences remains challenging. To address these challenges, we propose DexWAR, a framework that uses a world model to guide action refinement for reliable dexterous manipulation. To capture load changes that are difficult to discern visually, we develop a torque-augmented world model that jointly predicts future visual features and torque trajectories for action sequences proposed by a vision-language-action (VLA) policy. We introduce an action evaluator that maps the world model's short-term predictions to a score indicative of eventual task success. We propose failure-aware state sampling (FASS) to train the evaluator by contrasting successful and failed rollouts that start from the same decision state with different actions. At inference time, DexWAR backpropagates the score gradient through the world model to the action sequence and iteratively refines the actions while keeping all model parameters fixed. In simulation, DexWAR achieves a mean success rate of 65.42% on eight DexSuite tasks. On eight DexJoCo tasks, the corresponding rates are 69.58% under rand-obj and 52.33% under rand-full. We will report results for the DexJoCo2 industrial tasks in a future update. On real-world industrial assembly tasks, DexWAR achieves a mean success rate of 41.5%, an improvement of 14.5 percentage points over the base policy.</p>
-                    </details>
-                </div>
             </div>
         </section>
 
         <footer class="footer">
             <p>👤 <strong>Hongkun Luo (罗宏昆)</strong> · <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent)">Academic Page</a> · <a href="https://github.com/luohongk" target="_blank" style="color:var(--accent)">GitHub</a></p>
             <p style="margin-top:8px">🤖 Generated automatically from <a href="https://arxiv.org" style="color:var(--accent)">arXiv</a> · <a href="https://github.com/luohongk/Embodied-AI-Daily" style="color:var(--accent)">GitHub Repo</a></p>
-            <p style="margin-top:4px">Last update: 2026-12-31 (Beijing Time)</p>
+            <p style="margin-top:4px">Last update: 2027-01-01 (Beijing Time)</p>
         </footer>
     </main>
 
