@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Learning — Embodied AI Daily</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --accent: #6366f1;
+            --sidebar-width: 280px;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --surface: #1e293b;
+                --text: #e2e8f0;
+                --text-secondary: #94a3b8;
+                --border: #334155;
+                --shadow: 0 1px 3px rgba(0,0,0,.3);
+                --shadow-md: 0 4px 12px rgba(0,0,0,.4);
+            }
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 24px 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .sidebar-header {
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+        .sidebar-header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+        .sidebar-header h1 a { text-decoration: none; }
+        .sidebar-header .update {
+            font-size: .75rem;
+            color: var(--text-secondary);
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: .85rem;
+            transition: all .15s;
+        }
+        .nav-item:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+        .nav-item.active {
+            background: var(--bg);
+            color: var(--text);
+            font-weight: 600;
+        }
+        .nav-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .nav-label {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nav-count {
+            font-size: .72rem;
+            background: var(--bg);
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Main content */
+        .main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 40px 48px;
+            max-width: calc(100% - var(--sidebar-width));
+        }
+        .hero {
+            text-align: center;
+            padding: 40px 0 48px;
+        }
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .hero .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+        .author-line {
+            margin-top: 14px;
+            font-size: .88rem;
+            color: var(--text-secondary);
+        }
+        .author-line a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .author-line a:hover {
+            text-decoration: underline;
+        }
+        .author-sep {
+            color: var(--border);
+            margin: 0 8px;
+        }
+        .badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badges img {
+            height: 20px;
+        }
+
+        /* Topic directory grid (index page) */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .topic-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: var(--shadow);
+            transition: box-shadow .2s, transform .15s;
+        }
+        .topic-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .topic-card-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .topic-card-count {
+            font-size: .8rem;
+            color: var(--text-secondary);
+        }
+        .topic-card-go {
+            margin-top: 4px;
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Topic page header */
+        .topic-section {
+            margin-bottom: 48px;
+        }
+        .topic-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .topic-badge {
+            display: inline-block;
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: .85rem;
+            font-weight: 600;
+            letter-spacing: .01em;
+        }
+        .topic-count {
+            font-size: .82rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 18px;
+            font-size: .85rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+
+        /* Paper cards */
+        .paper-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .paper-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            box-shadow: var(--shadow);
+            transition: box-shadow .2s, transform .15s;
+        }
+        .paper-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .paper-title {
+            font-weight: 600;
+            font-size: .95rem;
+            color: var(--text);
+            text-decoration: none;
+            flex: 1;
+            min-width: 0;
+        }
+        .paper-title:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        .paper-date {
+            font-size: .78rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .paper-comment {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: .78rem;
+            color: var(--text-secondary);
+            background: var(--bg);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+        .paper-abstract {
+            margin-top: 10px;
+            font-size: .85rem;
+            color: var(--text-secondary);
+        }
+        .paper-abstract summary {
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--accent);
+            font-size: .82rem;
+            user-select: none;
+        }
+        .paper-abstract summary:hover {
+            text-decoration: underline;
+        }
+        .paper-abstract p {
+            margin-top: 8px;
+            line-height: 1.7;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        /* AI Summary */
+        .ai-summary {
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.07), rgba(168,85,247,0.07));
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+        .ai-label {
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--accent);
+            cursor: pointer;
+            user-select: none;
+            letter-spacing: .02em;
+        }
+        .ai-label:hover {
+            text-decoration: underline;
+        }
+        .ai-content {
+            font-size: .85rem;
+            color: var(--text);
+            line-height: 1.75;
+            margin-top: 10px;
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+        /* Rendered markdown inside AI summary */
+        .markdown-body h2 {
+            font-size: 1rem;
+            margin: 14px 0 6px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        .markdown-body h3 {
+            font-size: .9rem;
+            margin: 10px 0 4px;
+            color: var(--accent);
+        }
+        .markdown-body p { margin: 6px 0; }
+        .markdown-body ul, .markdown-body ol { margin: 6px 0 6px 20px; }
+        .markdown-body li { margin: 3px 0; }
+        .markdown-body strong { color: var(--text); }
+        .markdown-body code {
+            background: var(--bg);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: .82em;
+        }
+        .markdown-body pre {
+            background: var(--bg);
+            padding: 10px 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: .8em;
+        }
+        .markdown-body table {
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: .82em;
+        }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 4px 8px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: var(--text-secondary);
+            font-size: .82rem;
+            border-top: 1px solid var(--border);
+            margin-top: 20px;
+        }
+
+        /* Sponsor banner */
+        .sponsor {
+            margin: 0 auto 8px;
+            max-width: 640px;
+            background: linear-gradient(135deg, rgba(16,185,129,0.10), rgba(99,102,241,0.10));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            text-align: center;
+        }
+        .sponsor-title {
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .sponsor-desc {
+            font-size: .82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .sponsor details { margin-top: 4px; }
+        .sponsor summary {
+            cursor: pointer;
+            display: inline-block;
+            background: #07c160;
+            color: #fff;
+            font-size: .82rem;
+            font-weight: 600;
+            padding: 7px 18px;
+            border-radius: 20px;
+            user-select: none;
+            list-style: none;
+        }
+        .sponsor summary::-webkit-details-marker { display: none; }
+        .sponsor summary:hover { opacity: .9; }
+        .sponsor-qr {
+            margin-top: 14px;
+        }
+        .sponsor-qr img {
+            width: 220px;
+            max-width: 80%;
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Mobile top bar */
+        .mobile-bar {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 52px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            z-index: 200;
+            padding: 0 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .mobile-bar .mobile-title {
+            font-weight: 700;
+            font-size: .95rem;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text);
+            padding: 4px 8px;
+            border-radius: 6px;
+            line-height: 1;
+            transition: background .15s;
+        }
+        .menu-toggle:hover {
+            background: var(--bg);
+        }
+
+        /* Mobile nav overlay */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 52px; left: 0; right: 0; bottom: 0;
+            background: var(--surface);
+            z-index: 199;
+            overflow-y: auto;
+            padding: 8px 16px 24px;
+            flex-direction: column;
+        }
+        .mobile-nav-overlay.open {
+            display: flex;
+        }
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 4px;
+            font-weight: 600;
+            font-size: .85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+        .mobile-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: .88rem;
+            border-bottom: 1px solid var(--border);
+            transition: background .1s;
+        }
+        .mobile-nav-item:active {
+            background: var(--bg);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .mobile-bar {
+                display: flex;
+            }
+            .main {
+                margin-left: 0;
+                max-width: 100%;
+                padding: 68px 16px 20px;
+            }
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+            .hero {
+                padding: 20px 0 32px;
+            }
+            .paper-header {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+    </style>
+    <!-- MathJax for rendering LaTeX math in AI summaries -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+    <!-- Mobile top bar -->
+    <div class="mobile-bar">
+        <span class="mobile-title">🚀 Embodied AI Daily</span>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+    </div>
+
+    <!-- Mobile nav overlay -->
+    <div class="mobile-nav-overlay" id="mobileNav">
+        <div class="mobile-nav-header">
+            <span>Topics</span>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Close menu">✕</button>
+        </div>
+                <a href="Continuous-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Continuous Learning</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Feed-Forward-Reconstruction.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Feed Forward Reconstruction</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Vision-and-Language-Navigation.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Vision and Language Navigation</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Vision-Language-Action.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Vision Language Action</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="World-Model.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ec4899"></span>
+                    <span class="nav-label">World Model</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="3D-Foundation-Model.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f43f5e"></span>
+                    <span class="nav-label">3D Foundation Model</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="LLM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ef4444"></span>
+                    <span class="nav-label">LLM</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="VLM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f97316"></span>
+                    <span class="nav-label">VLM</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="World-Action-Model.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f59e0b"></span>
+                    <span class="nav-label">World Action Model</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Gaussian-Splatting.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#84cc16"></span>
+                    <span class="nav-label">Gaussian Splatting</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Visual-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#22c55e"></span>
+                    <span class="nav-label">Visual SLAM</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Visual-Inertial-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#10b981"></span>
+                    <span class="nav-label">Visual Inertial SLAM</span>
+                    <span class="nav-count">78</span>
+                </a>
+                <a href="Visual-Inertial-Odometry.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#14b8a6"></span>
+                    <span class="nav-label">Visual Inertial Odometry</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Lidar-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#06b6d4"></span>
+                    <span class="nav-label">Lidar SLAM</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="LiDAR-Odometry.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#0ea5e9"></span>
+                    <span class="nav-label">LiDAR Odometry</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="GNSS.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#3b82f6"></span>
+                    <span class="nav-label">GNSS</span>
+                    <span class="nav-count">44</span>
+                </a>
+                <a href="Graph-Optimization.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Graph Optimization</span>
+                    <span class="nav-count">73</span>
+                </a>
+                <a href="Dynamic-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Dynamic SLAM</span>
+                    <span class="nav-count">52</span>
+                </a>
+                <a href="Semantic-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Semantic SLAM</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Gaussian-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Gaussian SLAM</span>
+                    <span class="nav-count">37</span>
+                </a>
+                <a href="Autonomous-Driving.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Autonomous Driving</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Kalman-Filter.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Kalman Filter</span>
+                    <span class="nav-count">55</span>
+                </a>
+                <a href="Loop-Closure-Detection.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Loop Closure Detection</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Visual-Place-Recognition.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Visual Place Recognition</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ec4899"></span>
+                    <span class="nav-label">Deep Learning</span>
+                    <span class="nav-count">69</span>
+                </a>
+                <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f43f5e"></span>
+                    <span class="nav-label">Reinforcement Learning</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ef4444"></span>
+                    <span class="nav-label">PPO</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Hierarchical-Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f97316"></span>
+                    <span class="nav-label">Hierarchical Reinforcement Learning</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Model-Based-RL.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f59e0b"></span>
+                    <span class="nav-label">Model-Based RL</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Imitation-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#84cc16"></span>
+                    <span class="nav-label">Imitation Learning</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Behavior-Cloning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#22c55e"></span>
+                    <span class="nav-label">Behavior Cloning</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Diffusion-Policy.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#10b981"></span>
+                    <span class="nav-label">Diffusion Policy</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Model-Predictive-Control.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#14b8a6"></span>
+                    <span class="nav-label">Model Predictive Control</span>
+                    <span class="nav-count">43</span>
+                </a>
+                <a href="Whole-Body-Control.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#06b6d4"></span>
+                    <span class="nav-label">Whole-Body Control</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Motion-Planning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#0ea5e9"></span>
+                    <span class="nav-label">Motion Planning</span>
+                    <span class="nav-count">76</span>
+                </a>
+                <a href="Path-Planning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#3b82f6"></span>
+                    <span class="nav-label">Path Planning</span>
+                    <span class="nav-count">75</span>
+                </a>
+                <a href="Multimodal-Fusion.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Multimodal Fusion</span>
+                    <span class="nav-count">75</span>
+                </a>
+                <a href="Scene-Understanding.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Scene Understanding</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Domain-Randomization.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Domain Randomization</span>
+                    <span class="nav-count">74</span>
+                </a>
+                <a href="Bipedal-Locomotion.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Bipedal Locomotion</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Dexterous-Manipulation.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Dexterous Manipulation</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Mobile-Manipulation.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Mobile Manipulation</span>
+                    <span class="nav-count">80</span>
+                </a>
+    </div>
+
+    <!-- Desktop sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1><a href="../index.html" style="background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🚀 Embodied AI Daily</a></h1>
+            <div class="update">by <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:500;">Hongkun Luo</a> (罗宏昆)</div>
+            <div class="update" style="margin-top:2px">Last update: 2027-01-02</div>
+        </div>
+            <a href="Continuous-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Continuous Learning</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Feed-Forward-Reconstruction.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Feed Forward Reconstruction</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Vision-and-Language-Navigation.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Vision and Language Navigation</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Vision-Language-Action.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Vision Language Action</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="World-Model.html" class="nav-item">
+                <span class="nav-dot" style="background:#ec4899"></span>
+                <span class="nav-label">World Model</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="3D-Foundation-Model.html" class="nav-item">
+                <span class="nav-dot" style="background:#f43f5e"></span>
+                <span class="nav-label">3D Foundation Model</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="LLM.html" class="nav-item">
+                <span class="nav-dot" style="background:#ef4444"></span>
+                <span class="nav-label">LLM</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="VLM.html" class="nav-item">
+                <span class="nav-dot" style="background:#f97316"></span>
+                <span class="nav-label">VLM</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="World-Action-Model.html" class="nav-item">
+                <span class="nav-dot" style="background:#f59e0b"></span>
+                <span class="nav-label">World Action Model</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Gaussian-Splatting.html" class="nav-item">
+                <span class="nav-dot" style="background:#84cc16"></span>
+                <span class="nav-label">Gaussian Splatting</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Visual-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#22c55e"></span>
+                <span class="nav-label">Visual SLAM</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Visual-Inertial-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#10b981"></span>
+                <span class="nav-label">Visual Inertial SLAM</span>
+                <span class="nav-count">78</span>
+            </a>
+            <a href="Visual-Inertial-Odometry.html" class="nav-item">
+                <span class="nav-dot" style="background:#14b8a6"></span>
+                <span class="nav-label">Visual Inertial Odometry</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Lidar-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#06b6d4"></span>
+                <span class="nav-label">Lidar SLAM</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="LiDAR-Odometry.html" class="nav-item">
+                <span class="nav-dot" style="background:#0ea5e9"></span>
+                <span class="nav-label">LiDAR Odometry</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="GNSS.html" class="nav-item">
+                <span class="nav-dot" style="background:#3b82f6"></span>
+                <span class="nav-label">GNSS</span>
+                <span class="nav-count">44</span>
+            </a>
+            <a href="Graph-Optimization.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Graph Optimization</span>
+                <span class="nav-count">73</span>
+            </a>
+            <a href="Dynamic-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Dynamic SLAM</span>
+                <span class="nav-count">52</span>
+            </a>
+            <a href="Semantic-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Semantic SLAM</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Gaussian-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Gaussian SLAM</span>
+                <span class="nav-count">37</span>
+            </a>
+            <a href="Autonomous-Driving.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Autonomous Driving</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Kalman-Filter.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Kalman Filter</span>
+                <span class="nav-count">55</span>
+            </a>
+            <a href="Loop-Closure-Detection.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Loop Closure Detection</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Visual-Place-Recognition.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Visual Place Recognition</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Deep-Learning.html" class="nav-item active">
+                <span class="nav-dot" style="background:#ec4899"></span>
+                <span class="nav-label">Deep Learning</span>
+                <span class="nav-count">69</span>
+            </a>
+            <a href="Reinforcement-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#f43f5e"></span>
+                <span class="nav-label">Reinforcement Learning</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="PPO.html" class="nav-item">
+                <span class="nav-dot" style="background:#ef4444"></span>
+                <span class="nav-label">PPO</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Hierarchical-Reinforcement-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#f97316"></span>
+                <span class="nav-label">Hierarchical Reinforcement Learning</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Model-Based-RL.html" class="nav-item">
+                <span class="nav-dot" style="background:#f59e0b"></span>
+                <span class="nav-label">Model-Based RL</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Imitation-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#84cc16"></span>
+                <span class="nav-label">Imitation Learning</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Behavior-Cloning.html" class="nav-item">
+                <span class="nav-dot" style="background:#22c55e"></span>
+                <span class="nav-label">Behavior Cloning</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Diffusion-Policy.html" class="nav-item">
+                <span class="nav-dot" style="background:#10b981"></span>
+                <span class="nav-label">Diffusion Policy</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Model-Predictive-Control.html" class="nav-item">
+                <span class="nav-dot" style="background:#14b8a6"></span>
+                <span class="nav-label">Model Predictive Control</span>
+                <span class="nav-count">43</span>
+            </a>
+            <a href="Whole-Body-Control.html" class="nav-item">
+                <span class="nav-dot" style="background:#06b6d4"></span>
+                <span class="nav-label">Whole-Body Control</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Motion-Planning.html" class="nav-item">
+                <span class="nav-dot" style="background:#0ea5e9"></span>
+                <span class="nav-label">Motion Planning</span>
+                <span class="nav-count">76</span>
+            </a>
+            <a href="Path-Planning.html" class="nav-item">
+                <span class="nav-dot" style="background:#3b82f6"></span>
+                <span class="nav-label">Path Planning</span>
+                <span class="nav-count">75</span>
+            </a>
+            <a href="Multimodal-Fusion.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Multimodal Fusion</span>
+                <span class="nav-count">75</span>
+            </a>
+            <a href="Scene-Understanding.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Scene Understanding</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Domain-Randomization.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Domain Randomization</span>
+                <span class="nav-count">74</span>
+            </a>
+            <a href="Bipedal-Locomotion.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Bipedal Locomotion</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Dexterous-Manipulation.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Dexterous Manipulation</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Mobile-Manipulation.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Mobile Manipulation</span>
+                <span class="nav-count">80</span>
+            </a>
+    </nav>
+
+    <main class="main">
+        <a href="../index.html" class="back-link">← 返回汇总 / Back to all topics</a>
+        <section class="hero" style="padding:20px 0 24px">
+            <div class="sponsor">
+                <div class="sponsor-title">☕ 支持本项目 · Support this project</div>
+                <div class="sponsor-desc">
+                    每篇论文的 AI 深度总结都会调用大量 DeepSeek API（需付费）。<br>
+                    如果这个项目对你有帮助，欢迎请作者喝杯咖啡，支持服务器与 API 开销 🙏
+                </div>
+                <details>
+                    <summary>💚 微信赞助 / Sponsor via WeChat Pay</summary>
+                    <div class="sponsor-qr" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+                        <div style="text-align:center;">
+                            <img src="../images/qr_code.png" alt="QR Code" style="max-width:180px;">
+                            <div style="font-size:13px;color:#888;">🔗 二维码</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <img src="../images/wechat_pay.jpg" alt="WeChat Pay QR code" style="max-width:180px;">
+                            <div style="font-size:13px;color:#888;">💚 微信赞助</div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+        <section class="topic-section">
+            <div class="topic-header">
+                <span class="topic-badge" style="background:#ec4899">Deep Learning</span>
+                <span class="topic-count">69 papers</span>
+            </div>
+            <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.51060v1" target="_blank" class="paper-title">ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security vulnerabilities, particularly rendering them highly susceptible to adversarial attacks. To address these threats, this study proposes a novel defense mechanism named Adaptive veRtex Mixup Federated Adversarial Training (ARM-FAT). Building upon the AVmixup algorithm, the proposed ARM-FAT method integrates a clean data representation loss and a robustness representation loss with an AVmixup loss term that is dynamically scaled by an adaptive coefficient based on cosine similarity. To validate its efficacy, ARM-FAT is extensively evaluated against state-of-the-art adversarial training methods across multiple datasets (MNIST, Fashion-MNIST, CIFAR-10, CIFAR-100), various deep learning architectures, diverse aggregation algorithms (FedAvg, FedProx), and varying client densities under both IID and non-IID settings. The experimental results demonstrate that ARM-FAT systematically outperforms or remains highly competitive with existing defense baselines against a wide spectrum of adversarial attacks. Ultimately, ARM-FAT presents a highly scalable and robust defense framework, ensuring the reliability of FL systems in real-world scenarios. The official implementation of ARM-FAT is available at https://github.com/Skyress1/ARM-FAT.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2106.10718v2" target="_blank" class="paper-title">Underwater Image Restoration via Contrastive Learning and a Real-world Dataset</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 Remote Sensing, 2022 (Best Paper Award). Added notes on HICRD and a possible MSE typo. Code and dataset: https://github.com/JunlinHan/CWR. arXiv admin note: text overlap with arXiv:2103.09697</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Underwater image restoration is of significant importance in unveiling the underwater world. Numerous techniques and algorithms have been developed in the past decades. However, due to fundamental difficulties associated with imaging/sensing, lighting, and refractive geometric distortions, in capturing clear underwater images, no comprehensive evaluations have been conducted of underwater image restoration. To address this gap, we have constructed a large-scale real underwater image dataset, dubbed `HICRD' (Heron Island Coral Reef Dataset), for the purpose of benchmarking existing methods and supporting the development of new deep-learning based methods. We employ accurate water parameter (diffuse attenuation coefficient) in generating reference images. There are 2000 reference restored images and 6003 original underwater images in the unpaired training set. Further, we present a novel method for underwater image restoration based on unsupervised image-to-image translation framework. Our proposed method leveraged contrastive learning and generative adversarial networks to maximize the mutual information between raw and restored images. Extensive experiments with comparisons to recent approaches further demonstrate the superiority of our proposed method. Our code and dataset are publicly available at GitHub.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.33550v2" target="_blank" class="paper-title">Locating the Root Apex and Root-Filling End on Periapical Radiographs:Heatmap Regression Vs YOLO Baseline</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The distance from the end of a root canal filling to the radiographic apex is the main radiographic criterion of endodontic technical quality, yet published deep-learning tools mostly output a quality class rather than the two endpoints. We treat this as multi-instance landmark localisation (root apex and filling end for every root in a periapical radiograph) and ask whether heatmap regression or a YOLO detector is the better representation, as a methods comparison without clinical validation. On 261 public radiographs of undocumented origin we compare a bottom-up heatmap network with nine pseudo-box YOLO configurations and a keypoint-pose model, using 5x5-fold cross-validation grouped by tooth, validation-selected operating points and bootstrap confidence intervals. The median apex-to-filling distance is 21.6 px, so only strict matching radii bear on measurement. At those radii a heatmap advantage over the best detector, YOLOv8n, is not established: F1 66.9% vs. 64.5% at 8 px (difference 2.4, 95% CI 0.5 to 4.3; p = 0.19 after adjustment for 18 tests) and 49.1% vs. 48.7% at 4 px. At the loose, pre-specified 20 px radius the heatmap network leads (81.4% vs. 76.9%; difference 4.5, CI 2.8 to 6.3), in all five repeats and when each source set is held out. Pose regression is clearly worse at strict radii; a learned pairing head and a larger encoder do not help. The filling end is located far more reliably than the apex (mean error 2.7 vs. 7.0 px), which cannot simply be inferred from it (F1 42-46%); root recovery falls from 75% of pairs below 10 px to 38% at 40 px or more. On 1233 external radiographs (RCT-PEARL), F1 at 20 px fell to 73.7% (heatmap) and 70.6% (YOLOv8n), and under-filling screening reached only 20-30% sensitivity. No clinical utility is established: the data lack documented provenance, pixel spacing, a second annotator and patient identifiers.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.50713v1" target="_blank" class="paper-title">TimesFM-Picker: Seismic Phase Picking With a General-Purpose Time-Series Foundation Model</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 16 pages, 5 figures, Supporting Information included. Code, trained model and scores: https://github.com/traceobservatory/timesfm-picker</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deep-learning phase pickers are typically trained from scratch on large labeled seismogram archives and often lose accuracy in new regions. We test whether a general-purpose time-series foundation model, pretrained without seismic data, can serve as the basis of a phase picker instead. TimesFM-Picker keeps TimesFM 3.0 frozen and trains only a compact head, with fewer parameters than PhaseNet, to map its internal representations to P- and S-phase probabilities. Evaluated within and across two large benchmark datasets (STEAD and INSTANCE), it achieves higher F1 scores and fewer false alarms than PhaseNet trained on the same traces. The gains are largest for arrivals with a low signal-to-noise ratio and when a picker is applied to the dataset it was not trained on. With a tenth of the training data, TimesFM-Picker approaches or exceeds PhaseNet trained on all of it. Across datasets it also outperforms the pretrained PhaseNet and EQTransformer, which were trained on 16 to 22 times more traces, and it matches or outperforms a fine-tuned seismic foundation model (SeisLM). Inference, however, is more than three orders of magnitude slower than with PhaseNet. General time-series foundation models therefore merit further study in seismology, as backbones in their own right and as a starting point for seismic foundation models.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2604.21905v2" target="_blank" class="paper-title">Low-Rank Adaptation Redux for Large Models</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 IEEE TSP overview paper</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Low-rank adaptation (LoRA) has emerged as the de facto standard for parameter-efficient fine-tuning (PEFT) of foundation models, enabling the adaptation of billion-parameter networks with minimal computational and memory overhead. Despite its empirical success and rapid proliferation of variants, it remains elusive which architectural choices, optimization techniques, and deployment constraints should guide practical method selection. This overview revisits LoRA through the lens of signal processing (SP), bridging modern adapter designs with classical low-rank modeling tools and inverse problems, as well as highlighting how SP principles can inform principled advances of fine-tuning approaches. Rather than providing a comprehensive enumeration and empirical comparisons of LoRA variants, emphasis is placed on the technical mechanisms underpinning these approaches to justify their effectiveness. These advances are categorized into three complementary axes: architectural design, efficient optimization, and pertinent applications. The first axis builds on singular value decomposition (SVD)-based factorization, rank-augmentation constructions, and cross-layer tensorization, while the second axis deals with initialization, alternating solvers, gauge-invariant optimization, and parameterization-aware methods. Beyond fine-tuning, emerging applications of LoRA are accounted across the entire lifecycle of large models, ranging from pre- and post-training to serving/deployment. Finally, open research directions are outlined at the confluence of SP and deep learning to catalyze a bidirectional frontier: classical SP tools provide a principled vocabulary for designing principled PEFT methods, while the unique challenges facing modern deep learning, especially the overwhelming scale and prohibitive overhead, also offer new research lines benefiting the SP community in return.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2009.06202v2" target="_blank" class="paper-title">Statistical guarantees for Robust deep learning under heavy-tailed noise and covariates</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Robust loss functions are widely used in deep-learning pipelines to reduce sensitivity to outliers, heavy tails, and other forms of data corruption. In this paper, we support these empirical findings by providing statistical guarantees. We derive oracle inequalities for empirical risk minimization with Lipschitz losses over nonconvex function classes, including feedforward neural networks. Our results only require weak moment assumptions on the covariates, while remaining noise-agnostic in the oracle comparison. We also study non-Lipschitz target losses through training with Lipschitz surrogates. The resulting bounds provide guarantees for the original target risk and make explicit the estimation--approximation tradeoff, in accordance with the classical statistical robustness--efficiency perspective. The framework recovers Huber-type procedures and extends to more general losses. Numerical experiments under heavy-tailed corruption illustrate the benefits of Lipschitz surrogate training.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.40899v2" target="_blank" class="paper-title">SynSAR: A Scene-Scale Physics-Based SAR Simulator and Dataset for Remote Sensing</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 36 pages; v2: added links to the project page, GitHub repository, and dataset. Project page: https://jtrneo.github.io/SynSAR/</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Synthetic aperture radar (SAR) images the Earth by day and night and through clouds, but very-high-resolution (VHR) SAR analysis remains limited by scarce reliable supervision. Synthetic data offer a remedy, but SAR appearance is determined by 3D structure, acquisition geometry, and microwave scattering: optical-to-SAR translation typically models none of these explicitly, and many physics-based simulators focus on isolated targets or predefined scenes. We present SynSAR, a scene-scale physics-based SAR simulator for generating deep-learning training data. It builds procedural 3D worlds, square synthetic scenes of terrain, buildings, roads, and vegetation, and forms X-band SAR images through GPU ray tracing, explicit coherent multi-bounce returns, statistical sub-resolution scattering, and band-limited image formation. It agrees with analytic and statistical references for layover, radar cross sections, and speckle. Each world provides paired optical imagery, land cover maps, height, and validity-aware dense SAR-optical correspondences. Our dataset comprises 11,847 worlds of 154 x 154 m for land cover mapping and height estimation and 198 of 512 x 512 m for registration, with typical resolutions of 0.25-1.4 m. Trained only on SynSAR and tested on real benchmarks, five SAR-optical matchers outperform their counterparts trained on co-registered real pairs by at least 3.5 points in success rate within 10 pixels, and height models outperform cross-city real-trained baselines by 0.74-1.32 m in MAE. Adding SynSAR to limited real supervision improves all three tasks. Controlled experiments reveal how imaging mechanisms affect each task, and digital twins show that SynSAR, unlike a translation baseline, follows the real acquisition geometry.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2504.06070v2" target="_blank" class="paper-title">PINP: Physics-Informed Neural Predictor with latent estimation of fluid flows</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Accurately predicting fluid dynamics and evolution has been a long-standing challenge in physical sciences. Conventional deep learning methods often rely on the nonlinear modeling capabilities of neural networks to establish mappings between past and future states, overlooking the fluid dynamics, or only modeling the velocity field, neglecting the coupling of multiple physical quantities. In this paper, we propose a new physics-informed learning approach that incorporates coupled physical quantities into the prediction process to assist with forecasting. Central to our method lies in the discretization of physical equations, which are directly integrated into the model architecture and loss function. This integration enables the model to provide robust, long-term future predictions. By incorporating physical equations, our model demonstrates temporal extrapolation and spatial generalization capabilities. Experimental results show that our approach achieves the state-of-the-art performance in spatiotemporal prediction across both numerical simulations and real-world extreme-precipitation nowcasting benchmarks.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.50359v1" target="_blank" class="paper-title">A Structure-Aware Pre-trained Language Model Can Improve RNA Secondary Structure Prediction</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 15 pages, 6 figures, 5 tables. Code available at https://github.com/ASIWU/SSR-LM</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Accurate prediction of RNA secondary structure is a fundamental yet challenging task in computational biology, crucial for deciphering RNA's functional capabilities. While recent deep learning methods show promise, they are often limited by their failure to explicitly integrate structural information during pre-training and by the scale of their models and datasets. Here, we introduce the Secondary Structure-Aware RNA Language Model (SSR-LM), a 650M-parameter language model pre-trained on 1.1 billion RNA sequences. Our Secondary Structure-Aware Span Masking (SSM) pre-training task explicitly integrates structural motifs into the model. To address the lack of a comprehensive benchmark for evaluating model performance on real structures, we construct a new, large-scale PDB-derived RNA secondary structure dataset, three times larger than existing ones. Comprehensive evaluation demonstrates that SSR-LM achieves state-of-the-art performance, attaining an F1 score of 0.754 on our new PDB benchmark and 0.635 on the CASP16 blind test set, showcasing its robust performance.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.50326v1" target="_blank" class="paper-title">OROS-3D: Adapting a Forest Foundation Model to Sparse Airborne LiDAR on Steep Terrain</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 32 pages, 8 figures, 11 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Laser scans from aircraft can show the ground beneath a forest, but only if the points that hit the ground are separated from those that hit the vegetation. This is hardest on steep slopes in sparse scans, where only a few points per square metre are recorded. Terrain models of such slopes are needed to study landslides and debris flows. We ask whether a deep-learning model that was pretrained on forest scans, ForPT, can be prepared for this task by further training on airborne scans without manual labels. We trained it on 3,203 km^2 of open data from Switzerland, Slovenia and France in two ways: with its original method, and with a new method, OROS-3D. In OROS-3D, the network sees a thinned scan and learns to give the same output as an unchanged copy that sees the dense scan. Each model then learned to separate ground from vegetation from the same small set of labelled scans. We tested the models on scans thinned to 4 points per square metre and measured the height error (RMSE) of the terrain models on slopes of 30 degrees or more. Both ways of further training clearly reduced the error, and the original method already gave most of the gain. At 21 randomly drawn sites in the French Alps and Corsica, the mean error fell from 85.5 cm for ForPT to 66.1 cm with the original method and 61.5 cm with OROS-3D. At 12 other sites from surveys of six countries, both methods also reduced the error, but OROS-3D was not shown to be better than the original method. We also tested 3D-JEPA (joint-embedding prediction), a training objective in which the network predicts the internal features of the unchanged copy. It gave no clear benefit over the simpler objective of ForPT. For sparse scans of steep forest, further training on airborne data thus matters more than the choice of the training method.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.50161v1" target="_blank" class="paper-title">X-CEED: eXplainable CAM-based Entropy framework for joint Estimation and Detection</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 This work has been submitted to the 2027 IEEE International Conference on Machine Learning for Communication and Networking (ICMLCN) on December 31, 2026</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deep Learning (DL) has emerged as a promising paradigm for wireless receivers, enabling Joint Channel Estimation and Signal Detection (JCESD) with superior performance over conventional methods. However, their black-box nature and high computational complexity hinder transparency, reliability, and practical deployment. To bridge this gap, we introduce X-CEED, an Entropy-CAM-based explainable artificial intelligence (XAI) framework. By integrating Shannon entropy measure, X-CEED effectively suppresses noisy and low-informative inputs, kernels, and layers while isolating critical decision-making features. The results reveal that DL-based JCESD reliably leverages pilot symbols to extract high-level representations from data symbols for Log-Likelihood Ratio (LLR) estimation. Furthermore, these explanations guide an XAI-assisted structural optimization process to efficiently compress the employed architecture. Experimental results demonstrate that X-CEED reduces the computational complexity of DenseNet and DeepRx JCESD models by 70.13% and 86.34%, respectively, while fully preserving bit error rate (BER) performance. These findings establish X-CEED as an interpretable and complexity-efficient solution for reliable DL-based physical-layer design.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2609.11211v2" target="_blank" class="paper-title">X-RACE: XAI-assisted Recurrent neural network Attribution for Channel Estimation</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 This work has been submitted to the 2027 IEEE International Conference on Machine Learning for Communication and Networking (ICMLCN) on December 31, 2026</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deep learning models, notably Long Short-Term Memory (LSTM), have demonstrated promising performance in channel estimation for high-mobility vehicular environments. However, their black-box nature and architectural overhead limit trustworthiness and efficiency. Classical explainable AI (XAI) methods rely on costly iterative processes, offering only input-level filtering without addressing architectural fine-tuning. To overcome these limitations, this paper proposes the XAI-assisted Recurrent neural network Attribution for Channel Estimation (X-RACE) framework. X-RACE uses a low-complexity, one-shot joint-optimization strategy to simultaneously evaluate and prune irrelevant LSTM input subcarriers and hidden units. Furthermore, we propose novel temporal XAI metrics: Saturation Time, Importance Drift, and Relevance Contrast to characterize the LSTM's learning dynamics and memory convergence. Extensive simulations demonstrate that X-RACE reduces inference complexity by at least 44.1% while improving or preserving Bit Error Rate (BER) performance, outperforming classical XAI schemes.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.50111v1" target="_blank" class="paper-title">Bokeh Effect Rendering with Deep Learning on Smartphone GPUs: Mobile AI 2026 Challenge Report</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Due to the limitations of compact optical systems in mobile cameras, the generation of pronounced Bokeh effects is inherently constrained on mobile devices, thus various computational photography based approaches are used to mimic this effect. This creates a need for efficient deep learning models that are not only performant but can also be deployed on constrained mobile hardware. In this Mobile AI challenge, we address this problem and propose the participants to design fast solutions that can produce shallow depth-of-field photos while running on popular smartphone GPUs from Qualcomm and Arm. For this, the participants were provided with a large-scale EBB! bokeh dataset consisting of 5K shallow / wide depth-of-field image pairs captured using the Canon 7D DSLR camera. The runtime of all models was evaluated on the Snapdragon 8 Elite Gen 5 and Dimensity 9500 chipsets with the Adreno and Mali GPUs, respectively. Top solution proposed in this challenge is able to add pronounced bokeh effect for 1024x1024 px images on both platforms under 50 milliseconds. A comprehensive description of the models developed in the challenge is provided in this paper.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.50103v1" target="_blank" class="paper-title">Real-Time Video Super-Resolution on Smartphone GPUs: Mobile AI 2026 Challenge Report</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Video super-resolution is a popular computer vision problem with a wide range of applications on mobile devices driven by the rapid proliferation of video communication and streaming services. This creates a need for efficient deep learning-based models that are not only performant but can also be deployed on constrained mobile hardware. In this Mobile AI challenge, we address this problem and propose the participants to design fast solutions that can perform real-time video upsampling to HD resolution while running on popular mobile GPUs from Qualcomm and Arm. For this, the participants were provided with the REDS dataset and trained models to do an efficient 4X video upscaling. The runtime of all models was evaluated on the Snapdragon 8 Elite Gen 5 and Dimensity 9500 chipsets with the Adreno and Mali GPUs, respectively. Top solutions proposed in this challenge are able to perform high-quality video upsampling at up to 60 FPS on both platforms while reaching a PSNR score of over 28 dB. A comprehensive description of the models developed in the challenge is provided in this paper.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2509.15798v3" target="_blank" class="paper-title">A Deep-Learning-Based Doubly Robust Test for Granger Causality</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 42 pages. Substantially revised version with updated theoretical results, simulations, and empirical application</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We develop a doubly robust test for Granger noncausality in mean that accommodates nonlinear predictive relationships with multiple lags. The test uses a conditionally centered moment that is doubly robust and Neyman orthogonal. A deep neural network estimates the conditional mean, and a mixture density network estimates the conditional distribution of the lagged predictors used to construct the conditional characteristic function. Under suitable first-stage conditions, we establish uniform first-order equivalence between the feasible and oracle empirical processes without sample splitting or cross-fitting. Localized empirical-process bounds control the first-order plug-in terms, and the interaction remainder is of product order. We derive the null limit of the Kolmogorov-Smirnov statistic, consistency against fixed alternatives, and shifted Gaussian-process limits under $n^{-1/2}$-local alternatives. We establish the validity of a centered independent multiplier bootstrap under correct lag specification and a centered block multiplier bootstrap under dynamic misspecification, both without network retraining. Simulations examine finite-sample size and power across lag orders and dependence settings. An empirical application revisits price-volume predictability in the CSI 300 and Nikkei 225.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.49778v1" target="_blank" class="paper-title">Cryomni: Cryo-EM Foundation Model Using Self-Supervised Learning</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 30 pages, 5 main figures and 10 Extended Data figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Cryo-electron microscopy (cryo-EM) density maps provide a common source of three-dimensional structural information for structure detection and automated model building, but most deep learning methods are developed for a specific downstream task or modeling workflow. How well representations learned from experimental density maps transfer across these tasks remains unclear. Here we present Cryomni, a cryo-EM foundation model that learns transferable representations of molecular structure directly from experimental density maps. Cryomni was pretrained using self-supervised 3D masked autoencoding on approximately 22,000 experimental cryo-EM maps with reported resolutions of 1-10 angstroms. The pretrained model captures local density patterns and their broader structural context, supporting a range of downstream tasks through task-specific fine-tuning. First, Cryomni improved the detection of atoms, amino acids, protein secondary structures and DNA/RNA density. Second, integrating Cryomni into established de novo modeling workflows improved the accuracy of protein backbone tracing and the precision of base assignments in DNA and RNA. Finally, Cryomni enabled more accurate placement of individual subunits during template-based assembly of protein complexes. Together, these findings demonstrate how self-supervised learning can harness the growing archive of experimental cryo-EM maps to advance automated structure determination across molecular scales.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.38246v2" target="_blank" class="paper-title">Outlier Rejection for 3D Imaging Sonar via Isotonic Regression</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted for publication in IEEE Robotics and Automation Letters</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Imaging sonar measurements are prone to outlier contamination caused by multipath and sidelobe effects, making effective outlier rejection critical for reliable perception. Existing rejection methods typically rely on multiview consistency, which demands precise odometry, or cross-modal consistency from an additional 3D sensor. However, neither source is readily available in underwater environments. To address this limitation, this letter presents a single-view outlier-rejection method for 3D imaging sonar observations that leverages consistency from a monocular RGB camera. First, a custom target board visible to both modalities is introduced alongside a circle-center positioning algorithm for robust, automated sonar-camera extrinsic calibration, allowing sonar returns to be transformed into the camera frame. Next, a deep-learning-based monocular depth estimation (MDE) network predicts the order-consistent scene structure. A robust isotonic regression model then maps MDE values to metric sonar depths despite the presence of outliers. The resulting discretized objective is solved to global optimality via dynamic programming. Evaluated through both simulations and real-world pool experiments, the proposed framework demonstrates accurate extrinsic calibration and effective outlier rejection.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2302.04391v13" target="_blank" class="paper-title">The Re-Label Method for Data-Centric Machine Learning</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>In industry deep learning application, our manually labeled data has a certain number of noisy data. To solve this problem and achieve more than 90 score in dev dataset, we present a simple method to find the noisy data and re-label the noisy data by human, given the model predictions as references in human labeling. In this paper, we illustrate our idea for a broad set of deep learning tasks, includes classification, sequence tagging, object detection, sequence generation, click-through rate prediction. The dev dataset evaluation results and human evaluation results verify our idea.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2510.15615v2" target="_blank" class="paper-title">Deep Learning Based Domain Adaptation for Remote Sensing Image Interpretation: A Comprehensive Survey</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 40 pages, 9 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Domain adaptation is a crucial and increasingly important task in remote sensing, aiming to transfer knowledge from a source domain a differently distributed target domain. It has broad applications across various real-world applications, including remote sensing element interpretation, ecological environment monitoring, and urban/rural planning. However, domain adaptation in remote sensing poses significant challenges due to differences in data, such as variations in ground sampling distance, imaging modes from various sensors, geographical landscapes, and environmental conditions. In recent years, deep learning has emerged as a powerful tool for feature representation and cross-domain knowledge transfer, leading to widespread adoption in remote sensing tasks. In this paper, we present a comprehensive survey of significant advancements in deep learning based domain adaptation for remote sensing. We first introduce the preliminary knowledge to clarify key concepts, mathematical notations, and the taxonomy of methodologies. We then organize existing algorithms from multiple perspectives, including task categorization, input mode, supervision paradigm, and algorithmic granularity, providing readers with a structured understanding of the field. Next, we review widely used datasets and summarize the performance of state-of-the-art methods to provide an overview of current progress. We also identify open challenges and potential directions to guide future research in domain adaptation for remote sensing. Compared to previous surveys, this work addresses a broader range of domain adaptation tasks in remote sensing, rather than concentrating on a few subfields. It also presents a systematic taxonomy, providing a more comprehensive and organized understanding of the field. As a whole, this survey can inspire the research community, foster understanding, and guide future work in the field.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2604.12239v4" target="_blank" class="paper-title">Physics-Grounded Monocular Vehicle Distance Estimation Using Standardized License Plate Typography</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 29 pages, 12 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Accurate inter-vehicle distance estimation is a cornerstone of Advanced Driver Assistance Systems (ADAS) and autonomous driving. While LiDAR and radar provide high precision, their high cost prohibits widespread adoption in mass-market vehicles. Monocular camera-based estimation offers a low-cost alternative but suffers from fundamental scale ambiguity. Recent deep learning methods for monocular depth achieve impressive results yet require expensive supervised training, suffer from domain shift, and produce predictions that are difficult to certify for safety-critical deployment. This paper presents a framework that exploits the standardized typography of United States license plates as passive fiducial markers for metric ranging, resolving scale ambiguity through explicit geometric priors without any training data or active illumination. First, a four-method parallel plate detector achieves robust plate reading across the full automotive lighting range. Second, a three-stage state identification engine fusing optical character recognition text matching, multi-design color scoring, and a lightweight neural network classifier provides robust identification across all ambient conditions. Third, hybrid depth fusion with inverse-variance weighting and online scale alignment, combined with a one-dimensional constant-velocity Kalman filter, delivers smoothed distance, relative velocity, and time-to-collision for collision warning. Controlled outdoor experiments over 3,263 frames confirm a mean absolute error of 2.3% at 10 m, continuous distance output during brief plate occlusions, and 94.7% state identification accuracy, outperforming deep learning baselines by a factor of five in relative error.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.49667v1" target="_blank" class="paper-title">Keypoint Matching on Multispectral Images with Rotation Equivariant Feature Representation</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 11 pages, 12 figures, 3 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This paper proposes an approach to learning rotation equivariant features and constructing rotation invariant feature descriptors for building keypoint matches. In recent years, a variety of deep-learning based methods have been proposed to achieve robust keypoint matching on multispectral images. However, they mostly do not model the rotation invariance of feature representation and perform poorly on image pairs undergoing large rotation change. In this paper, we propose an approach, Rotation-equivariance based Feature Representation (ReFR), to construct rotation invariant descriptors for multispectral images. The ReFR approach is composed of three major parts: 1) a joint detection and description network architecture, ReFR-Net; 2) a Rotation-equivariance Magnifying (ReM) loss; and 3) a Quantized Global Orientation Estimation (QGOE) scheme. In ReFR-Net, we employed E(2)-CNNs in a spectral-adaptive architecture to jointly learn rotation equivariant feature representation and detect keypoints on multispectral images. The ReM loss introduces an extra rotated image sample during training and applies separate constraints to individual sub-features of the rotation equivariant features. It enhances the distinctiveness and equivariance of the learned features and reduces the influence of supporting region variation (SRV) noise caused by the change in the sampling area when the image is rotated. The QGOE scheme estimates the global rotation change from the coarse descriptor matching and converts the descriptors to be rotation invariant. Experiments demonstrate that the proposed ReFR achieved state-of-the-art performance for most rotation angles on multiple datasets.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.49433v1" target="_blank" class="paper-title">Weisfeiler-Leman for embedded graphs: Topological message passing on surfaces</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at ICLR 2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We study message passing algorithms for graphs embedded on surfaces. While existing topological deep learning methods view graphs as topological spaces, we make use of the topology of their embeddings. In applications such as drug design, our topological encoding captures crucial stereochemical information beyond connectivity without requiring the full 3D geometry. We incorporate the embedding into message passing using the cyclic order of neighbors at each node, devising three Weisfeiler-Leman (WL) algorithms. We analyze their expressivity and establish a full hierarchy among them. Within this hierarchy, we prove identification of embedded trees and of all embedded graphs, with optimal WL-dimension bounds. We evaluate graph neural networks based on our algorithms on topological property prediction tasks and chirality-sensitive molecular tasks. Our models outperform or approach the best existing models at a fraction of their training time.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.49365v1" target="_blank" class="paper-title">GNNs: Interpolation at depth</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>A surprising discovery of deep learning is that models can generalize better when they are overparameterized beyond the interpolation threshold, where they perfectly fit their training data. Deep graph neural networks (GNNs), by contrast, often fail to interpolate, making it difficult to study this regime through depth. This failure is commonly attributed to oversmoothing or vanishing gradients, but their respective roles remain unclear. We use \emph{interpolation} as a measure of trainability and systematically evaluate batch normalization and common oversmoothing mitigation strategies across three GNN architectures, seven datasets, and depths of up to 64 layers. We find that deep GNNs interpolate most consistently when batch normalization is combined with an identity path (residual or mirrored skips), whereas strategies that alter propagation or the graph do not enable interpolation at depth. Oversmoothing at initialization as measured by rank collapse is common for deep GNNs, but is usually undone early in training when gradients do not vanish. Once a configuration interpolates, additional depth generally does not improve test accuracy for the considered datasets. These results support viewing the difficulty of training deep GNNs as an optimization problem rather than as an unavoidable consequence of oversmoothing.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2601.12325v2" target="_blank" class="paper-title">Hypernetwork-based Convolutions for Multi-Sensor Patch Matching</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Convolutional layers are a core component of deep learning and the cornerstone of convolutional neural networks (CNNs). We propose Hypernetwork-Based Convolutions (HC), a novel appearance-robust 2D convolution layer, and show its applicability to multisensor matching, a fundamental and challenging task due to cross-modal appearance variations. We also introduce HC-Net to compute local image descriptors for matching multisensor images, in which HC layers replace standard convolutions. HC-Net achieves new state-of-the-art performance on the VIS-NIR benchmark, obtaining an FPR95 of 1.15%, and outperforms the previous SOTA on the VIS-LWIR benchmark. Since contemporary multisensor datasets such as VIS-NIR appear saturated, we introduce two more challenging benchmarks: (1) Extended VIS-NIR, a geometrically augmented VIS-NIR, and (2) GAP-VIR, comprising over 500K VIS-IR patch pairs from ground and aerial imagery. HC-Net's margin over current SOTA approaches grows under stronger geometric transformations. We will release the code, datasets, and benchmarks.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.49269v1" target="_blank" class="paper-title">Markov Perfect Industry Dynamics with Deep Learning</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Dynamic oligopoly models are central to assessing how competition and government policies shape the evolution of market structure. Their empirical application, however, has been constrained by the computational complexity of solving Markov perfect equilibrium in industries with many heterogeneous firms. We develop a deep learning method that exploits the ability of neural networks to learn equilibrium value and policy functions across industry states while preserving the information structure and strategic environment of the original equilibrium. In the canonical quality ladder model, our method accurately approximates equilibria in industries with hundreds of firms in minutes. We use the scalability of our method to revisit two economic questions. First, how much information about their competitors do firms need to track to make nearly optimal investment decisions? We find that detailed information about the distribution of competitors remains valuable even in industries with 200 firms. Second, we revisit the welfare implications of carbon pricing in the U.S. cement industry. Extending the analysis of Fowlie et al. (2016) to all 20 regional markets preserves their ranking of alternative carbon policies while increasing the estimated aggregate loss in domestic economic surplus by about a half.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.49116v1" target="_blank" class="paper-title">Towards Generalizable and Explainable End-to-End Sensor Self-Calibration for Safer Vehicle Perception</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 In the process of submission to IEEE Transactions on Intelligent Vehicles</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Vehicle perception sensors require accurate calibration for multi-modal sensor fusion. In practice, such sensors undergo end-of-line calibration. However, mechanical displacement, vibration, and temperature variations can affect their calibration during vehicle operation. Therefore, we consider continuous self-calibration under natural driving conditions. State-of-the-art methods often rely on deep learning, but the training domain can limit their generalization capability. Modeling the risk of such black-box algorithms in terms of a vehicle's operational design domain remains an open question. We propose CaLiCaNet-T, an end-to-end camera-LiDAR self-calibration network using Siamese Vision Transformers and cross-modal attention to jointly estimate intrinsic and extrinsic corrections. We make explainability a design objective alongside calibration accuracy by explicitly supervising camera-LiDAR patch correspondences. Over 12,469 validation windows (KITTI, Waymo, nuScenes), we obtain mean absolute errors of $0.169^\circ$ and 1.15 cm per axis and a mean LiDAR reprojection error of 20.99 px. For the focal lengths and principal point, the average error is 0.64%. Compared to dataset-specific networks trained on the same number of samples per dataset, the combined network reduces mean rotation error by 7.6% to 35.0% and mean translation error by 12.8% to 31.1%. Coherence refinement reduces yaw error from $0.472^\circ$ to $0.228^\circ$ on six Waymo segments with unseen sensor rigs. On PandaSet, zero-shot calibration achieves sub-degree rotation accuracy ($0.886^\circ$). After ten epochs of fine-tuning, we obtain $0.088^\circ$ and 1.49 cm per axis. For extrinsic-only calibration, we obtain lower reprojection errors than BEVCalib on KITTI and nuScenes. Finally, post-hoc attribution shows which camera-LiDAR regions contribute to individual calibration predictions.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.49043v1" target="_blank" class="paper-title">AGAM: Alignment-Gated Momentum For Deep Learning Optimization</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 51 pages, 29 figures, 12 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Momentum-based optimizers underpin modern deep learning training, relying on accumulated past gradients to provide a reliable descent direction. In practice, however, changing local loss geometry and mini-batch noise routinely violate this assumption, causing an optimizer's proposed update direction to become misaligned with the current gradient. We introduce AGAM, a state-preserving, drop-in gating mechanism for momentum-based optimizers, implemented as a two-line modification with minimal computational overhead and no additional hyperparameters. AGAM transiently attenuates the contribution of historical momentum via a tensor-wise, alignment-adaptive gating coefficient. We instantiate AGAM with SGDM, AdamW, and Lion, characterize their exact relationship to quasihyperbolic optimization, and establish a sharp descent certificate for AGAM-SGD. Empirical evaluations across ResNet image classification, MAE ViT pre-training, and LLM fine tuning demonstrate that AGAM-augmented optimizers consistently outperform both their base optimizers and alignment-aware baselines.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2505.03789v3" target="_blank" class="paper-title">A new architecture of high-order deep neural networks that learn martingales</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 19 pages, 3 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>A new deep-learning neural network architecture based on high-order weak approximation algorithms for stochastic differential equations (SDEs) is proposed. The architecture enables the efficient learning of martingales by deep learning models. The behaviour of deep neural networks based on this architecture, when applied to the problem of pricing financial derivatives, is also examined. The core of this new architecture lies in the high-order weak approximation algorithms of the explicit Runge--Kutta type, wherein the approximation is realised solely through iterative compositions and linear combinations of vector fields of the target SDEs.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2604.10609v2" target="_blank" class="paper-title">Self-supervised Pretraining of Cell Segmentation Models</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 19 pages, 6 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Cell instance segmentation is essential for quantitative analysis of cellular morphology and dynamics in microscopy imaging. Deep learning methods have automated and advanced this task, but existing models struggle to generalize across cell types and imaging conditions due to the scarcity of high-quality annotated datasets. Recent approaches address this challenge by initializing models with segmentation-pretrained weights from large-scale natural-image models such as Segment Anything Model (SAM). However, representations learned from natural images often encode object and texture priors that are poorly aligned with microscopy data, which leads to degraded performance. Here we introduce DINOCell, a generalist cell segmentation model that instead leverages self-supervised visual representations from DINOv2, further adapts to microscopy through continued self-supervised pretraining on non-annotated cell images, and fine-tunes for instance cell segmentation. We focus on the more difficult domain of label-free images, which enable cell observation without fluorescent labeling, as these imaging modalities remain particularly challenging for existing segmentation models. On the LIVECell benchmark, DINOCell achieves a SEG score 10.42% higher than leading generalist models, and demonstrates strong zero-shot performance on four out-of-distribution microscopy datasets. We find that self-supervised pretraining is the primary driver of performance improvements, with continued microscopy pretraining providing additional gains on large zero-shot datasets.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2503.10253v6" target="_blank" class="paper-title">PIMRL: Physics-Informed Multi-Scale Recurrent Learning for Burst-Sampled Spatiotemporal Dynamics</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 To appear in AAAI 2026</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deep learning has shown strong potential in modeling complex spatiotemporal dynamics. However, most existing methods depend on densely and uniformly sampled data, which is often unavailable in practice due to sensor and cost limitations. In many real-world settings, such as mobile sensing and physical experiments, data are burst-sampled with short high-frequency segments followed by long gaps, making it difficult to learn accurate dynamics from sparse observations. To address this issue, we propose Physics-Informed Multi-Scale Recurrent Learning (PIMRL), a novel framework specifically designed for burst-sampled spatiotemporal data. PIMRL combines macro-scale latent dynamics inference with micro-scale adaptive refinement guided by incomplete prior information from partial differential equations (PDEs). It further introduces a temporal message-passing mechanism to effectively propagate information across burst intervals. This multi-scale architecture enables PIMRL to model complex systems accurately even under severe data scarcity. We evaluate our approach on five benchmark datasets involving 1D to 3D multi-scale PDEs. The results show that PIMRL consistently outperforms state-of-the-art baselines, achieving substantial improvements and reducing errors by up to 71.3\% in the most challenging settings, which demonstrates the clear advantage of our model. Our work demonstrates the effectiveness of physics-informed recurrent learning for accurate and efficient modeling of sparse spatiotemporal systems.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2506.03177v4" target="_blank" class="paper-title">Deep Learning-Based Breast Cancer Detection in Mammography: A Multi-Center Validation Study in Thai Population</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This study presents a deep learning system for breast cancer detection in mammography, developed using a modified EfficientNetV2-S architecture with enhanced attention mechanisms. The model was trained on mammograms from a major Thai medical center and validated on three distinct datasets: an in-domain test set (9,421 cases), a biopsy-confirmed set (883 cases), and an out-of-domain generalizability set (761 cases) collected from two different hospital networks. The model achieved AUROCs of 0.89 for detecting radiologist-assessed suspicious findings in the in-domain set, 0.96 for biopsy-confirmed cancer, and 0.94 for the out-of-domain set; these reflect three different endpoints and case mixes rather than a performance progression. The system's lesion localization capability, evaluated using the Lesion Localization Fraction (LLF) and Non-Lesion Localization Fraction (NLF), demonstrated robust performance in identifying suspicious regions. Agreement with radiologists, measured by concordance tests, was substantial: 83.5% classification and 84.0% localization concordance for biopsy-confirmed cases, and 78.1% classification and 79.6% localization concordance for out-of-domain cases. The expert radiologists' acceptance rate (including auto-accepted concordant cases) averaged 96.7% for biopsy-confirmed cases and 89.3% for out-of-domain cases. The system achieved a System Usability Scale score of 74.17 at the source hospital and 69.20 at validation hospitals, indicating good usability at the source hospital and acceptable usability, near the scale average of roughly 68, at the validation hospitals. These results demonstrate strong standalone detection and localization performance and high radiologist acceptance, supporting the model's potential to assist mammogram interpretation and enhance breast cancer screening workflows, pending prospective reader studies.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.48250v1" target="_blank" class="paper-title">HyPhAICC v1.0: A Hybrid Physics-AI approach for probability fields advection, application to cloud cover nowcasting</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 35 pages, 22 figures, published in Geoscientific Model Development (2024)</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This work proposes a hybrid approach that combines Physics and Artificial Intelligence (AI) for cloud cover nowcasting. It addresses the limitations of traditional deep learning methods in producing realistic and physically consistent results that can generalise to unseen data. The proposed approach, named HyPhAICC, enforces a physical behaviour. In the first model, denoted HyPhAICC-1, a multi-level advection dynamics is considered as a hard constraint for a trained U-Net model. Our experiments show that the hybrid formulation outperforms not only traditional deep learning methods, but also the EUMETSAT Extrapolated Imagery model (EXIM) in terms of both qualitative and quantitative results. In particular, we illustrate that the hybrid model preserves more details and achieves higher scores based on similarity metrics in comparison to the U-Net. Remarkably, these improvements are achieved while using only one-third of the data required by the other models. Another model, denoted HyPhAICC-2, adds a source term to the advection equation, it impaired the visual rendering but displayed the best performance in terms of Accuracy. These results suggest that the proposed hybrid Physics-AI architecture provides a promising solution to overcome the limitations of classical AI methods, and contributes to open up new possibilities for combining physical knowledge with deep learning models.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2602.23771v5" target="_blank" class="paper-title">VideoPulse: Neonatal heart rate and SpO$_{2}$ estimation from contact free video</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 Revised manuscript with updated methodology, figures, evaluation details, references, ethics and data availability statements. The manuscript has been aligned with the version being prepared for submission to an Journal</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Monitoring of vital signs such as heart rate (HR) and peripheral capillary oxygen saturation (SpO$_{2}$) is crucial for neonatal care. Recently, contact-free methods like remote photoplethysmography (rPPG) have gained traction as an alternative to conventional contact-based devices, since they reduce the risk of injury, stress or infection. However, these methods are rarely validated across varied populations and realistic conditions, and contactless neonatal SpO$_{2}$ measurement is severely underexplored. In this work we propose a novel deep learning rPPG pipeline, VideoPulse, for neonatal HR and SpO$_{2}$ estimation from facial video. The pipeline utilizes a three-dimensional convolutional neural network for HR estimation and extends it to SpO$_{2}$ regression. To improve model training, we perform face alignment to handle orientation variations, incorporate a generative adversarial network for reference signal denoising, and account for class imbalances. Our pipeline was evaluated on the NBHR neonatal dataset, using short 2 s windows, and achieved a mean absolute error of 2.97 bpm for HR and 1.69% for SpO$_{2}$, outperforming current methods. Furthermore, we collect our own dataset of video recordings from 52 neonates at varied orientations. The NBHR-trained HR model achieved 5.34 bpm without fine-tuning, wihle the NBHR-pretrained SpO$_{2}$ model achieved 1.68% after fine-tuning on our dataset. Our work pioneers SpO$_{2}$ estimation on neonates, and demonstrates that HR and SpO$_{2}$ can be reliably estimated from short facial videos, further enabling the shift towards contactless vital sign monitoring.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.48056v1" target="_blank" class="paper-title">Discrete Optimization, Continuous Proxies and Machine Learning Best Practice for RLHF and Fast Indexes</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Improving many deployed machine learning systems can be viewed as discrete combinatorial optimization. Large language models take a discrete combinatorial input (a sequence of tokens) and must quickly map it to a discrete combinatorial output (another sequence of tokens). Similarly, personalization and recommender systems take a sequence of discrete events and quickly map it to a discrete combinatorial output (a list of recommendations or personalization settings). Yet deep learning tooling---the key technology behind modern language models and personalization systems---is built around automatic differentiation, which is fundamentally suited to continuous optimization. This raises two central questions: How can continuous optimization (using derivatives) be used to solve discrete combinatorial optimization problems? And is the success of current systems based in part on optimizing continuous proxies rather than the true combinatorial objective? This paper introduces the surrogate and snap algorithm (S&S), connects it to the straight-through estimator and Gumbel-Softmax, and contrasts this family with discrete search algorithms such as tabu search, simulated annealing, and genetic algorithms. We argue that policy-relaxation algorithms (including REINFORCE-based methods such as GRPO) belong in the search category with respect to the action space: they differentiate the policy rather than the reward, and interact with the reward only through sampled values. The two families play fundamentally different roles. Surrogate-based methods use the continuous structure of an extension of the reward to locate good discrete actions either as a final solution or as a starting point for local search. Search and policy-relaxation methods optimize the true discrete objective directly, but must explore an enormous action space from values alone.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.16796v2" target="_blank" class="paper-title">Generative Deep Learning for CSI Feedback in Massive MIMO via Channel Distribution Prediction</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Existing deep-learning-based channel state information (CSI) feedback methods reduce feedback overhead by compressing high-dimensional CSI into low-dimensional representations and/or exploiting historical CSI to predict future CSI. However, these methods may become unreliable when user equipment (UE) suddenly changes its motion. To address this issue, we propose a prediction-aided coding (PAC) framework for generative CSI feedback, which adaptively encodes CSI based on predicted channel/CSI distributions and the observed CSI in real time. Each CSI frame is represented by multiple CSI tokens obtained without using historical CSI, making token generation robust to abrupt UE motion. In the first stage, the conditional distribution, instead of a deterministic value, of the next-frame CSI tokens is predicted based on historical tokens. In the second stage, once the next frame arrives, the predicted distribution is used for variable-length entropy coding of its CSI tokens. To further reduce feedback overhead and inference latency, we propose efficient designs for both stages. For the first stage, a customized causal Transformer with a new positional embedding strategy accurately predicts next-frame token probabilities. For the second stage, a parallel causal decoding strategy reduces the inference latency caused by sequential token decoding. Extensive experiments show that, compared with existing history-aware baselines, PAC-Seq reduces feedback overhead by approximately 54.8% to 82.7% while achieving comparable or higher reconstruction accuracy. Additionally, PAC maintains CSI reconstruction accuracy under random-walk trajectories, whereas existing history-aware baselines suffer sharp degradation in reconstruction accuracy.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47990v1" target="_blank" class="paper-title">MAD: A New Dataset and Challenge for Maintenance Action Understanding</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Reliable automation of maintenance tasks is a key step toward scalable AI assistant guidance and safer technical work, but deep learning methods are constrained by the lack of datasets that reflect real, tool-heavy procedures in unconstrained environments. To facilitate progress in this domain, we present the Maintenance Actions Dataset (MAD), a large-scale egocentric dataset of maintenance actions recorded with head-mounted cameras across diverse workshop settings and devices. MAD contains over 10,000 trimmed videos, each annotated with fine-grained labels specifying the action verb, active tool, serviced device, and number of hands involved. To support the study of complex hand-tool interactions under heavy occlusion, we provide dense frame-level segmentation masks for hands, active tool, and serviced device, together with bounding boxes for active tool and serviced device, for a subset of the video clips. These annotations are generated using a human-in-the-loop pipeline. We establish benchmarks for active tool and serviced-device detection, entity segmentation, and action recognition. We evaluate representative baselines for each benchmark, highlighting substantial challenges in fine-grained maintenance action understanding, a first step toward understanding full maintenance workflows. The dataset, annotation tool, and code can be found here: https://deep-vision-lab.github.io/MAD/</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47867v1" target="_blank" class="paper-title">OCR Without Neural Nets</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 Technical report. Code available at https://github.com/YesianRohn/ocr-without-neural-nets and online demo at https://huggingface.co/spaces/Yesianrohn/ocr-without-neural-nets</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deep learning has transformed optical character recognition (OCR), yet much of the process by which a machine reads remains hidden inside a black box. OCR Without Neural Nets is an ambitious experiment in making the entire act of reading open to inspection. We return to classical image processing to explore how far we can take a simple visual intuition. The shapes of characters and the spaces between them provide clues to both what we are reading and where one character ends and the next begins. With fonts as its only training data, our reader outperforms Tesseract on 16 of 35 tasks across three public benchmarks, while Tesseract leads overall. The value of an explicit model extends beyond its accuracy. We can trace a transcription back to the image and test competing explanations for an error. We release the full implementation and a browser demo so that anyone can study how the system works and build on it.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47796v1" target="_blank" class="paper-title">Heterogeneous Joint Detection for Uplink NOMA with Coexisting Semantic and Bit Users</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 This paper has been accepted by IEEE Transactions on Wireless Communications</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>As semantic communications emerge as a native-AI paradigm for 6G, the coexistence of semantic users (SUs) and bit users (BUs) is envisioned as a critical transitional phase. However, existing non-orthogonal multiple access (NOMA) schemes primarily rely on successive interference cancellation (SIC), which suffers from high latency and error propagation problems, particularly when disentangling continuous semantic features from discrete digital symbols. To address these limitations, we propose heterogeneous joint NOMA (HJ-NOMA), an uplink framework designed to accommodate the coexistence of a BU and an SU under both additive white Gaussian noise and fading channels. HJ-NOMA is realized through a deep learning-based parallel detection network that enables the reliable semantic recovery and accurate symbol detection without resorting to SIC. Specifically, a dual-stream pre-processor first extracts the modality-specific features, followed by a vision transformer (ViT)-based backbone for collaborative interference mitigation. To enable reliable symbol-wise demodulation for the BU, a heterogeneous symbol alignment module (HSAM) restores the temporal structure of symbols by projecting compressed symbol features back into the temporal domain. The detection network is further driven by a physical consistency objective that incorporates the SIC constraint in a differentiable manner, thereby coupling the optimization of two users. Simulation results demonstrate that HJ-NOMA significantly outperforms various homogeneous and heterogeneous multi-user schemes across different channel and bandwidth scenarios, effectively breaking the robustness and generalization bottlenecks of heterogeneous NOMA.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.15165v2" target="_blank" class="paper-title">Evaluation of nnU-Net for FCD II Lesion Segmentation in FLAIR MRI</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 4 pages, 2 figures, 4 tables. Accepted version; published in the proceedings of the 48th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC 2026), Toronto, Canada (oral presentation). v2: added IEEE copyright notice, publication details and DOI. Code: https://github.com/YassienTawfikk/nnU-FCD</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Epilepsy is one of the most common neurological disorders worldwide. Focal Cortical Dysplasia (FCD) is a major cause of drug-resistant epilepsy, often presenting as subtle lesions on MRI scans. While deep learning shows promise for automated FCD segmentation, existing methods achieved limited performance and used inconsistent dataset splits that prevent reproducible comparison. In this study, we propose an nnU-Net-based approach for automated FCD segmentation using the Bonn FCD Type II dataset. To improve model performance, our proposed approach employs oversampling of underrepresented FCD Type II radiological features and uses extensive augmentation during the training phase. We achieved an average validation Pseudo Dice of 0.56 compared to 0.45 in prior work, demonstrating significant performance improvement. This work provides the first complete evaluation on the dataset's standard train/test split, reporting both validation and test set performance to establish a reproducible benchmark for future method comparison. By providing both improved segmentation performance and a standardized evaluation framework, our work advances automated FCD segmentation toward better presurgical evaluation and improved outcomes for patients with drug-resistant epilepsy.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47737v1" target="_blank" class="paper-title">Lightweight Deep Learning for Wind Power Forecasting: An Efficient Decoupled Spatio-Temporal Adaptive Network</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Accurate wind power forecasting is essential for improving the efficiency, reliability, and stability of modern power grids, enabling better scheduling, load balancing, and renewable energy integration. However, existing deep learning models face critical challenges in practical deployment: (1) underutilization of spatial dependencies among turbines, (2) difficulty in modeling non-stationary temporal dynamics, and (3) high computational cost, which limits use in remote or resource-constrained wind farms. To address these issues, we propose DSTA-Net, a lightweight and efficient deep learning framework tailored for wind power forecasting. DSTA-Net introduces a Decoupled Intrinsic-Dynamic Representation Learning (DIDRL) mechanism to separately model intrinsic spatial-temporal patterns and dynamic fluctuations. Additionally, we incorporate a lightweight WindCode module that compresses representations and enables fast inference, significantly reducing computational overhead. Extensive experiments on real-world wind farm data demonstrate that DSTA-Net achieves state-of-the-art forecasting accuracy while using only 4% of the FLOPs and 35% of the latency compared to existing leading models. These results highlight its strong potential for real-time, on-site deployment in engineering applications.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47679v1" target="_blank" class="paper-title">Distilling vision-language models into satellite classifiers without expert labels as training targets</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Satellite imagery provides a nearly continuous record of human activities and environmental change across the Earth. However, extracting information from this record using deep learning generally requires experts to annotate large numbers of images for each new application. Here we show that vision-language models can interpret written descriptions of environmental targets and supply the training labels of satellite image classifiers. We distil the interpretations of four vision-language models into lightweight classifiers and evaluate them against independent expert observations. Across seven selected applications, the classifiers achieve a mean area under the receiver operating characteristic curve of 0.84-0.86, compared with 0.86 when trained directly on expert labels. In a separate test specified before labelling, our approach outperforms four alternative methods on three of four targets. Our results suggest that knowledge expressed in natural language can reduce the need for expert annotation when developing new applications of satellite imagery.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2601.14475v2" target="_blank" class="paper-title">Real-Time Wildfire Localization on the NASA Autonomous Modular Sensor using Deep Learning</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 17 pages, published at AIAA SciTech 2026. v2 corrects the code and dataset links and the training and test patch counts. Results unchanged</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>High-altitude, multi-spectral, aerial imagery is scarce and expensive to acquire, yet it is necessary for algorithmic advances and application of machine learning models to high-impact problems such as wildfire detection. We introduce a human-annotated dataset from the NASA Autonomous Modular Sensor (AMS) using 12-channel, medium to high altitude (3 - 50 km) aerial wildfire images similar to those used in current US wildfire missions. Our dataset combines spectral data from 12 different channels, including infrared (IR), short-wave IR (SWIR), and thermal. We take imagery from 20 wildfire missions and randomly sample small patches to generate over 4000 images with high variability, including occlusions by smoke/clouds, easily-confused false positives, and nighttime imagery. We demonstrate results from a deep-learning model to automate the human-intensive process of fire perimeter determination. We train two deep neural networks, one for image classification and the other for pixel-level segmentation. The networks are combined into a unique real-time segmentation model to efficiently localize active wildfire on an incoming image feed. Our model achieves 96% classification accuracy, 74% Intersection-over-Union(IoU), and 84% recall surpassing past methods, including models trained on satellite data and classical color-rule algorithms. By leveraging a multi-spectral dataset, our model is able to detect active wildfire at nighttime and behind clouds, while distinguishing between false positives. We find that data from the SWIR, IR, and thermal bands is the most important to distinguish fire perimeters. Our code and dataset can be found here: https://github.com/nasa/Autonomous-Modular-Sensor-Wildfire-Segmentation/tree/main and https://drive.google.com/drive/folders/1-u4vs9rqwkwgdeeeoUhftCxrfe_4QPTn?usp=drive_link</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47478v1" target="_blank" class="paper-title">Evaluating Machine Approaches for Electrical Transmission Tower Detection from Optical Imagery</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 33 pages including Supporting Information. The main text has 7 figures and 2 tables, and the Supporting Information has 1 figure and 3 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Critical infrastructure faces constant risk from natural disasters. Vulnerability modeling requires detailed and current knowledge of asset locations and their surrounding land cover, yet reliable inventories remain incomplete for many countries. Automated detection of electrical transmission towers offers promise, but existing methods do not generalize to the resolution and viewing geometry of nationally available optical sources. This study evaluates seven deep learning models (YOLOv8m, YOLOv9m, YOLOv10m, YOLOv11m, RetinaNet, Faster R-CNN, DETR), comparing performance against existing OpenStreetMap inventories. We also contribute an annotated dataset of 1,742 transmission tower instances across 5,044 images, drawn from ten balancing authorities across the United States. YOLOv8m scored highest on detecting tower centroids, at 85.5 percent, and had a 64.6 percent intersection-over-union score. For nine tested areas, we found every model displayed 12 to 48 percent superior performance on the higher voltage lines (345 kV and above) compared to lower voltage lines.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47429v1" target="_blank" class="paper-title">Quantum-Inspired Spectral-Spatial Pyramid Network for Hyperspectral Image Classification</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 This version includes an erratum to the original publication</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Hyperspectral image (HSI) classification aims at assigning a unique label for every pixel to identify categories of different land covers. Existing deep learning models for HSIs are usually performed in a traditional learning paradigm. Being emerging machines, quantum computers are limited in the noisy intermediate-scale quantum (NISQ) era. The quantum theory offers a new paradigm for designing deep learning models. Motivated by the quantum circuit (QC) model, we propose a quantum-inspired spectral-spatial network (QSSN) for HSI feature extraction. The proposed QSSN consists of a phase-prediction module (PPM) and a measurement-like fusion module (MFM) inspired from quantum theory to dynamically fuse spectral and spatial information. Specifically, QSSN uses a quantum representation to represent an HSI cuboid and extracts joint spectral-spatial features using MFM. An HSI cuboid and its phases predicted by PPM are used in the quantum representation. Using QSSN as the building block, we further propose an end-to-end quantum-inspired spectral-spatial pyramid network (QSSPN) for HSI feature extraction and classification. In this pyramid framework, QSSPN progressively learns feature representations by cascading QSSN blocks and performs classification with a softmax classifier. It is the first attempt to introduce quantum theory in HSI processing model design. Substantial experiments are conducted on three HSI datasets to verify the superiority of the proposed QSSPN framework over the state-of-the-art methods.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47364v1" target="_blank" class="paper-title">Toward Resilient Network Security: A Deep Learning Approach to Predicting DDoS-Induced Server Downtime</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 6 pages, 6 figures, 3 tables. Accepted and presented at the 29th International Conference on Computer and Information Technology (ICCIT 2026), Cox's Bazar, Bangladesh, 18-20 December 2026</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Distributed Denial-of-Service (DDoS) attacks can overwhelm servers with malicious traffic and cause sudden downtime that is difficult to anticipate with conventional monitoring. We propose a deep learning framework that identifies, from short windows of server and network monitoring data, attack conditions that lead to server downtime. Rather than relying on public datasets, we built a physical testbed - an Apache2 web server on a Raspberry Pi - and generated our own dataset of benign (TCP, UDP, and HTTP) and UDP-flood DDoS traffic using the Low Orbit Ion Cannon (LOIC) tool, with server and network performance monitored by PRTG. We propose a hybrid model that combines transformer-based self-attention with a bidirectional long short-term memory (BiLSTM) network. Under window-level five-fold cross-validation, the model outperforms CNN, CNN-LSTM, BiLSTM, and Transformer baselines, with 95.4% accuracy and 93.7% precision. Under the session-independent cross-validation, it still achieves the highest F1-score among the compared models, with 87.2% accuracy.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.03858v2" target="_blank" class="paper-title">Retrieval-Centric Deep Learning in Growing Nonparametric Neural Networks</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted to NeurIPS 2026</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We investigate a general-purpose layer for deep learning that, instead of compressing arbitrary-size training data into fixed-size weight matrices, stores a new pair of key-value representations for every data point during training, and retrieves and recombines these representations through an attention mechanism at inference time - resulting in a growing neural net (NN). While Irie et al. (arXiv:2202.05798) have put forward this perspective from the classic duality expressing any linear layer in a deep NN trained by gradient descent as linear attention (LA) over the training data points, replacing LA by more powerful attention functions, as they suggest, turns out to be non-trivial: we show that naively applying learning rules from the LA case to advanced kernels does not lead to principled optimization. Here we fill this gap and develop functional gradient-based learning rules for kernelized attention layers, based on radial basis function (RBF) and softmax-like kernels - establishing the principled "retrieval-centric deep learning" (RCDL) paradigm. Empirically, we demonstrate the promising performance and learning-efficiency of RCDL on image classification and synthetic teacher-student learning tasks. Moreover, we show that replacing LA in the dual form of NNs by advanced LA variants, namely MesaNet/DeltaNet, yields a formal connection to recently proposed optimizers for conventional fixed-size NNs, offering a novel perspective on deep learning optimization.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.47034v1" target="_blank" class="paper-title">LoRA Fine-Tuning of Small Language Models for CWE-Aware Software Vulnerability Detection: A Comparative Study of Four Instruction-Tuned Models</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 6 pages, 3 tables. Accepted version. Presented at the 3rd International Conference on Cybersecurity, Privacy, and Digital Trust (BuildSEC 2026), University of Peradeniya, Sri Lanka, December 2026</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Software vulnerability detection at function level remains a high-value but unreliable target for deep learning, and large language models that improve accuracy are often too costly or too slow for CI/CD pipelines, on-premise audits, or regulated environments. We fine-tune four general-purpose instruction-tuned small language models (SLMs), Qwen2.5-1.5B-Instruct, Gemma-2-2B-it, Llama-3.2-1B-Instruct, and SmolLM2-1.7B-Instruct, with one LoRA adapter each on a CWE-enriched C/C++ corpus derived from DiverseVul, and evaluate every model before and after fine-tuning on the same fixed 200-sample held-out test set. We report a label-based view (vulnerable/safe verdict and CWE exact match) and a semantic-similarity view (Sentence-BERT cosine similarity and BERTScore F1). Averaged across the four models, fine-tuning raises classification accuracy by 15.4 percentage points over the parseable subsets (from 6.8% to 63.6% when all 200 items are scored and unparseable outputs count as wrong), mean cosine similarity from 0.523 to 0.785, and mean BERTScore F1 from 0.816 to 0.937. CWE exact-match accuracy rises from 0.0% to an average of 25.75%, with a best of 40.0% for Gemma-2-2B-it. No fine-tuned model exceeds the F1 of a trivial always-vulnerable predictor (0.697), although three of four clearly exceed its accuracy and precision. GPT-4o-mini, evaluated without fine-tuning as an external reference, attains the highest coarse F1 (0.7229) among the fine-tuned and reference conditions but a CWE exact-match accuracy of only 8.5%. Much of the gain reflects learning the output format, and the results describe relative responsiveness to a shared fine-tuning recipe rather than deployment-grade detection accuracy.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2102.00225v23" target="_blank" class="paper-title">Learning from Human Correction</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>In industry NLP application, our manually labeled data has a certain number of noisy data. We present a simple method to find the noisy data and relabel them manually, meanwhile we collect the correction information. Then we present novel method to incorporate the human correction information into deep learning model. Human know how to correct noisy data. So the correction information can be inject into deep learning model. We do the experiment on our own text classification dataset, which is manually labeled, because we need to relabel the noisy data in our dataset for our industry application. The experiment result shows that our learn-on-correction method improve the classification accuracy from 91.7% to 92.5% in test dataset. The 91.7% accuracy is trained on the corrected dataset, which improve the baseline from 83.3% to 91.7% in test dataset. The accuracy under human evaluation achieves more than 97%.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.19988v2" target="_blank" class="paper-title">KneeFS-Net: A Lightweight Deep Learning Model for Knee Osteoarthritis Severity Assessment with Cross-Domain External Validation</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 23 pages, 6 figures, 4 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Knee osteoarthritis (OA) grading from radiographs using the Kellgren-Lawrence (KL) scale requires expertise that may be scarce. We present KneeFS-Net, a lightweight ordinal grader (0.8 million parameters; 0.33 GFLOPs) combining spatial, Fourier and state-space features with landmark-guided attention. On the Osteoarthritis Initiative (OAI) test set, KneeFS-Net achieved a quadratic weighted kappa (QWK) of 0.863, mean absolute error (MAE) of 0.325 and 97.2% within-one-grade accuracy, comparable to models with 9-35-fold more parameters. We evaluated cross-population generalization on two Bangladeshi cohorts, a single-center hospital cohort and a multi-center teleradiology cohort. Without further training or adaptation, the OAI-trained model achieved QWK 0.803, MAE 0.339 and 98.2% within-one-grade accuracy on its hospital cohort, declining to QWK 0.656 and MAE 0.522 on multi-center teleradiology images. Self-supervised pretraining on 6,092 unlabeled radiographs followed by joint fine-tuning achieved QWK 0.823, MAE 0.329 and 99.7% within-one-grade accuracy in cross-validation. These findings demonstrate accurate, efficient KL grading and potential adaptation to new populations with limited annotation.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.46860v1" target="_blank" class="paper-title">How Much of the Night Do You Need? Task-Specific Temporal Budgeting for Polysomnography Prediction with Foundation Models</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 Under peer review</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Overnight polysomnography (PSG) captures physiological dynamics from micro-events of seconds to sleep architecture spanning hours, yet how much temporal context deep-learning predictions require, and how this varies across different tasks, remains unclear, with consequences for performance and computational cost. We study this systematically across seven clinical and demographic tasks in ~16,000 subjects from four National Sleep Research Resource cohorts, using a pretrained SleepFM encoder with three sequence heads (bidirectional LSTM, Transformer, mean pooling) at six context lengths (30 s to 240 min). Our results distinguish context-sensitive tasks, which demand longer temporal context, from those whose performance can be recovered using short contexts and inference-time aggregation, without extended modeling. Performance follows power-law scaling, letting expensive long-context accuracy be predicted from inexpensive short-context models with high fidelity, and clarifying when longer context justifies its cost.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.46806v1" target="_blank" class="paper-title">Tropical Cyclone Recurving Detection Using Deep Learning</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This study investigates a deep learning-based temporal anomaly detection framework for identifying tropical cyclone recurving events from cyclone-centred infrared satellite imagery. A shared ImageNet-pretrained ResNet50 backbone extracts features from image pairs separated by three hours. The extracted features are concatenated, projected into a 2048-dimensional embedding space and $L_2$-normalized. Feature adaptation combines a compactness objective with an Elastic Weight Consolidation (EWC)-inspired regularizer to learn a normal-reference representation. Anomaly scores are then computed using the mean Euclidean distance to the two nearest reference embeddings. The framework is evaluated on twelve tropical cyclones, with four used for normal-reference training and eight for testing. For each test sequence, the maximum anomaly score is selected as a candidate temporal anchor and compared with the available reference recurving annotations. Exact temporal alignment is obtained for four cyclones, while seven exhibit a discrepancy of no more than three hours. These results indicate the potential of satellite-based temporal anomaly analysis using deep learning for retrospective recurving localization.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.46388v1" target="_blank" class="paper-title">An Empirical Study of Machine Unlearning in Visual Malware Family Classification</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deep learning-based visual malware analysis has improved significantly by leveraging image representations of executable binaries. However, the growing demand for privacy-preserving and trustworthy Machine Learning (ML) has necessitated the requirement for models that can selectively forget previously learned information without needing complete retraining. Although Machine Unlearning (MU) has achieved considerable attention in recent years, its application to the visual malware analysis domain remains mostly unexplored, specifically in adversarial settings involving poisoned training samples. This paper investigates the applicability and effectiveness of Machine Unlearning in deep learning-based visual malware classification using the NegGrad and NegGrad+ algorithms. We first evaluate class-wise unlearning to understand the ability of these methods to selectively remove knowledge associated with the targeted malware class without adversely affecting the utility of retained classes. We further extend the study to adversarial environments by injecting noise into high-confidence training samples from each malware family to assess whether the influence of poisoned data can be eliminated via machine unlearning. We analyze classification performance, confusion matrices, prediction confidence distributions, and layer-wise weight variations to evaluate the effectiveness of the approach. Experimental results reveal that both NegGrad and NegGrad+ substantially suppress the model's predictive performance on the targeted poisoned forget set by reducing forget accuracy. However, NegGrad+ preserves higher model utility by improving test accuracy from 68.35% to 87.99% and retaining accuracy from 68.90% to 87.65% while the forgetting level is slightly better than NegGrad.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.46177v1" target="_blank" class="paper-title">Explainable Multiclass Classification of Hematological Malignancies with Quantitative Attribution Analysis</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 15 pages, 7 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Microscopic classification of hematological malignancies relies on the identification of distinctive cellular and tissue morphological features. Although deep learning has advanced automated hematological image classification, the morphological complexity of different malignancies and the interpretability of model predictions remain important challenges. This study presents an integrated deep learning framework for multiclass classification of hematological malignancies and quantitative assessment of model explanations. A dataset comprising 32,715 microscopic images from five public collections was organized into seven categories encompassing leukemia, lymphoma, multiple myeloma, and healthy blood cells. Three pretrained convolutional neural networks, GoogLeNet, ResNet-50, and EfficientNet-B0, were evaluated through stratified three-fold cross-validation followed by held-out testing. Among the three architectures, ResNet-50 achieved the highest classification accuracy (98.68%) and macro-averaged F1 score (98.49%) on 4,909 test images, outperforming GoogLeNet (97.17%) and EfficientNet-B0 (96.64%) in overall accuracy. ResNet-50 also attained the highest F1 score across all seven categories. To examine the faithfulness of model explanations, Grad-CAM, Grad-CAM++, LIME, and SHAP-BPT were quantitatively evaluated using insertion and deletion metrics on a class-balanced subset of 175 test images. SHAP-BPT achieved the highest mean insertion AUC for GoogLeNet (0.8857) and ResNet-50 (0.8355), whereas Grad-CAM achieved the highest value for EfficientNet-B0 (0.8688). SHAP-BPT consistently yielded the lowest mean deletion AUC across all three architectures. These findings demonstrate the effectiveness of ResNet-50 for multiclass hematological image classification and highlight the dependence of attribution faithfulness on the underlying architecture and evaluation criterion.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2605.00448v3" target="_blank" class="paper-title">CT-Lite: Resource-Efficient Multimodal Chest CT Analysis from JPEG-Compressed Volumes</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deep learning-based CT analysis is constrained by the computational cost and bandwidth of uncompressed volumetric data, despite its rich diagnostic information. To support low-resource deployment, this paper presents a systematic approach of learning thoracic abnormality detection from JPEG-compressed CT. A novel knowledge distillation framework, named, feature attention style transfer (FAST), transfers both activation patterns and structural relationships from uncompressed CT representations to a spatiotemporal visual encoder operating on compressed inputs. The proposed FAST combines Gram-matrix-based attention-style preservation with dual-attention feature alignment. Furthermore, structured factorized projection (SFP) is introduced using Block Tensor Train decomposition to replace dense projection layers of contrastive learning, reducing projection-head parameters by almost half. The proposed pipeline, CT-Lite, integrates FAST and SFP with a SigLIP-based multimodal objective function. Experiments on CT-RATE, NIDCH and RAD-ChestCT datasets show that CT-Lite achieves AUROC, macro-averaged weighted F1-score and accuracy within 4.6-7.7%, 3.5-9.9% and 3.8-11.9%, respectively, of the uncompressed-input baseline. In addition, the performance of CT-Lite is much better than that of the existing models, CT-CLIP and COLIPRI, fine-tuned on compressed CT. These results highlight the potential of CT-Lite for deep learning based medical image analysis in resource-constrained settings.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.46095v1" target="_blank" class="paper-title">Tail-aware canopy height mapping reveals slope-dependent underestimation of National Forest Inventory tree heights in broadleaf forests</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 34 pages, 14 figures, 7 tables, including the appendix</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>National-scale evaluation of the accuracy of field-measured National Forest Inventory (NFI) tree heights remains limited. Deep learning-based canopy height maps (CHMs) can provide an independent reference for evaluating NFI accuracy, but predictions become unreliable in the tails of the height distribution, where training samples are sparse. We developed the Residual-corrected Adaptive Regression Ensemble (RARE) and applied it to a U-Net for canopy height mapping across the Republic of Korea, using Google Satellite Embedding as input and Global Ecosystem Dynamics Investigation (GEDI) data as the target. RARE uses inter-model disagreement as a proxy for data sparsity to adaptively reweight ensemble members and apply residual correction in sparsely sampled regions. In the GEDI-based evaluation, U-Net predictions without RARE began to saturate above 30 m. RARE reduced saturation and lowered balanced mean absolute error (bMAE) from 5.46 to 5.22 m, while MAE increased from 3.43 to 3.49 m and $R^2$ decreased from 0.72 to 0.70. When evaluated against independent airborne laser scanning (ALS) data, our GEDI-based CHM with RARE achieved a bMAE of 8.84 m, MAE of 3.34 m and $R^2$ of 0.37. Its bMAE was substantially lower than that of existing global CHMs (11.77-16.46 m) and our GEDI-based CHM without RARE (10.68 m). Nationwide, CHM values exceeded NFI height measurements by an increasing margin as slope increased. Using independent ALS data to determine the source of this discrepancy, we found that NFI heights were underestimated in broadleaf forests on slopes steeper than 15 degrees, with underestimation increasing with slope. These forests account for 39.9% of the forest area in the Republic of Korea, so NFI bias is likely to affect downstream applications such as the National Greenhouse Gas Inventory.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2407.04057v2" target="_blank" class="paper-title">TALENT: A Tabular Analytics and Learning Toolbox</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Tabular data is a prevalent source in machine learning. While classical methods have proven effective, deep learning methods for tabular data are emerging as flexible alternatives due to their capacity to uncover hidden patterns and capture complex interactions. Considering that deep tabular methods exhibit diverse design philosophies, including the ways they handle features, design learning objectives, and construct model architectures, we introduce TALENT (Tabular Analytics and LEarNing Toolbox), a versatile toolbox for utilizing, analyzing, and comparing these methods. TALENT includes over 35 deep tabular prediction methods, offering various encoding and normalization modules, all within a unified, easily extensible interface. We demonstrate its design, application, and performance evaluation in case studies. The code is available at https://github.com/LAMDA-Tabular/TALENT.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2606.31394v3" target="_blank" class="paper-title">Resolving superposition uncovers biological relationships encoded by deep learning models</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 14 pages of main text with 6 figures, 49 pages in total including Methods, Extended Data and Supplementary Information, preprint. Substantially revised and expanded to cover eight neural networks across four biological modalities, with new theoretical and experimental analyses of the trade-off between pretraining performance and downstream biological inference</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Biological foundation models often excel at their original tasks. However, simple baselines have repeatedly outperformed them on others. Here we offer a geometric explanation for this paradox. We show that superposition, whereby neural networks use overlapping directions to encode more concepts than they have dimensions, can distort representational distances and compromise biological inference. Across eight deep-learning models, including five foundation models, we resolved superposition using only each model's representations. This improved image-based prediction of cell viability, protein retrieval by function and fold, cell-type retrieval across 14 human atlases and identification of exon-containing regions in seven species. Progressively restoring superposition diminished these gains yet improved pretraining performance in all five foundation models. This trade-off held in 52 of 54 model-dataset comparisons. Randomizing only the signs of the overlaps largely eliminated it. In ESM2, full restoration reversed 89-97% of protein-fold corrections across three holdout splits, compared with 7-22% after sign randomization. Training may therefore favour forms of superposition that benefit the original task while hindering downstream inference. Resolving superposition reveals biological structure already encoded by neural networks.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2410.09824v7" target="_blank" class="paper-title">LLM-Based Multi-Agent Systems are Scalable Graph Generative Models</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 Corrected the CiteSeer test set and updated Tables 2 and 11. Appendix G explains the corrections. GAG remains first on CiteSeer by GEM</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The structural properties of naturally arising social graphs are extensively studied to understand their evolution. Prior approaches for modeling network dynamics typically rely on rule-based models, which lack realism and generalizability, or deep learning-based models, which require large-scale training datasets. As abstract graph representations of entity-wise interactions, social graphs present an opportunity to explore network evolution mechanisms through realistic simulations of human-item interactions. Leveraging the pre-trained social consensus knowledge embedded in large language models (LLMs), we present GraphAgent-Generator (GAG), a novel simulation-based framework for dynamic, text-attributed social graph generation. GAG simulates the temporal node and edge generation processes for zero-shot social graph generation. The resulting graphs adhere to seven key macroscopic network properties. On CiteSeer, GAG leads the best baseline by 9.12% in graph expansion. Through the node classification benchmarking task, we validate that GAG effectively captures the intricate text-structure correlations in graph generation. Furthermore, GAG supports generating graphs with up to nearly 100,000 nodes or 10 million edges through large-scale LLM-based agent simulation with parallel acceleration, achieving a minimum speed-up of 90.4%. The source code is available at https://github.com/Ji-Cather/GraphAgent.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.45924v1" target="_blank" class="paper-title">Scalable photonic neural processing on networking chiplets</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Modern large-scale artificial intelligence (AI) systems rely on thousands of electronic processors interconnected by optical networks, collectively operating as a single computer. Yet these networks primarily transport rather than process information. Here we demonstrate a scalable photonic computing architecture based on optical networking chiplets, in which light enables both communication and computation. We construct a programmable system integrating semiconductor membrane laser arrays, a reconfigurable Mach-Zehnder interferometer mesh, silicon photonic receivers, field-programmable electronics and error-tolerant software. Streaming both operands of matrix multiplication across wavelength, space and time enables products between dynamically changing matrices. Using this system, we execute pretrained transformer language models with over 100 million parameters, including GPT-2 and OPT-125M, performing both dynamic matrix products within attention as well as conventional linear projections on photonic hardware. The same system supports deep learning, generative AI, spiking neural networks, reservoir computing, combinatorial optimization and probabilistic computing, and switches between data transmission and computation along a common optical path. Expanding wavelength and spatial dimensions together increases parallel multiplications quadratically while input modulators grow linearly, allowing throughput and energy efficiency to improve by adding chiplets without increasing the number of modulators per chiplet. System-level modelling predicts energy efficiencies of several tens of trillion operations per second per watt with several tens of chiplets under projected device parameters. Our approach lays the foundation for optical in-network computing, in which electronic and photonic processors cooperate and optical networks evolve into computational fabrics.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.45769v1" target="_blank" class="paper-title">Moodist: GPU Collectives as CPU-Driven Compiled Plans</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 20 pages, 3 figures, 8 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Modern deep learning workloads in large-scale pre-training and reinforcement learning (RL) are sharded over large GPU clusters with high-performance network fabrics. Communication remains a significant contributor to overall training overhead even with considerable attention paid to optimizing both software and hardware. High-performance computing (HPC) primitives for data transfer between accelerators are typically provided by collective communications libraries, which implement an established set of operations. We introduce moodist, a collective communications library that competes with and often outperforms leading libraries for NVIDIA GPUs. moodist uses zero-copy, CPU-driven orchestration, rail-aligned hierarchical collectives, compiled plans with on-the-fly kernel generation, and a lightweight runtime that can plan and execute communication via efficient coroutines. On GB300, moodist achieves geometric-mean speedups of 1.44-1.98x over NCCL's fastest mode per configuration, up to 4.98x, and transfers a 671B-parameter model in 0.5 s, 32x faster than PyTorch DTensor. moodist is open source and available for use at https://github.com/facebookresearch/moodist.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.45735v1" target="_blank" class="paper-title">Rethinking Data, Annotation, and Targets in Deep Learning for Skin Image Analysis</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 Published at the Medical Image Computing and Computer Assisted Intervention (MICCAI) 2026 Doctoral Symposium; 13 pages, 1 figure</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Deep learning for dermatological image analysis now rivals expert accuracy on standard benchmarks. That progress, however, rests on simplifying assumptions that ease benchmarking but diverge from the conditions of clinical practice. My doctoral research revisits one at each stage of the skin-lesion pipeline: that the standard training recipe suits scarce, imbalanced, and imperfectly labeled data; that a lesion has a single correct segmentation; and that the diagnosis is the only output worth predicting. On training, I introduce a Matthews correlation coefficient segmentation loss for severe class imbalance; $ζ$-mixup, a manifold-preserving generalization of mixup; and a quality-guided semi-supervised framework that grounds pseudolabel reliability in predicted segmentation quality rather than model confidence. On annotation, I discover plausible, diverse segmentation "styles" without annotator correspondence, and show that inter-annotator agreement is associated with malignancy, is predictable from the image alone, and, used as a "soft" clinical feature, improves diagnostic accuracy. On the target, I predict clinical management directly rather than inferring it from diagnosis, and recover lesion elevation, a property clinicians assess by palpation, from 2D images. Alongside these methods I release corrected benchmarks and the largest public multi-annotator skin lesion segmentation dataset. Together, this work treats data quality, annotator disagreement, and the choice of prediction target as design decisions rather than defaults, and provides the public resources needed to study them.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.45731v1" target="_blank" class="paper-title">Energy-efficient SDN routing with deep learning for data center networks</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 10 pages, 11 figures. Published version (open access, CC BY-NC-ND 4.0)</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The exponential growth of cloud storage services has led to a sharp increase in energy consumption across data center networks. To address this challenge, we propose a Software-Defined Networking (SDN)-based architecture focused on energy-efficient routing. The core of the system is a novel routing algorithm that combines Shortest Path First (SPF) principles with a deep learning decision module to dynamically select low-energy paths while maintaining quality of service. Network devices exchange status information using a custom extension of the OpenFlow protocol, allowing the SDN controller to make data-driven routing decisions based on real-time energy and performance metrics. The proposed architecture is validated through simulations and experiments on real network topologies, demonstrating energy savings under both synthetic and production-like traffic conditions. Experimental validation using both simulated and real network topologies shows that the proposed GMPC approach reduces energy consumption compared to standard OSPF routing, achieving energy savings of up to 7% in simulated mesh topologies and approximately 5% in real network environments, while maintaining QoS within acceptable thresholds.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2603.24847v3" target="_blank" class="paper-title">CORA: Generalizable coronary artery disease assessment and risk stratification from coronary CT angiography using pathology-centric representation learning</a>
+                        <span class="paper-date">2026-12-28</span>
+                    </div>
+                                        <span class="paper-comment">📝 Code is available at: https://github.com/Advanced-AI-in-Medicine-and-Physics-Lab/CORA</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Coronary artery disease, a leading cause of cardiovascular mortality worldwide, can be assessed non-invasively by coronary computed tomography angiography (CCTA). Although deep learning has advanced automated CCTA analysis, clinical translation remains constrained by the scarcity of expert-annotated data and by the spatial sparsity of coronary pathology, which occupies only a small fraction of each scan. Widely used label-free pretraining strategies, such as masked image modeling and contrastive learning, optimize for global anatomical reconstruction and tend to under-represent these tiny localized pathological features. Here we present CORA, an annotation-efficient model for comprehensive coronary artery disease assessment. Rather than reconstructing background anatomy, CORA learns from volumetric CCTA through a synthesis-driven self-supervised strategy: an anatomy-guided engine inserts diverse synthetic calcified and non-calcified lesions into unlabeled scans, reframing pretraining as an abnormality-detection task that biases representation learning toward clinically relevant disease features. We pretrained CORA on 10,138 unlabeled CCTA volumes and evaluated it across datasets from nine independent hospitals. Across plaque characterization, stenosis detection, and coronary artery segmentation, CORA consistently outperformed strong self-supervised pretraining baselines, with the largest gains on external multi-center data, indicating robust generalization under distributional shift. Coupling the imaging encoder with structured clinical variables further enabled near-term major adverse cardiac event (MACE) risk stratification. Our results show that pathology-centric, synthesis-driven pretraining is an effective and scalable strategy for annotation-efficient coronary artery disease assessment from CCTA.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.45550v1" target="_blank" class="paper-title">Machine Learning-Based Day-Ahead Renewable Curtailment Forecasting</a>
+                        <span class="paper-date">2026-12-28</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The growing integration of renewable energy resources into power systems has led to more frequent occurrences of renewable generation curtailment. Accurate, day-ahead curtailment forecasts can support operational planning and market decisions, but their usefulness depends on being generated prior to market closure, using only information available at forecast issuance. This study investigates the extent to which machine learning methods can directly forecast day-ahead renewable generation curtailment events using publicly accessible power-system, market, calendar and weather information, with application to the California Independent System Operator (CAISO). We formulate the curtailment forecasting task as a rolling-window classification problem, defining a curtailment event as hourly curtailed generation exceeding a prespecified fraction of total scheduled generation. Prior to market closure (10:00 a.m. on the day before delivery for CAISO), 24 hourly curtailment predictions are generated for the following day (00:00-23:00) using only information available at forecast issuance. Statistical, ensemble, and deep learning classifiers are trained on publicly accessible generation, load, price, weather, and calendar data from CAISO. A full year of out-of-sample testing shows that tree-and ensemble-based models achieve accuracy above 90%, outperforming threshold-based policies that compare system load and generation levels.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.45295v1" target="_blank" class="paper-title">Comparative Performance Analysis of Classical and AI-Based Launch Adapter Ring Detection for Robotic On-Orbit Servicing</a>
+                        <span class="paper-date">2026-12-28</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The Launch Adapter Ring (LAR) is a structural landmark that serves as a grasping interface and a distinct visual feature. Accurate and real-time detection of LAR is crucial for a successful robotic on-orbit servicing (OOS) mission. This paper conducts a comparative analysis of a classical computer vision (CV) approach vs a deep learning (DL)-based approach for LAR detection under varying lighting conditions and distance/scale changes. The classical approach relies on edge extraction and geometric ring detection, while the learning-based method employs a lightweight YOLOv8n convolutional neural network for real-time object detection. Detection accuracy and computational latency metrics. The results demonstrate that the YOLOv8n detector is more robust to illumination variations, while the classical method offers significantly lower computational costs, highlighting the trade-off between computational efficiency and detection accuracy.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.33263v2" target="_blank" class="paper-title">Increasing Trust in Sports Analytics: An Investigation of Shortcut Reliance with Spatiotemporal Correlations Explained via Grad-CAM and Illustrated for Basketball</a>
+                        <span class="paper-date">2026-12-28</span>
+                    </div>
+                                        <span class="paper-comment">📝 6 pages, 4 figures. Code and data: https://github.com/spicybigmac/basketball</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Basketball action recognition is used in high-stakes scenarios to inform tasks such as specialized coaching, yet the evidence used by its deep-learning models is poorly understood. We investigate whether there is evidence that an R(2+1)D-18 model trained on the Basketball-51 dataset relies on spurious spatiotemporal correlations rather than task-relevant features when classifying basketball shot outcomes. To reveal what the model uses as evidence during its decision-making process, Gradient-weighted Class Activation Mapping (Grad-CAM) was used to generate spatiotemporal saliency maps, whose faithfulness was evaluated with perturbation testing. Grad-CAM density was compared in task-relevant, scoreboard, and background areas to determine whether the salient pixels correlated with authentic cues. Blurring interventions were conducted where the model's accuracy was re-evaluated with task-relevant areas---players and the basketball hoop---blurred. The Grad-CAM density of task-relevant areas was 1.52x, compared to 0.78x and 0.89x for the scoreboard and background respectively, suggesting that the model does not rely on spurious spatiotemporal correlations. This is supported by the blurring interventions, where the model recorded an accuracy of 52.2% with task-relevant areas blurred, compared to an accuracy of 66.3% in a control dataset with an equal number of pixels blurred in non-task-relevant areas. This study highlights the need for continual audits to ensure trustworthy, equitable sports analytics.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2601.15212v3" target="_blank" class="paper-title">ZENITH: An Algorithm for Automated Learning Rate Adaptation</a>
+                        <span class="paper-date">2026-12-28</span>
+                    </div>
+                                        <span class="paper-comment">📝 AAAI 2027; Project page: https://dhrubosaha.github.io/ZENITH/</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Training deep learning models requires manual oversight or tuning of the learning rate (LR) schedule. While existing adaptive schedulers dynamically adjust the LR, they suffer from high computational and memory overhead, incompatibility with regularization, and suboptimal LR trajectories. To address these limitations, we introduce the ZENITH scheduler, which adapts the LR using the temporal evolution of gradient signals. Theoretical and empirical analyses show that it is guaranteed to converge and is inclined toward flatter minima with better generalization. Across six CNN architectures and six benchmarks for image classification, the R-CNN family for detection and segmentation, and MLPs for tabular regression, experiments demonstrate that ZENITH achieves better model performance in less wall-clock time than existing methods. The code is available at https://github.com/DhruboSaha/ZENITH</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.45011v1" target="_blank" class="paper-title">Collective Modes of Expert Differentiation in Mixture-of-Experts Models</a>
+                        <span class="paper-date">2026-12-28</span>
+                    </div>
+                                        <span class="paper-comment">📝 32 pages, 7 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>An important problem in the theory of deep learning is to relate the microscopic origin of a collective instability to its growth rate and observable signatures. In mixtures of experts, the router distributes the training signal among the experts, whose outputs in turn influence the router gradient. We show that this feedback can amplify differences between initially identical experts even when the experts and the router are separately stable. For gradient descent with a fixed learning rate and preconditioner in each sector, the expert and router response times along a single critical mode add to set the time scale of growth and relaxation as its restoring force vanishes. Permutation symmetry can hide this growth from the combined output to first order. With the mean expert and router parameters fixed, we construct two tasks with identical parameter trajectories and full-batch mean losses along a split into two equal groups but different numbers of unstable groups. We trace this difference to a cubic interaction that vanishes along the split and derive its coefficient from the training signal at duplication. If this coefficient is fixed and nonzero, its sign selects the unstable group near onset for a given direction of separation. Measurements in a replicated language-model layer support the additive law and confirm the predicted selection. In a pretrained sparse layer, a scalar approximation to the coupling accurately predicts measured short-term distances between trajectories yet admits learning rates that a directional curvature test rules out for the linearized update at the checkpoint.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.44934v1" target="_blank" class="paper-title">Attention- and Graph-based Deep Learning for Multiparametric Neuroimaging Analysis of Autism Spectrum Disorder</a>
+                        <span class="paper-date">2026-12-28</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Autism Spectrum Disorder (ASD) is a complex neurodevelopmental condition characterized by atypical social interaction, restricted and repetitive behaviors, and differences in sensory and perceptual experience, that has been associated with alterations in both brain morphology, structure and functional connectivity. Magnetic Resonance Imaging (MRI) is well suited to identifying candidate biomarkers of ASD, because its multiparametric nature allows both aspects to be studied. It has been shown that a joint fusion approach improves classification performance, and that post-hoc explainability methods identify biological meaningful alterations in functional connectivity and structural features. Since then, attention-based architectures (Transformers) and graph neural networks (GNNs) have emerged as promising approaches in neuroimaging, offering both improved classification performance and model-intrinsic interpretability. Here, we introduce a joint fusion model that evaluates the integration of transformers and GNNs for binary ASD classification. We use a Feature Tokenizer Transformer for the structural branch, and a Graph Attention Network for analysing the functional connectivity as a sparsified graph, showing that such approach significantly improves classification performance, achieving an AUC of 0.83 $\pm$ 0.03. Additionally, we compared post-hoc explanation with respect to the previous joint fusion implementation.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>👤 <strong>Hongkun Luo (罗宏昆)</strong> · <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent)">Academic Page</a> · <a href="https://github.com/luohongk" target="_blank" style="color:var(--accent)">GitHub</a></p>
+            <p style="margin-top:8px">🤖 Generated automatically from <a href="https://arxiv.org" style="color:var(--accent)">arXiv</a> · <a href="https://github.com/luohongk/Embodied-AI-Daily" style="color:var(--accent)">GitHub Repo</a></p>
+            <p style="margin-top:4px">Last update: 2027-01-02 (Beijing Time)</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        /* ── Mobile menu ── */
+        function toggleMenu() {
+            var overlay = document.getElementById('mobileNav');
+            var btn = document.getElementById('menuToggle');
+            var open = overlay.classList.toggle('open');
+            btn.textContent = open ? '✕' : '☰';
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+        function closeMenu() {
+            var overlay = document.getElementById('mobileNav');
+            var btn = document.getElementById('menuToggle');
+            overlay.classList.remove('open');
+            btn.textContent = '☰';
+            document.body.style.overflow = '';
+        }
+
+        /* ── Lazy AI-summary renderer ── */
+        // Render markdown + re-typeset MathJax only when a summary is opened.
+        // Math spans ($...$, $$...$$, \(...\), \[...\]) are stashed as
+        // placeholders before marked runs so Markdown never mangles LaTeX.
+        function renderAISummary(details) {
+            if (!details.dataset.lazy) return;   // already rendered
+            var rawMd = details.dataset.md || '';
+
+            // Decode HTML entities we encoded in Python.
+            // Order matters: &amp; must be last (it re-encodes other entities).
+            rawMd = rawMd
+                .replace(/&#10;/g, '\n')
+                .replace(/&quot;/g, '"')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&amp;/g, '&');
+
+            // 1. Stash math spans.
+            var store = [];
+            function stash(m) { store.push(m); return '\x02MATH' + (store.length - 1) + 'END\x03'; }
+            var protected_ = rawMd
+                .replace(/\$\$[\s\S]+?\$\$/g, stash)
+                .replace(/\\\[[\s\S]+?\\\]/g, stash)
+                .replace(/\$[^$\n]+?\$/g, stash)
+                .replace(/\\\([\s\S]+?\\\)/g, stash);
+
+            // 2. Render markdown.
+            var html = (typeof marked !== 'undefined')
+                ? marked.parse(protected_)
+                : '<pre>' + protected_.replace(/</g, '&lt;') + '</pre>';
+
+            // 3. Restore math spans verbatim.
+            store.forEach(function(expr, i) {
+                html = html.split('\x02MATH' + i + 'END\x03').join(expr);
+            });
+
+            // 4. Inject into DOM.
+            var container = details.querySelector('.ai-content');
+            if (container) container.innerHTML = html;
+
+            // 5. Ask MathJax to typeset just this element.
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([container]).catch(function(e) {
+                    console.warn('MathJax typeset error:', e);
+                });
+            }
+
+            // Mark done so we never re-render.
+            delete details.dataset.lazy;
+            delete details.dataset.md;
+        }
+
+        // Wire up all existing .ai-summary elements.
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('details.ai-summary[data-lazy]').forEach(function(det) {
+                det.addEventListener('toggle', function () {
+                    if (det.open) renderAISummary(det);
+                }, { once: true });
+            });
+        });
+    </script>
+</body>
+</html>

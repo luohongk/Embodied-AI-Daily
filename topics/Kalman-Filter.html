@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalman Filter — Embodied AI Daily</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --accent: #6366f1;
+            --sidebar-width: 280px;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+            --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --surface: #1e293b;
+                --text: #e2e8f0;
+                --text-secondary: #94a3b8;
+                --border: #334155;
+                --shadow: 0 1px 3px rgba(0,0,0,.3);
+                --shadow-md: 0 4px 12px rgba(0,0,0,.4);
+            }
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0; left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            padding: 24px 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .sidebar-header {
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+        .sidebar-header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+        .sidebar-header h1 a { text-decoration: none; }
+        .sidebar-header .update {
+            font-size: .75rem;
+            color: var(--text-secondary);
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: .85rem;
+            transition: all .15s;
+        }
+        .nav-item:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+        .nav-item.active {
+            background: var(--bg);
+            color: var(--text);
+            font-weight: 600;
+        }
+        .nav-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .nav-label {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nav-count {
+            font-size: .72rem;
+            background: var(--bg);
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Main content */
+        .main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 40px 48px;
+            max-width: calc(100% - var(--sidebar-width));
+        }
+        .hero {
+            text-align: center;
+            padding: 40px 0 48px;
+        }
+        .hero h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .hero .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+        .author-line {
+            margin-top: 14px;
+            font-size: .88rem;
+            color: var(--text-secondary);
+        }
+        .author-line a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .author-line a:hover {
+            text-decoration: underline;
+        }
+        .author-sep {
+            color: var(--border);
+            margin: 0 8px;
+        }
+        .badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badges img {
+            height: 20px;
+        }
+
+        /* Topic directory grid (index page) */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .topic-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: var(--shadow);
+            transition: box-shadow .2s, transform .15s;
+        }
+        .topic-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        .topic-card-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .topic-card-count {
+            font-size: .8rem;
+            color: var(--text-secondary);
+        }
+        .topic-card-go {
+            margin-top: 4px;
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Topic page header */
+        .topic-section {
+            margin-bottom: 48px;
+        }
+        .topic-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .topic-badge {
+            display: inline-block;
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: .85rem;
+            font-weight: 600;
+            letter-spacing: .01em;
+        }
+        .topic-count {
+            font-size: .82rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 18px;
+            font-size: .85rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+
+        /* Paper cards */
+        .paper-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .paper-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            box-shadow: var(--shadow);
+            transition: box-shadow .2s, transform .15s;
+        }
+        .paper-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .paper-title {
+            font-weight: 600;
+            font-size: .95rem;
+            color: var(--text);
+            text-decoration: none;
+            flex: 1;
+            min-width: 0;
+        }
+        .paper-title:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        .paper-date {
+            font-size: .78rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .paper-comment {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: .78rem;
+            color: var(--text-secondary);
+            background: var(--bg);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+        .paper-abstract {
+            margin-top: 10px;
+            font-size: .85rem;
+            color: var(--text-secondary);
+        }
+        .paper-abstract summary {
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--accent);
+            font-size: .82rem;
+            user-select: none;
+        }
+        .paper-abstract summary:hover {
+            text-decoration: underline;
+        }
+        .paper-abstract p {
+            margin-top: 8px;
+            line-height: 1.7;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        /* AI Summary */
+        .ai-summary {
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.07), rgba(168,85,247,0.07));
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+        .ai-label {
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--accent);
+            cursor: pointer;
+            user-select: none;
+            letter-spacing: .02em;
+        }
+        .ai-label:hover {
+            text-decoration: underline;
+        }
+        .ai-content {
+            font-size: .85rem;
+            color: var(--text);
+            line-height: 1.75;
+            margin-top: 10px;
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+        /* Rendered markdown inside AI summary */
+        .markdown-body h2 {
+            font-size: 1rem;
+            margin: 14px 0 6px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        .markdown-body h3 {
+            font-size: .9rem;
+            margin: 10px 0 4px;
+            color: var(--accent);
+        }
+        .markdown-body p { margin: 6px 0; }
+        .markdown-body ul, .markdown-body ol { margin: 6px 0 6px 20px; }
+        .markdown-body li { margin: 3px 0; }
+        .markdown-body strong { color: var(--text); }
+        .markdown-body code {
+            background: var(--bg);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: .82em;
+        }
+        .markdown-body pre {
+            background: var(--bg);
+            padding: 10px 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: .8em;
+        }
+        .markdown-body table {
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: .82em;
+        }
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border);
+            padding: 4px 8px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: var(--text-secondary);
+            font-size: .82rem;
+            border-top: 1px solid var(--border);
+            margin-top: 20px;
+        }
+
+        /* Sponsor banner */
+        .sponsor {
+            margin: 0 auto 8px;
+            max-width: 640px;
+            background: linear-gradient(135deg, rgba(16,185,129,0.10), rgba(99,102,241,0.10));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            text-align: center;
+        }
+        .sponsor-title {
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .sponsor-desc {
+            font-size: .82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .sponsor details { margin-top: 4px; }
+        .sponsor summary {
+            cursor: pointer;
+            display: inline-block;
+            background: #07c160;
+            color: #fff;
+            font-size: .82rem;
+            font-weight: 600;
+            padding: 7px 18px;
+            border-radius: 20px;
+            user-select: none;
+            list-style: none;
+        }
+        .sponsor summary::-webkit-details-marker { display: none; }
+        .sponsor summary:hover { opacity: .9; }
+        .sponsor-qr {
+            margin-top: 14px;
+        }
+        .sponsor-qr img {
+            width: 220px;
+            max-width: 80%;
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Mobile top bar */
+        .mobile-bar {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 52px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            z-index: 200;
+            padding: 0 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .mobile-bar .mobile-title {
+            font-weight: 700;
+            font-size: .95rem;
+            background: linear-gradient(135deg, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text);
+            padding: 4px 8px;
+            border-radius: 6px;
+            line-height: 1;
+            transition: background .15s;
+        }
+        .menu-toggle:hover {
+            background: var(--bg);
+        }
+
+        /* Mobile nav overlay */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 52px; left: 0; right: 0; bottom: 0;
+            background: var(--surface);
+            z-index: 199;
+            overflow-y: auto;
+            padding: 8px 16px 24px;
+            flex-direction: column;
+        }
+        .mobile-nav-overlay.open {
+            display: flex;
+        }
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 4px;
+            font-weight: 600;
+            font-size: .85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+        .mobile-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: .88rem;
+            border-bottom: 1px solid var(--border);
+            transition: background .1s;
+        }
+        .mobile-nav-item:active {
+            background: var(--bg);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            .mobile-bar {
+                display: flex;
+            }
+            .main {
+                margin-left: 0;
+                max-width: 100%;
+                padding: 68px 16px 20px;
+            }
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+            .hero {
+                padding: 20px 0 32px;
+            }
+            .paper-header {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+    </style>
+    <!-- MathJax for rendering LaTeX math in AI summaries -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+    <!-- Mobile top bar -->
+    <div class="mobile-bar">
+        <span class="mobile-title">🚀 Embodied AI Daily</span>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+    </div>
+
+    <!-- Mobile nav overlay -->
+    <div class="mobile-nav-overlay" id="mobileNav">
+        <div class="mobile-nav-header">
+            <span>Topics</span>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Close menu">✕</button>
+        </div>
+                <a href="Continuous-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Continuous Learning</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Feed-Forward-Reconstruction.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Feed Forward Reconstruction</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Vision-and-Language-Navigation.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Vision and Language Navigation</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Vision-Language-Action.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Vision Language Action</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="World-Model.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ec4899"></span>
+                    <span class="nav-label">World Model</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="3D-Foundation-Model.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f43f5e"></span>
+                    <span class="nav-label">3D Foundation Model</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="LLM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ef4444"></span>
+                    <span class="nav-label">LLM</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="VLM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f97316"></span>
+                    <span class="nav-label">VLM</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="World-Action-Model.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f59e0b"></span>
+                    <span class="nav-label">World Action Model</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Gaussian-Splatting.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#84cc16"></span>
+                    <span class="nav-label">Gaussian Splatting</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Visual-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#22c55e"></span>
+                    <span class="nav-label">Visual SLAM</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Visual-Inertial-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#10b981"></span>
+                    <span class="nav-label">Visual Inertial SLAM</span>
+                    <span class="nav-count">78</span>
+                </a>
+                <a href="Visual-Inertial-Odometry.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#14b8a6"></span>
+                    <span class="nav-label">Visual Inertial Odometry</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Lidar-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#06b6d4"></span>
+                    <span class="nav-label">Lidar SLAM</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="LiDAR-Odometry.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#0ea5e9"></span>
+                    <span class="nav-label">LiDAR Odometry</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="GNSS.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#3b82f6"></span>
+                    <span class="nav-label">GNSS</span>
+                    <span class="nav-count">44</span>
+                </a>
+                <a href="Graph-Optimization.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Graph Optimization</span>
+                    <span class="nav-count">73</span>
+                </a>
+                <a href="Dynamic-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Dynamic SLAM</span>
+                    <span class="nav-count">52</span>
+                </a>
+                <a href="Semantic-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Semantic SLAM</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Gaussian-SLAM.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Gaussian SLAM</span>
+                    <span class="nav-count">37</span>
+                </a>
+                <a href="Autonomous-Driving.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Autonomous Driving</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Kalman-Filter.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Kalman Filter</span>
+                    <span class="nav-count">55</span>
+                </a>
+                <a href="Loop-Closure-Detection.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Loop Closure Detection</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Visual-Place-Recognition.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Visual Place Recognition</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Deep-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ec4899"></span>
+                    <span class="nav-label">Deep Learning</span>
+                    <span class="nav-count">69</span>
+                </a>
+                <a href="Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f43f5e"></span>
+                    <span class="nav-label">Reinforcement Learning</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="PPO.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#ef4444"></span>
+                    <span class="nav-label">PPO</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Hierarchical-Reinforcement-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f97316"></span>
+                    <span class="nav-label">Hierarchical Reinforcement Learning</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Model-Based-RL.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#f59e0b"></span>
+                    <span class="nav-label">Model-Based RL</span>
+                    <span class="nav-count">77</span>
+                </a>
+                <a href="Imitation-Learning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#84cc16"></span>
+                    <span class="nav-label">Imitation Learning</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Behavior-Cloning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#22c55e"></span>
+                    <span class="nav-label">Behavior Cloning</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Diffusion-Policy.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#10b981"></span>
+                    <span class="nav-label">Diffusion Policy</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Model-Predictive-Control.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#14b8a6"></span>
+                    <span class="nav-label">Model Predictive Control</span>
+                    <span class="nav-count">43</span>
+                </a>
+                <a href="Whole-Body-Control.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#06b6d4"></span>
+                    <span class="nav-label">Whole-Body Control</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Motion-Planning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#0ea5e9"></span>
+                    <span class="nav-label">Motion Planning</span>
+                    <span class="nav-count">76</span>
+                </a>
+                <a href="Path-Planning.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#3b82f6"></span>
+                    <span class="nav-label">Path Planning</span>
+                    <span class="nav-count">75</span>
+                </a>
+                <a href="Multimodal-Fusion.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Multimodal Fusion</span>
+                    <span class="nav-count">75</span>
+                </a>
+                <a href="Scene-Understanding.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Scene Understanding</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Domain-Randomization.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#a855f7"></span>
+                    <span class="nav-label">Domain Randomization</span>
+                    <span class="nav-count">74</span>
+                </a>
+                <a href="Bipedal-Locomotion.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#d946ef"></span>
+                    <span class="nav-label">Bipedal Locomotion</span>
+                    <span class="nav-count">79</span>
+                </a>
+                <a href="Dexterous-Manipulation.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#6366f1"></span>
+                    <span class="nav-label">Dexterous Manipulation</span>
+                    <span class="nav-count">80</span>
+                </a>
+                <a href="Mobile-Manipulation.html" class="mobile-nav-item" onclick="closeMenu()">
+                    <span class="nav-dot" style="background:#8b5cf6"></span>
+                    <span class="nav-label">Mobile Manipulation</span>
+                    <span class="nav-count">80</span>
+                </a>
+    </div>
+
+    <!-- Desktop sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1><a href="../index.html" style="background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">🚀 Embodied AI Daily</a></h1>
+            <div class="update">by <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:500;">Hongkun Luo</a> (罗宏昆)</div>
+            <div class="update" style="margin-top:2px">Last update: 2027-01-02</div>
+        </div>
+            <a href="Continuous-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Continuous Learning</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Feed-Forward-Reconstruction.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Feed Forward Reconstruction</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Vision-and-Language-Navigation.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Vision and Language Navigation</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Vision-Language-Action.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Vision Language Action</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="World-Model.html" class="nav-item">
+                <span class="nav-dot" style="background:#ec4899"></span>
+                <span class="nav-label">World Model</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="3D-Foundation-Model.html" class="nav-item">
+                <span class="nav-dot" style="background:#f43f5e"></span>
+                <span class="nav-label">3D Foundation Model</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="LLM.html" class="nav-item">
+                <span class="nav-dot" style="background:#ef4444"></span>
+                <span class="nav-label">LLM</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="VLM.html" class="nav-item">
+                <span class="nav-dot" style="background:#f97316"></span>
+                <span class="nav-label">VLM</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="World-Action-Model.html" class="nav-item">
+                <span class="nav-dot" style="background:#f59e0b"></span>
+                <span class="nav-label">World Action Model</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Gaussian-Splatting.html" class="nav-item">
+                <span class="nav-dot" style="background:#84cc16"></span>
+                <span class="nav-label">Gaussian Splatting</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Visual-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#22c55e"></span>
+                <span class="nav-label">Visual SLAM</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Visual-Inertial-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#10b981"></span>
+                <span class="nav-label">Visual Inertial SLAM</span>
+                <span class="nav-count">78</span>
+            </a>
+            <a href="Visual-Inertial-Odometry.html" class="nav-item">
+                <span class="nav-dot" style="background:#14b8a6"></span>
+                <span class="nav-label">Visual Inertial Odometry</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Lidar-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#06b6d4"></span>
+                <span class="nav-label">Lidar SLAM</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="LiDAR-Odometry.html" class="nav-item">
+                <span class="nav-dot" style="background:#0ea5e9"></span>
+                <span class="nav-label">LiDAR Odometry</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="GNSS.html" class="nav-item">
+                <span class="nav-dot" style="background:#3b82f6"></span>
+                <span class="nav-label">GNSS</span>
+                <span class="nav-count">44</span>
+            </a>
+            <a href="Graph-Optimization.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Graph Optimization</span>
+                <span class="nav-count">73</span>
+            </a>
+            <a href="Dynamic-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Dynamic SLAM</span>
+                <span class="nav-count">52</span>
+            </a>
+            <a href="Semantic-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Semantic SLAM</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Gaussian-SLAM.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Gaussian SLAM</span>
+                <span class="nav-count">37</span>
+            </a>
+            <a href="Autonomous-Driving.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Autonomous Driving</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Kalman-Filter.html" class="nav-item active">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Kalman Filter</span>
+                <span class="nav-count">55</span>
+            </a>
+            <a href="Loop-Closure-Detection.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Loop Closure Detection</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Visual-Place-Recognition.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Visual Place Recognition</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Deep-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#ec4899"></span>
+                <span class="nav-label">Deep Learning</span>
+                <span class="nav-count">69</span>
+            </a>
+            <a href="Reinforcement-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#f43f5e"></span>
+                <span class="nav-label">Reinforcement Learning</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="PPO.html" class="nav-item">
+                <span class="nav-dot" style="background:#ef4444"></span>
+                <span class="nav-label">PPO</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Hierarchical-Reinforcement-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#f97316"></span>
+                <span class="nav-label">Hierarchical Reinforcement Learning</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Model-Based-RL.html" class="nav-item">
+                <span class="nav-dot" style="background:#f59e0b"></span>
+                <span class="nav-label">Model-Based RL</span>
+                <span class="nav-count">77</span>
+            </a>
+            <a href="Imitation-Learning.html" class="nav-item">
+                <span class="nav-dot" style="background:#84cc16"></span>
+                <span class="nav-label">Imitation Learning</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Behavior-Cloning.html" class="nav-item">
+                <span class="nav-dot" style="background:#22c55e"></span>
+                <span class="nav-label">Behavior Cloning</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Diffusion-Policy.html" class="nav-item">
+                <span class="nav-dot" style="background:#10b981"></span>
+                <span class="nav-label">Diffusion Policy</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Model-Predictive-Control.html" class="nav-item">
+                <span class="nav-dot" style="background:#14b8a6"></span>
+                <span class="nav-label">Model Predictive Control</span>
+                <span class="nav-count">43</span>
+            </a>
+            <a href="Whole-Body-Control.html" class="nav-item">
+                <span class="nav-dot" style="background:#06b6d4"></span>
+                <span class="nav-label">Whole-Body Control</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Motion-Planning.html" class="nav-item">
+                <span class="nav-dot" style="background:#0ea5e9"></span>
+                <span class="nav-label">Motion Planning</span>
+                <span class="nav-count">76</span>
+            </a>
+            <a href="Path-Planning.html" class="nav-item">
+                <span class="nav-dot" style="background:#3b82f6"></span>
+                <span class="nav-label">Path Planning</span>
+                <span class="nav-count">75</span>
+            </a>
+            <a href="Multimodal-Fusion.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Multimodal Fusion</span>
+                <span class="nav-count">75</span>
+            </a>
+            <a href="Scene-Understanding.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Scene Understanding</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Domain-Randomization.html" class="nav-item">
+                <span class="nav-dot" style="background:#a855f7"></span>
+                <span class="nav-label">Domain Randomization</span>
+                <span class="nav-count">74</span>
+            </a>
+            <a href="Bipedal-Locomotion.html" class="nav-item">
+                <span class="nav-dot" style="background:#d946ef"></span>
+                <span class="nav-label">Bipedal Locomotion</span>
+                <span class="nav-count">79</span>
+            </a>
+            <a href="Dexterous-Manipulation.html" class="nav-item">
+                <span class="nav-dot" style="background:#6366f1"></span>
+                <span class="nav-label">Dexterous Manipulation</span>
+                <span class="nav-count">80</span>
+            </a>
+            <a href="Mobile-Manipulation.html" class="nav-item">
+                <span class="nav-dot" style="background:#8b5cf6"></span>
+                <span class="nav-label">Mobile Manipulation</span>
+                <span class="nav-count">80</span>
+            </a>
+    </nav>
+
+    <main class="main">
+        <a href="../index.html" class="back-link">← 返回汇总 / Back to all topics</a>
+        <section class="hero" style="padding:20px 0 24px">
+            <div class="sponsor">
+                <div class="sponsor-title">☕ 支持本项目 · Support this project</div>
+                <div class="sponsor-desc">
+                    每篇论文的 AI 深度总结都会调用大量 DeepSeek API（需付费）。<br>
+                    如果这个项目对你有帮助，欢迎请作者喝杯咖啡，支持服务器与 API 开销 🙏
+                </div>
+                <details>
+                    <summary>💚 微信赞助 / Sponsor via WeChat Pay</summary>
+                    <div class="sponsor-qr" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+                        <div style="text-align:center;">
+                            <img src="../images/qr_code.png" alt="QR Code" style="max-width:180px;">
+                            <div style="font-size:13px;color:#888;">🔗 二维码</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <img src="../images/wechat_pay.jpg" alt="WeChat Pay QR code" style="max-width:180px;">
+                            <div style="font-size:13px;color:#888;">💚 微信赞助</div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+        <section class="topic-section">
+            <div class="topic-header">
+                <span class="topic-badge" style="background:#8b5cf6">Kalman Filter</span>
+                <span class="topic-count">55 papers</span>
+            </div>
+            <div class="paper-list">
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.50892v1" target="_blank" class="paper-title">Mamba4RIO: Learned 4D Radar-Inertial Odometry with Selective State Space Models</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>4D imaging radar is robust to fog, rain, snow and darkness, but its point clouds are sparse and noisy, so that odometry must draw on a long temporal context; an inertial measurement unit (IMU) complements it at a high rate, but drifts. We present Mamba4RIO, a learned radar-inertial odometry in which selective state space models (Mamba) form the common temporal backbone of an inertial and a radar branch, each running at its own rate, at a cost linear in the sequence length and entirely causal. The two branches are fused per frame according to their learned uncertainty, while the rotation is obtained from the gyroscope and corrected by learned Kalman filters. The radar branch adapts its accumulation window to the point density and encodes the intensity by rank, which makes it independent of the sensor. On HeRCULES, Mamba4RIO lowers the mean absolute trajectory error by 86% with respect to the strongest baseline. On MSC-RAD4R, with a different vehicle and radar, it reaches the lowest mean error zero-shot, and fine-tuning the inertial branch alone lowers it by a third. It runs at 60 fps on a desktop GPU. Code and pre-trained models will be released upon acceptance.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.50234v1" target="_blank" class="paper-title">KalmanAgent: Prediction and Update for Autonomous Dynamic Robotic Manipulation</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>General-purpose robotic agents face significant end-to-end latency when performing dynamic manipulation, spanning from target observation capture to gripper closure. Targets move continuously throughout perception, reasoning, and execution, so grasps planned from stale observations frequently fail. This creates a core decision challenge for the agent, which needs to judge both when to acquire additional observations and when to commit to interception. We introduce KalmanAgent, a training-free framework that adapts the prediction and update principle of Kalman filtering to a frozen general-purpose agent. The framework builds on two complementary mechanisms. An independent check validates saved forecasts against fresh observations before model update. Adaptive sampling adjusts observation density based on prediction uncertainty. Experiments in a continuous physics simulation show substantial performance improvements over a strong agent baseline across 16 motion-speed conditions. Ablation studies confirm that both independent checking and adaptive sampling drive performance gains, with the largest margins at higher target speeds. Real-world validation on a quadruped manipulator further demonstrates the approach on physical hardware.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.50035v1" target="_blank" class="paper-title">QR-DOV: A DeepONet-Aided Unscented Kalman Filter for Quadrupedal Robot Navigation</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Legged robots often operate in environments where GNSS is unavailable (such as indoors or underground) and where other sensors, such as cameras and LiDAR, suffer from degraded performance due to challenging operational conditions (e.g., darkness, dust, or high dynamics). Under these conditions, navigation relies solely on inertial sensors and leg odometry. In the latter, velocity measurements are corrupted by contact detection errors, foot deformation, and kinematic model inaccuracies, causing position error to accumulate with traveled distance. To enhance leg odometry performance, we propose QR-DOV, a DeepONet-aided framework that provides velocity updates to the navigation unscented Kalman filter without using external sensors. The branch network encodes a window of joint states, foot contacts, and inertial measurements, and the trunk network encodes the time within the window, so the network represents the body velocity as a continuous function of time. The network is trained with a window-end Sobolev loss, which matches both the velocity and its acceleration at the end of the window, and a velocity constraint sets the lateral and vertical velocities to zero when they are small. To further improve the performance, we employ velocity constraints. We evaluate our approach on two different datasets, with over 244 minutes and 5.6km of real-world recordings, using cross-validation in which the test data are never seen during training. Our approach reduces the position error by 43.9% compared with leg odometry and by 26.5% compared with a learning-based neural measurement network. These results show that by removing the dependency on external perception, our approach preserves navigational reliability under severe environmental degradation, where standard sensing pipelines become unreliable.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.21199v2" target="_blank" class="paper-title">LIN-SLAM: Lightweight LiDAR--Inertial Neural SLAM for Real-Time Onboard Navigation</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 12 pages, 8 figures, submitted to IEEE Transactions on Instrumentation and Measurement (TIM)</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>In neural implicit simultaneous localization and mapping (SLAM) with LiDAR and inertial measurements, continuous surface constraints help align successive scans to produce geometrically accurate, globally consistent maps. However, repeated neural field queries and online optimization can limit how frequently the system updates sensor pose estimates during continuous mapping. We propose Lightweight LiDAR--Inertial Neural SLAM (LIN-SLAM) to improve map accuracy while sustaining real-time operation on embedded hardware. LIN-SLAM combines a high-rate LiDAR--inertial frontend based on an iterated error-state Kalman filter (IESKF) with a neural implicit backend. The backend uses a learned signed distance function (SDF) for mapping and pose optimization. Our adaptive optimization policy uses frontend pose uncertainty to improve registration efficiency. LIN-SLAM achieves competitive localization accuracy on 12 sequences from three public datasets. On the seven sequences completed by the backend alone, adding the frontend reduces absolute trajectory error (ATE) by 20.2\% on average. Across five scenes, LIN-SLAM reduces Chamfer-L1 distance by an average of 24.4\% relative to the best reconstruction baseline. In field tests, LIN-SLAM sustains pose estimation at 40~Hz and continuous neural implicit mapping on an NVIDIA Jetson Orin NX. The trajectories obtained during operation have endpoint closure errors of 0.132 and 0.050~m over routes of 1.47 and 0.86~km, respectively. These results demonstrate the feasibility of accurate, real-time neural implicit SLAM on resource-constrained embedded platforms.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2603.22781v2" target="_blank" class="paper-title">Typography-Based Monocular Distance Estimation Framework for Vehicle Safety Systems</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 26 pages, 11 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>T-MDE is a monocular distance estimation framework that exploits standardized license plate typography as passive fiducial markers. Plate regions are located via adaptive thresholding and morphological operations; individual characters are segmented through multi-method thresholding with outlier rejection; and metric distance is recovered from character height using the pinhole camera model. Complementary modules handle camera pose compensation, MiDaS depth fusion, Kalman filtering, and multi-feature fusion. Indoor validation across four distances (30 - 125 mm) yielded a coefficient of variation of 2.3% and MAE of 2.3 mm, with the system running at 14 - 16 fps without GPU acceleration. Character-based ranging reduced standard deviation by 36% over a plate-width baseline. Outdoor validation at realistic driving distances remains the primary direction for future work.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2604.12239v4" target="_blank" class="paper-title">Physics-Grounded Monocular Vehicle Distance Estimation Using Standardized License Plate Typography</a>
+                        <span class="paper-date">2026-12-31</span>
+                    </div>
+                                        <span class="paper-comment">📝 29 pages, 12 figures</span>
+                                        <details class="ai-summary" data-lazy="1" data-md="好的，作为一名人工智能研究与学术论文分析专家，我将严格遵循您的要求，对这篇论文进行详细的中文解读。&#10;&#10;---&#10;&#10;## 0. 概览（Concise Summary）&#10;&#10;- **主题（Topic）**：单目视觉车辆距离估计，应用于高级驾驶辅助系统（ADAS）和自动驾驶。&#10;- **问题（Problem）**：现有单目相机距离估计方法存在尺度模糊性问题。深度学习模型需要大量标注数据、易受领域偏移影响且缺乏可解释性，难以通过功能安全认证。而基于几何先验的方法（如车道线、车辆宽度）鲁棒性不足。&#10;- **方法（Method）**：提出一个名为 **T-MDE Enhanced** 的框架，利用美国车牌标准化的字体排版（FHWA规定的字符高度）作为已知的物理参考，通过针孔相机模型进行几何测距。该框架包含四个核心模块：1）四方法并行车牌检测器；2）三阶段车牌所属州（State）识别引擎；3）混合深度融合（几何+深度学习MiDaS）；4）卡尔曼滤波平滑与碰撞时间（TTC）计算。&#10;- **创新（Innovation）**：1）首次利用**州特定**的FHWA标准字符高度进行测距，而非简单的车牌宽度。2）提出**多字符统计平均**与**离群值剔除**方法，显著降低测量方差。3）融合**相机姿态补偿**（俯仰角、翻滚角）以修正动态误差。4）设计**三阶段状态识别引擎**（OCR、颜色、轻量级CNN），鲁棒地确定车牌所属州，从而获取正确的字符高度。5）将几何估计与**在线尺度对齐的MiDaS深度估计**进行逆方差加权融合。&#10;- **意义（Significance）**：提供了一种**低成本、无需训练、可解释、可认证**的单目车辆距离估计方案，有望将ADAS安全功能普及到大众市场车型。其基于物理的推理路径使得误差可被解析地界定，满足了ISO 26262功能安全标准的要求。&#10;- **一句话总结**：本文通过利用美国车牌标准化的字符高度作为几何先验，结合多字符统计、姿态补偿和与深度学习的混合融合，实现了一种高精度、鲁棒且可解释的单目车辆距离估计方法。&#10;&#10;## 1. 研究动机（Motivation）&#10;&#10;- **关键挑战**：单目相机距离估计存在固有的**尺度模糊性**问题。从3D世界投影到2D图像时，深度信息丢失，导致无法直接获取公制距离。&#10;- **现有方案的局限性**：&#10;    - **主动传感器（LiDAR、雷达）**：精度高，但成本高昂（$500-$5000），功耗大，封装要求高，难以在普通大众市场车型中普及。&#10;    - **深度学习单目深度估计**：虽然效果显著，但存在三大致命缺陷：1）需要大量昂贵的LiDAR标注数据进行监督训练；2）**领域偏移**问题严重，在训练数据分布外的环境（如不同天气、地域）下性能急剧下降；3）预测结果**缺乏几何推理**，无法解析地界定误差，难以通过ISO 26262功能安全认证。&#10;    - **传统几何先验方法**：利用车道线宽度（3.7m）、车辆宽度、地面接触点等。但这些先验本身不稳定（车道线缺失、车辆宽度变化大、地面非平坦），导致鲁棒性差。&#10;- **为什么重要**：解决这个问题对于实现低成本、高安全性的ADAS功能（如前向碰撞预警FCW、自动紧急制动AEB）至关重要，这些功能能显著减少由人为失误造成的交通事故。NHTSA和欧盟均已强制或推荐相关功能，但高昂的成本阻碍了其在所有车辆上的普及。&#10;&#10;## 2. 创新点（Innovation）&#10;&#10;本文的核心创新在于构建了一个**完全基于物理、无需训练、可解释**的单目测距系统，其关键创新点如下：&#10;&#10;1.  **利用州特定FHWA字符高度作为几何先验**：这是最核心的创新。不同于以往使用车牌整体宽度（易受透视变形影响）或假设一个固定字符高度，本文利用了美国各州车牌字符高度由FHWA严格规定这一事实（如密歇根州72mm，田纳西州63mm）。通过三阶段状态识别引擎确定车牌所属州，从而获得精确的物理参考尺寸，从根本上解决了尺度模糊性。&#10;2.  **多字符统计平均与离群值剔除**：在字符分割后，对多个字符的高度进行2σ离群值剔除，然后取平均。这种方法比仅使用单个特征（如车牌宽度）更鲁棒，能有效抑制单个字符分割错误带来的影响，将估计方差降低了36%。&#10;3.  **混合深度融合（几何+深度学习）**：将基于物理的几何估计（$D_{geo}$）与经过在线尺度对齐的MiDaS深度估计（$D_{deep}$）通过逆方差加权进行融合。这结合了几何方法的精确性和可解释性，以及深度学习方法在纹理丰富区域的鲁棒性。在线尺度对齐解决了MiDaS输出为相对深度的问题。&#10;4.  **三阶段状态识别引擎**：设计了一个高效的短路径识别流程（OCR → 颜色评分 → CNN），优先使用最可靠、计算成本最低的OCR文本匹配，仅在必要时才调用更复杂的颜色和CNN模型，实现了准确性与效率的平衡。&#10;5.  **相机姿态补偿**：显式地建模并补偿了车辆动态（加速、刹车、转弯）引起的相机俯仰角和翻滚角对测距的影响，通过车道线消失点或深度地平线预测器估计姿态，并通过误差传播分析证明了其有效性。&#10;&#10;## 3. 主要内容（Main Content）【重点】&#10;&#10;### 3.1 设计架构与方法&#10;&#10;整个系统架构（Figure 1）分为四个功能层，数据流是顺序与并行处理的结合：&#10;&#10;1.  **Layer 1: 传感器捕获**：使用汽车级摄像头（Sony IMX490）捕获图像。&#10;2.  **Layer 2: 车牌检测**：采用**四方法并行**的预处理和阈值化管道（自适应高斯、Otsu、Canny+膨胀、双边滤波+Otsu），以适应不同光照和天气条件。每个管道产生候选轮廓，通过一个复合评分函数（结合长宽比、面积、边缘密度）选出最佳候选。系统还具备**自适应严格/宽松模式切换**，在连续检测失败后放宽长宽比约束，以应对极端视角。&#10;3.  **Layer 3: 状态识别与OCR**：对检测到的车牌进行透视校正（Homography）。然后运行**三阶段状态识别引擎**：&#10;    - **Stage 1: 文本OCR**：使用EasyOCR识别车牌上的州名或标语，匹配预存字典。若置信度≥0.6，则直接确定州，跳过后续阶段。&#10;    - **Stage 2: 多设计HSV颜色评分**：若OCR失败，则对校正后的车牌图像进行HSV颜色分析，与所有127种已知车牌设计的HSV范围进行匹配和评分，并给予独特颜色背景的州（如特拉华州黑色）额外置信度提升。&#10;    - **Stage 3: CNN分类器**：若前两阶段仍不明确，则调用MobileNetV3-Small轻量级CNN对车牌图像进行分类。其输出与Stage 2的分数加权平均，作为最终决策。&#10;4.  **Layer 4: 距离估计与传感器融合**：并行运行三个分支：&#10;    - **几何分支**：基于针孔相机模型计算距离 $D_{geo}$。&#10;    - **姿态补偿分支**：修正相机俯仰角和翻滚角对字符高度的影响。&#10;    - **深度学习分支**：运行MiDaS DPT-Hybrid网络获取相对深度图，并通过指数移动平均（EMA）在线对齐其尺度到几何估计。&#10;    - **融合与滤波**：将 $D_{geo}$ 和 $D_{deep}$ 通过逆方差加权融合，然后输入一维常速度卡尔曼滤波器进行平滑，输出最终距离、相对速度和TTC。&#10;&#10;### 3.2 关键算法与数学推导&#10;&#10;1.  **基本针孔相机模型（几何距离估计）**：&#10;    $$D_{geo} = \frac{f \cdot H_s}{\bar{h}}$$&#10;    其中 $f$ 是焦距（像素），$H_s$ 是州特定的FHWA字符高度（米），$\bar{h}$ 是离群值剔除后的平均字符高度（像素）。&#10;&#10;2.  **相机姿态补偿**：&#10;    当相机存在俯仰角 $\phi$ 和翻滚角 $\psi$ 时，测量到的字符高度 $\bar{h}$ 会发生透视缩短。补偿后的高度 $h'$ 和距离 $D_{compensated}$ 为：&#10;    $$h' = \bar{h} \cdot \frac{1}{\cos\phi \cdot \cos\psi}$$&#10;    $$D_{compensated} = \frac{f \cdot H_s}{h'} = \frac{f \cdot H_s}{\bar{h}} \cdot \cos\phi \cdot \cos\psi$$&#10;&#10;3.  **俯仰角估计（从车道线消失点）**：&#10;    $$\phi = \arctan\left(\frac{v_\infty - H_I/2}{f}\right)$$&#10;    其中 $v_\infty$ 是车道线消失点的垂直坐标，$H_I$ 是图像高度。&#10;&#10;4.  **误差传播分析**：&#10;    相对距离误差的近似表达式：&#10;    $$\frac{\Delta D}{D} \approx \frac{\Delta f}{f} + \frac{\Delta H_s}{H_s} + \frac{\Delta \bar{h}}{\bar{h}} + \tan\phi \cdot \Delta\phi + \tan\psi \cdot \Delta\psi$$&#10;    该公式表明，在小角度下，姿态估计误差（$\Delta\phi, \Delta\psi$）对最终距离误差的影响是二阶的，可以忽略。&#10;&#10;5.  **逆方差加权融合**：&#10;    $$D_{fused} = \frac{\sum_i w_i D_i}{\sum_i w_i}, \quad w_i = \frac{1}{\sigma_i^2}$$&#10;    其中 $D_i$ 和 $\sigma_i^2$ 分别是几何和深度分支的距离估计及其方差。&#10;&#10;6.  **卡尔曼滤波**：&#10;    状态向量 $\mathbf{x}_k = [D_k, v_k]^\top$，状态转移矩阵 $F = \begin{bmatrix} 1 &amp; \Delta t \\ 0 &amp; 1 \end{bmatrix}$。通过预测和更新步骤，输出平滑后的距离 $\hat{D}_k$ 和相对速度 $\hat{v}_k$，进而计算TTC：$TTC = \hat{D}_k / \hat{v}_k$。&#10;&#10;### 3.3 模型、训练与数据集&#10;&#10;- **模型**：&#10;    - **车牌检测**：无模型，基于图像处理（阈值化、轮廓分析）。&#10;    - **状态识别**：&#10;        - OCR：EasyOCR（CRAFT + CRNN）。&#10;        - CNN分类器：MobileNetV3-Small（2.5M参数），用于51类分类（50州+DC）。&#10;    - **深度估计**：MiDaS DPT-Hybrid（预训练模型，不进行微调）。&#10;- **训练**：&#10;    - **MobileNetV3-Small**：在用户收集的车牌图像数据集上训练。训练策略：前5个epoch冻结backbone，学习率 $10^{-3}$；后45个epoch微调全部模型，学习率 $10^{-4}$ 并使用余弦衰减。数据增强包括随机旋转、亮度调整、颜色抖动和随机擦除。&#10;- **数据集**：&#10;    - **受控静态数据集**：用于基线验证，测量字符高度的变异系数（CV）。&#10;    - **受控室外实验**：在3,263帧图像上进行验证，包含不同距离和光照条件。具体数据集细节未在论文中详述，但提及了实验环境。&#10;&#10;### 3.4 实验设置与结果&#10;&#10;- **硬件**：Sony IMX490摄像头（120dB HDR），NVIDIA RTX 4070 GPU。工作分辨率1280x720。&#10;- **基线验证（静态数据集）**：&#10;    - 字符高度测量的**变异系数（CV）为2.3%**，表明测量高度稳定。&#10;    - 与基于车牌宽度的方法相比，距离估计的**方差降低了36%**。&#10;- **受控室外实验（3,263帧）**：&#10;    - **距离精度**：在10米处，**平均绝对误差（MAE）为2.3%**。&#10;    - **鲁棒性**：在车牌短暂遮挡期间，仍能通过卡尔曼滤波输出连续的距离估计。&#10;    - **状态识别准确率**：达到**94.7%**。&#10;    - **与深度学习基线对比**：相对误差比深度学习基线方法**低5倍**。&#10;&#10;### 3.5 技术细节&#10;&#10;- **相机标定**：使用已知距离下的车牌字符高度进行交互式标定，而非使用整个车牌边界框，以避免透视变形导致的焦距膨胀。&#10;- **字符分割**：采用双阈值（自适应高斯+Otsu）并行处理，并应用形态学操作和5个几何准则（高度、宽度、长宽比、最小尺寸、垂直位置）过滤非字符区域。最后进行2σ离群值剔除。&#10;- **系统操作模式**：定义了5种运行模式（Table 2），包括正常融合、仅几何、仅深度、仅预测和状态回退（使用默认字符高度65.1mm），以应对各种传感器失效情况。&#10;- **预测模式限制**：连续25帧（约1秒）无检测时，会触发置信度警告并抑制TTC警报，直到收到有效测量。&#10;&#10;## 4. 意义与影响（Significance and Impact）&#10;&#10;- **解决的问题与贡献**：&#10;    - 解决了单目视觉距离估计中**尺度模糊性**和**可认证性**两大核心难题。&#10;    - 提供了一个**低成本、高精度、鲁棒且完全可解释**的替代方案，有望将ADAS安全功能（如AEB）普及到所有车辆。&#10;    - 首次将**标准化车牌排版**作为精确的几何先验，并设计了完整的工程系统来实现这一想法。&#10;    - 其**混合融合**策略为结合物理模型与数据驱动模型提供了范例。&#10;&#10;- **对未来研究/应用的影响**：&#10;    - **ADAS/自动驾驶**：可作为现有感知系统的**低成本冗余**或**主传感器**，尤其适用于对成本敏感的车型。&#10;    - **功能安全**：其基于物理的推理路径和可解析的误差传播模型，使其更容易通过ISO 26262等安全标准认证，这是纯深度学习方法难以做到的。&#10;    - **跨领域应用**：该思想可推广到其他具有标准化尺寸的物体（如交通标志、路牌）的测距。&#10;&#10;- **局限与开放问题**（论文Section 6）：&#10;    - **对车牌可见性的依赖**：在车牌被遮挡、污损、或车辆无后车牌（如摩托车、拖车）时失效。&#10;    - **地理局限性**：当前仅适用于美国车牌。需要为其他国家和地区的车牌标准建立数据库。&#10;    - **极端天气**：在浓雾、暴雪等极端恶劣天气下，检测和识别性能会下降。&#10;    - **计算资源**：运行MiDaS DPT-Hybrid需要GPU，在低功耗嵌入式平台上可能面临挑战。&#10;&#10;## 5. 澄清与简化（Clarifications and Simplifications）&#10;&#10;- **核心思想类比**：想象你看到远处一个人，想知道他离你有多远。如果你知道他的真实身高（比如1.8米），那么他在你眼中看起来有多“小”（即图像高度），就能直接算出距离。本文中的**车牌字符**就是这个“人”，而**FHWA标准**就是他的“真实身高”。不同州的字符高度不同，所以系统需要先“认出”他是哪个州的人（状态识别），才能用对的身高数据。&#10;- **为什么多字符平均更准？**：假设你测量一个物体的长度，只测一次可能不准。但如果你测量它上面的10个刻度，然后剔除掉明显错误的读数（离群值），再取平均，结果就会稳定得多。这就是多字符统计平均的精髓，它比只测量车牌宽度这一个“刻度”要可靠得多。&#10;- **姿态补偿是什么？**：当你的车急刹车时，车头会下沉，相机就会“低头”（俯仰角变化）。这时，你看到的车牌字符会比实际更“扁”一些，导致你误以为车更远。姿态补偿就是通过检测车道线消失点的移动，计算出相机“低头”了多少，然后把这个“扁”的测量值“拉”回正常，从而修正距离。&#10;- **混合融合为什么好？**：几何方法（基于字符高度）在字符清晰、分割准确时非常精确，但一旦字符模糊或被遮挡，它就失效了。深度学习方法（MiDaS）虽然不精确，但它在任何有纹理的区域都能给出一个“大概”的距离。混合融合就像让两个专家一起工作：几何专家给出精确答案，深度专家在几何专家不确定时提供参考，最终结果比任何单独一个专家都更可靠。&#10;&#10;## 6. 补充说明（Additional Notes）&#10;&#10;- **相关工作关联**：本文建立在大量前人工作之上。它直接继承了作者前期工作T-MDE [27] 的几何核心，并进行了显著扩展。它与基于车牌的测距工作 [22-24] 一脉相承，但通过使用州特定字符高度、多字符统计和姿态补偿等创新点超越了它们。与深度学习工作 [9, 10, 12] 的关系是互补而非替代，通过混合融合实现了优势互补。&#10;- **最重要的图表**：&#10;    - **Figure 1**：系统架构图。这是理解整个系统流程和模块间关系的核心。它清晰地展示了四个功能层、并行/顺序处理逻辑以及数据流。&#10;    - **Figure 2**：并行车牌检测流程图。详细展示了四方法并行检测和候选选择的具体步骤，是理解系统鲁棒性来源的关键。&#10;    - **Figure 4**：姿态补偿几何示意图。直观地解释了俯仰角如何影响字符高度的测量，以及补偿公式的几何意义。&#10;    - **Table 2**：运行模式表。总结了系统在不同传感器状态下的行为，是理解系统容错和降级策略的关键。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Accurate inter-vehicle distance estimation is a cornerstone of Advanced Driver Assistance Systems (ADAS) and autonomous driving. While LiDAR and radar provide high precision, their high cost prohibits widespread adoption in mass-market vehicles. Monocular camera-based estimation offers a low-cost alternative but suffers from fundamental scale ambiguity. Recent deep learning methods for monocular depth achieve impressive results yet require expensive supervised training, suffer from domain shift, and produce predictions that are difficult to certify for safety-critical deployment. This paper presents a framework that exploits the standardized typography of United States license plates as passive fiducial markers for metric ranging, resolving scale ambiguity through explicit geometric priors without any training data or active illumination. First, a four-method parallel plate detector achieves robust plate reading across the full automotive lighting range. Second, a three-stage state identification engine fusing optical character recognition text matching, multi-design color scoring, and a lightweight neural network classifier provides robust identification across all ambient conditions. Third, hybrid depth fusion with inverse-variance weighting and online scale alignment, combined with a one-dimensional constant-velocity Kalman filter, delivers smoothed distance, relative velocity, and time-to-collision for collision warning. Controlled outdoor experiments over 3,263 frames confirm a mean absolute error of 2.3% at 10 m, continuous distance output during brief plate occlusions, and 94.7% state identification accuracy, outperforming deep learning baselines by a factor of five in relative error.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.48836v1" target="_blank" class="paper-title">Beam Tracking Under Motion-Model Mismatch for V2I ISAC</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                                        <span class="paper-comment">📝 5 pages, 5 figures, 2 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This letter investigates transient beam misalignment caused by abrupt vehicle maneuvers in millimeter-wave vehicle-to-infrastructure (V2I) integrated sensing and communication (ISAC) systems with periodic sensing. Such maneuvers can invalidate the assumed motion model between sensing updates, leading to rapidly accumulated prediction errors and communication degradation. To address this issue, we propose a maneuver-aware predictive beam tracking framework that integrates extended Kalman filter (EKF) prediction, normalized innovation squared (NIS)-based maneuver detection, adaptive sensing, and rate-oriented beamwidth control. During stable vehicle motion, periodic sensing is maintained while the vehicle state is predicted on a slot-by-slot basis to reduce sensing overhead. Once the NIS indicates a motion-model mismatch, the roadside unit temporarily switches to slot-by-slot sensing and broadens the beam to accommodate the enlarged angular uncertainty. The beamwidth is subsequently optimized and progressively narrowed as tracking accuracy recovers, after which periodic sensing is resumed. Simulation results show that, compared with fixed-interval periodic sensing without maneuver detection and adaptive beamwidth control, the proposed method requires only five additional sensing slots over 45 slots, while improving the average post-braking communication rate by 9.1% and reducing the beam pointing error by 71.9%.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2606.14992v2" target="_blank" class="paper-title">KATANA: A Fast, Low-Power Mapping of Kalman Filters onto Edge NPUs for Real-Time Tracking</a>
+                        <span class="paper-date">2026-12-30</span>
+                    </div>
+                    
+                                        <details class="ai-summary" data-lazy="1" data-md="🔍 **核心问题**：在边缘设备上实现实时多目标跟踪时，卡尔曼滤波器通常运行在CPU上导致串行化处理或需专用FPGA/ASIC加速器延长设计周期，难以同时满足实时性和低功耗约束。&#10;&#10;🛠 **方法**：提出KATANA框架，通过三种代数图重写技术（预计算负投影矩阵的减法转加法、静态形状张量融合、块对角批量并行化），将线性与扩展卡尔曼滤波器完整映射到商用AI-PC的NPU矩阵引擎上。&#10;&#10;✨ **主要贡献**：首次实现卡尔曼滤波器在商用NPU上的端到端映射，在Intel Core Ultra Series 2上达到223.35 FPS（EKF）和408.73 FPS（LKF），动态能耗较CPU实现降低97.9%，同时保持13-14W低功耗。">
+                        <summary class="ai-label">🤖 AI 深度总结（DeepSeek 全文阅读）· 点击展开</summary>
+                        <div class="ai-content markdown-body"></div>
+                    </details>
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>State estimation is the closed-loop core of every real-time tracking system, from radar surveillance and counter-UAV defense to autonomous driving and robotics. These deployments run on edge platforms, where defense systems mount on vehicles and drones, and civilian pipelines live on cars and handheld devices. Here, every additional watt of compute erodes mission duration or operational range. Two hard constraints follow: each new measurement must be fused before the next control cycle, and the total compute must fit within a strict battery and thermal power envelope. The Linear and Extended Kalman Filters (LKF, EKF) are dominant estimators on these systems, but today they execute almost exclusively on CPUs, which serialize multi-object tracking (MOT) updates, or on custom FPGA/ASIC accelerators that lengthen design cycles. Contemporary AI-PC SoCs, like the Intel Core Ultra Series 1 and 2, integrate a low-power, data-parallel Neural Processing Unit (NPU). We therefore ask whether the Kalman filter can be mapped onto this existing matrix engine to meet real-time and low-power budgets simultaneously, avoiding a dedicated accelerator and keeping the CPU and GPU free for primary workloads. We present KATANA, an NPU-aware optimization framework delivering the first end-to-end mapping of the LKF and EKF onto a commercial NPU, alongside a cross-platform characterization on shipping AI-PC silicon. KATANA applies three algebraic graph rewrites: subtract-to-add reformulation via a precomputed negative-projection matrix H_neg, static-shape tensor fusion, and block-diagonal batched parallelization, ensuring 100% of operations execute on the DPU matrix engine. On the Series 2, the optimized batched EKF reaches 223.35 FPS at 13.43 W active power, and the LKF reaches 408.73 FPS at 14.05 W, delivering up to a 97.9% reduction in dynamic energy versus the CPU implementation.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.42403v2" target="_blank" class="paper-title">RaTrack2: Revisiting Moving Object Detection and Tracking with 4D Radar Point Cloud</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>4D imaging radars offer a robust and affordable means of perceiving dynamic environments. Our previous work, RaTrack, advocated class-agnostic tracking of moving objects without 3D bounding boxes, based on motion segmentation and clustering of radar points. In this work, we present RaTrack2, which builds on this idea and revisits each of its modules. RaTrack2 combines a lightweight backbone network that explicitly exploits the Doppler measurement over several frames, a size-aware clustering of the moving points, and a Kalman filter-based data association. We also refine the point-based evaluation so that all methods are assessed in the same way. On the View-of-Delft dataset, RaTrack2 attains 88.7 HOTA and 96.8 sAMOTA, compared to 69.7 and 80.5 for the best box-based baselines, with a network of 0.52 M parameters that is trained in about six minutes on a laptop GPU.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.46093v1" target="_blank" class="paper-title">MonoEndoPos: Monocular Metric Position Estimation for Tendon-Driven Endoscopic Robots Using Vision-Hysteresis Fusion</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Flexible endoscopic robots offer considerable potential for automating minimally invasive surgical procedures within the gastrointestinal tract. However, accurate 3D end-effector position estimation remains challenging owing to the difficulty of integrating joint-level sensors into miniaturized robotic structures, the hysteretic behavior of tendon-driven mechanisms, and scale inaccuracies in monocular depth estimation. This study presents MonoEndoPos, a monocular metric-scale position estimation framework that integrates visual observations with hysteresis-aware kinematic predictions. The proposed framework leverages two pretrained foundation models, UniDepthV2 and Segment Anything Model 2, for monocular depth estimation and robot segmentation, respectively. By exploiting the known geometry of the endoscopic robot as a metric reference, the proposed calibration method compensates for scale inaccuracies in monocular depth estimation without requiring stereo-based initialization or additional sensing hardware. Furthermore, the hysteretic behavior of each bending degree of freedom is characterized using the Bouc-Wen model and incorporated into forward kinematics to predict the 3D end-effector position. The resulting kinematic predictions and metrically calibrated visual observations are integrated through a Kalman filter. Experimental evaluations using a four-degree-of-freedom tendon-driven endoscopic robot demonstrated that MonoEndoPos achieved an average 3D root mean square error of 2.76 mm across two experimental trajectories, reducing the estimation error by 9.0-11.9% and 25.6-33.6% compared with the standalone vision-based and model-based estimators, respectively. These results demonstrate the feasibility of the proposed framework as a foundation for position feedback in autonomous robotic endoscopic surgery.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.46046v1" target="_blank" class="paper-title">T-RATS: MPC for Subsurface Robotic Laser Thermal Therapy</a>
+                        <span class="paper-date">2026-12-29</span>
+                    </div>
+                                        <span class="paper-comment">📝 8 pages, 8 figures, 3 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>In oncology, thermal therapy improves drug delivery to tumors when a prescribed thermal dose is delivered throughout the target volume while limiting collateral damage to surrounding healthy tissue. Robotically controlled lasers can heat small, precisely placed spots across a large workspace, but heat keeps spreading after actuation and dose accumulates below the observable surface, so consistent volumetric dosing is hard to achieve by hand. We present thermal robot-assisted tissue surgery (T-RATS), which combines a robotic laser platform, thermal sensing, and model predictive control (MPC) to deliver a cumulative thermal dose across a target tissue volume while enforcing spatially varying temperature limits. A finite-element heat-diffusion model predicts future temperatures, and a steady-state Kalman filter corrects the model's volumetric estimate with thermal images of the surface. Each control step takes 131 ms on a consumer GPU. Efficacy of the system was demonstrated in simulation, on a thermally responsive tissue phantom, and on ex vivo porcine brain tissue. In phantom tissue, the predicted depth of thermal penetration matched coagulation boundaries in sectioned samples with a Dice score of 84.6%, and filtering reduced the error at withheld surface nodes by up to 57% relative to open-loop prediction. In ex vivo porcine brain, T-RATS delivered 0.5 cumulative equivalent minutes at 43 $^\circ$C (CEM43) to 90.5-97.5% of three target volumes, exceeding the temperature limits by a mean of at most 0.74 $^\circ$C over the violated region.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2608.30502v2" target="_blank" class="paper-title">When the Martingale Never Stops Firing: Anytime-Valid Gating on Real Forecast Streams</a>
+                        <span class="paper-date">2026-12-28</span>
+                    </div>
+                                        <span class="paper-comment">📝 7 pages, 2 figures, 4 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>A large forecast error can signal a faulty observation or a lasting change. We tested whether a monitor based on a conformal martingale could help a Kalman filter decide when to adapt faster. At a nominal 5% level, the monitor raised an alarm in 1 of 60 simulations with independent chi-squared scores. When the filter generated the scores from data with no drift, all 60 simulations produced alarms. We also observed alarms in all 135 experiments on five real datasets with no added corruption. On the Weather dataset, responding to repeated alarms raised the mean squared error of one TimesFM 2.5 forecast from 9,791 to 115,500. With immediate feedback, the same response led to divergence in all six clean Weather experiments with TiRex and Chronos-2. Resetting the filter's covariance at each alarm was enough to reproduce those failures. Clipping or skipping updates reduced the impact of isolated spikes even when we removed the monitor.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2609.36453v5" target="_blank" class="paper-title">Channel-Dependent State Space Model for Multivariate Time Series Forecasting</a>
+                        <span class="paper-date">2026-12-25</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Multivariate time series forecasting (MTSF) is critical across many real-world domains. Existing deep learning approaches fall into two paradigms with distinct limitations: channel-independent (CI) methods ignore cross-variable dependencies and model only temporal dynamics, while channel-dependent (CD) methods consider both but typically rely on architectural compromises to mitigate overfitting and computational overhead. We therefore propose Chameleon, a CD state space model (SSM) that enables data-dependent, fine-grained interactions across variables while scaling linearly with the number of variables. By connecting selective SSMs with the Kalman filter, we adapt the latter's measurement-update formulation for cross-variable modeling while preserving the SSM backbone for robust temporal modeling. We further identify favorable inductive biases of GatedDeltaNet for time series, adapt it as our backbone, and improve generalization through additional techniques, including a previously unexplored stochastic perturbation of reversible instance normalization. On strongly dependent ODE and PEMS datasets, Chameleon achieves the best MSE and MAE across all settings, while its CI ablation and prior CD methods incur 61-178% higher MSE on average. Across 28 standard benchmark settings, Chameleon also achieves better MSE and MAE than each baseline in at least 27 and 22 cases, respectively. Training-time, FLOP, and peak-memory analyses on Traffic and ETT further demonstrate competitive efficiency and favorable scalability across different variable counts.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.41213v2" target="_blank" class="paper-title">An Adaptive Physics-Guided Framework for Lithium-Ion Battery Temperature Forecasting</a>
+                        <span class="paper-date">2026-12-24</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Accurate lithium-ion battery temperature forecasting is essential for proactive thermal management. However, variations in battery chemistry, operating conditions and load profiles challenge the generalisability of conventional data-driven models, particularly when limited measurement histories are available. This study proposes an adaptive physics-guided framework for battery surface temperature forecasting. A second-order equivalent circuit model incorporating hysteresis is combined with an extended Kalman filter to provide historical electrical context beyond the observation window. An inverted Transformer integrated with a gated recurrent unit captures inter-variable dependencies and temporal dynamics. Low-rank adaptation (LoRA) further enables parameter-efficient online adaptation to individual cells using only previously observed temperature measurements. The framework is evaluated on five datasets covering four battery chemistries (LCO, LFP, NCA and NMC), constant-current cycling and dynamic drive profiles, ambient temperatures ranging from 5 to 45 degrees Celsius, and forecasting horizons of 10, 100 and 300 s. The proposed framework achieves the lowest root mean squared error (RMSE) in 13 of 15 dataset-horizon combinations compared with seven learned baselines. Online adaptation reduces RMSE by 1.3% to 41.8% across all 15 combinations. Although cross-dataset weight transfer yields no significant improvement over training from scratch, the proposed configuration generalises across the evaluated datasets without further hyperparameter tuning.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.26855v2" target="_blank" class="paper-title">Coherent Moment Propagation: Epistemic Uncertainty for Pre-trained Robot Policies</a>
+                        <span class="paper-date">2026-12-23</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted at the Fifteenth International Conference on Learning Representations (ICLR 2027). Webpage: https://comp-uq.github.io/comp-uq/</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Flow matching policies underpin the state-of-the-art in robot learning, with impressive results ranging from long-horizon planning to dexterous manipulation. However, they provide no measure of whether their predicted commands can be trusted, particularly in novel situations outside their training set. Epistemic uncertainty reflects uncertainty about the model's weights and quantifies this ignorance, but calculating it at inference time from a flow matching policy is not trivial. Actions are produced by an ODE solver, requiring uncertainty to be propagated through the entire integration process. BayesDiff addresses this problem for diffusion models by propagating the mean and variance of the state through the denoising chain under a last-layer Laplace posterior approximation, but it severely underestimates the epistemic uncertainty. In this paper we: i) prove that, for flow matching and diffusion ODEs, BayesDiff's total variance decays at rate $O(1/T)$ as the number of Euler steps $T$ used by the solver increases; ii) introduce Coherent Moment Propagation (CoMP), two recursions inspired by the extended and unscented Kalman filters that fix this problem by carrying the cross-covariance between state and weights; and iii) widen the last-layer posterior with observation embeddings the policy already computes, improving uncertainty estimates without retraining for CoMP and several test-time estimators alike. We demonstrate these benefits on three manipulation benchmarks with applications in failure detection and demonstration selection for fine-tuning, where CoMP corrects BayesDiff's variance collapse while matching or outperforming several uncertainty estimators.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.34857v2" target="_blank" class="paper-title">An offset--drift Kalman filter for continuous emotion recognition from sparse human reviews</a>
+                        <span class="paper-date">2026-12-22</span>
+                    </div>
+                                        <span class="paper-comment">📝 The manuscript is 6 pages long and includes 2 figures and 2 tables. It is planned for submission to INTERSPEECH 2027. v2: the predictor is now a recurrent (GRU) network instead of a neural ODE; all results are updated, and results for offline smoothing are added</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Continuous emotion recognition tracks emotion over time, but its predictions often deviate from human ratings for long stretches. A few human reviews could correct them, but rejection only decides what to hand over and adaptation adjusts the model or its outputs; neither uses reviews to correct unreviewed windows directly. We propose a Kalman-filter correction that models the predictor's error as a per-part offset plus a slow drift and, from reviewed windows, corrects every unreviewed window online, leaving the predictor unchanged. On MSP-Conversation, across two dimensions, two review schedules and three budgets, it beats four simpler corrections in 47 of 48 comparisons, keeps correcting after reviewing stops and, for uncorrected predictions, tells which windows to hand over. Once all reviews are in, smoothing lowers the loss further.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.37501v1" target="_blank" class="paper-title">Sequential Data Assimilation using Rolling Diffusion Models with Editable History</a>
+                        <span class="paper-date">2026-12-22</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted to ICLR 2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Data assimilation (DA) combines dynamical models with observations to estimate the hidden states of complex systems. Classical methods such as the ensemble Kalman filter struggle under highly non-Gaussian dynamics, while existing diffusion-based approaches are either fixed-window smoothers or bias-prone online filters. We introduce Rolling Diffusion Data Assimilation (RDA), which uses rolling diffusion models for forecasting, and assimilating data sequentially by guiding the denoising process with observations. Additionally, we propose a new rolling diffusion architecture with editable history blocks that can revise past frames as new observations arrive. For an idealized version with exact conditional denoising, our analysis identifies the limiting window posterior and bounds its discrepancy from the full filtering distribution under strong mixing. Across a range of nonlinear dynamical systems, from low-dimensional chaotic dynamics to high-dimensional geophysical settings, RDA matches or outperforms both classical and ML-based filtering methods, especially under sparse and nonlinear observations. Code is available at https://github.com/totony4real/RDA.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.37371v1" target="_blank" class="paper-title">Monte Carlo Estimation of Earliest Activation Sites and Scar Assessment in Electrocardiographic Imaging</a>
+                        <span class="paper-date">2026-12-22</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Non-invasively recovering the sources of cardiac arrhythmias, such as premature ventricular contractions (PVCs), can guide their ablation and shorten the invasive procedure. Existing inverse approaches typically return a single deterministic solution, and therefore do not quantify the uncertainty arising from the ill-posedness of the inverse problem, uncertain biophysical parameters and measurement noise. We propose a Bayesian framework, based on a reversible-jump Markov chain Monte Carlo sampler, that jointly reconstructs the earliest activation sites, quantifies the uncertainty on their number and locations, and assesses the presence of a scar. The method was first evaluated on synthetic data with increasing levels of modeling error, then on in-vivo datasets. On real data, the method reduced the localization error of epicardial ectopies compared with a deterministic baseline. Our method provides clinically relevant indicators to help clinicians plan the ablation of ventricular arrhythmias. Posterior probability maps of the earliest activation sites delineate candidate regions for the arrhythmia origin, whose size reflects the confidence in the localization. We also assess the presence of tissue scars, by estimating the posterior probability of several candidate scar configurations. For proposed sets of earliest activation sites, the activation front is represented as a union of geodesic balls centered on these sites. Their time-varying radii form a low-dimensional hidden state, which is marginalized with an unscented Kalman filter to approximate the likelihood of this set. This likelihood is embedded in a reversible-jump Markov chain Monte Carlo sampler, allowing posterior inference on both the number and the locations of the sites. Candidate geodesic metrics incorporating possible scars are added to the sampler state, yielding the posterior probability of each scar hypothesis.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.35238v1" target="_blank" class="paper-title">From Dive to Rise: Motion-Driven Humanoid Goalkeeping with Diving Saves and Whole-Body Recovery</a>
+                        <span class="paper-date">2026-12-21</span>
+                    </div>
+                                        <span class="paper-comment">📝 20 pages, 9 figures, 11 tables (including supplementary material</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Humanoid goalkeeping needs fast ball prediction, dynamic whole-body saves that may end on the ground, and a way back up for the next shot. We present a goalkeeping system for the Booster K1 humanoid that dives for hand-thrown balls, gets up after the dive, and hands over to walking, without motion capture and without a camera in the loop. A LiDAR behind the goal tracks the ball and three markers on the robot. A ballistic $χ^2$ test finds the moment the ball leaves the thrower's hand, and only then does a Kalman filter predict where and when the ball will cross the save plane; this avoids the metre-level errors caused by the in-hand acceleration. The save policy is trained with PPO in simulation on shots over the whole goal, uses an adversarial motion prior built from human goalkeeper dives, and sees only the IMU, its joints and the predicted crossing point. Replaying real commands in simulation showed that the real arms reach their targets 40-100 ms later than in simulation; fine-tuning with randomized action delay, arm inertia, arm friction and PD gains reduces the goals conceded in a simulator calibrated to this lag from 21-25 to 0-1 per 200 shots. The get-up policy is a sensor-only DAgger student of a privileged world-model tracking teacher that follows six human get-up clips; motion matching selects the clip and the start frame from any post-dive pose. Through the deployed program in simulation, the robot concedes one goal in 400 shots with the calibrated lag and stands up in all 60 save-and-get-up trials; on the real robot, it saves over 70% of live shots.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2607.03349v2" target="_blank" class="paper-title">PedestrianDiffusion: Spectral Noise-Conditioned Dense Pedestrian Inertial Motion Estimation</a>
+                        <span class="paper-date">2026-12-21</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Accurate pedestrian inertial estimation using consumer-grade microelectromechanical systems (MEMS) remains challenging because sensor noise, bias, device heterogeneity, placement variation, and integration drift accumulate under unconstrained motion. This paper presents PedestrianDiffusion, a spectral noise-conditioned framework for estimating dense linear velocity and Euler-angle rate from inertial measurement unit (IMU) windows. The reported accuracy characterizes the complete trained model, including its auxiliary metadata branch, rather than a metadata-free model. The method operates on time-frequency representations and enforces dual-domain motion consistency. The training noise horizon is decoupled from the number of inference evaluations; in the evaluated strongly conditioned setting, a single terminal-noise evaluation gives the best measured accuracy-efficiency tradeoff. Experiments on OxIOD, RIDI, RoNIN, and TLIO include controlled single-dataset and joint multi-dataset comparisons using matched splits and evaluation pipelines. In the hybrid benchmark, PedestrianDiffusion lowers pooled position absolute trajectory error by 14.7% and one-minute relative trajectory error by 13.7% relative to the best reproduced baseline for each metric. When the dataset-provided orientation is replaced at test time by an extended Kalman filter initialized from the first reference orientation, the pooled position absolute trajectory error increases by only 3.4%; the method is therefore intended for systems that provide a reliable gravity-aligned frame. CPU-only ONNX Runtime measurements on a Raspberry Pi 5 take 212.3 ms for the exported PD denoiser forward pass, corresponding to an amortized 2.12 ms per state; because STFT preprocessing and inverse-STFT reconstruction are excluded, this is a lower bound rather than evidence that the full block meets the one-second period.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.34178v1" target="_blank" class="paper-title">Trigonometric Quantile Regression With Missing Values and Its Impact on Quantile Spectral Analysis</a>
+                        <span class="paper-date">2026-12-21</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The quantile spectrum is a recently proposed statistical method for spectral analysis of time series. Among its main advantages over the conventional covariance-based spectrum is its ability to detect certain nonlinear serial dependence. Trigonometric quantile regression (TQR) plays an important role in quantile spectral analysis. This article contributes to the further development of the quantile spectral analysis methodology by highlighting and demonstrating the ability of TQR to accommodate missing values without resorting to imputation. In particular, the article shows that the asymptotic distribution of the TQR solution is not affected by removing the instances with missing values from TQR as long as the missing values are randomly located and their number is deterministic and grows with the length of the time series at a slower pace than its square root. The article also reports the result of a simulation study on a TQR-based autoregression (AR) estimator of the quantile spectrum, which shows that simply removing the missing values from TQR can produce competitive AR estimates in comparison with filling the missing values by exponentially weighted moving average or ARMA-based Kalman filter. The article provides a real-data example where TQR is employed in calendar-based cycle analysis of financial time series.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2604.02889v3" target="_blank" class="paper-title">Rethinking Forward Processes for Score-Based Nonlinear Data Assimilation in High Dimensions</a>
+                        <span class="paper-date">2026-12-19</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Data assimilation is the process of estimating the state of a dynamical system over time by combining model predictions with measurements. This task becomes challenging when the system is nonlinear and high-dimensional. To address this, score-based Bayesian filters have recently emerged. However, their performance can degrade under spatially sparse or nonlinear measurements. Such degradation stems from heuristic approximations of the likelihood score, whose errors can accumulate over time. This limitation arises because the methods simply adopt a classical forward process that transforms a data distribution toward a Gaussian distribution, which is independent of the measurement equation. Here, we propose a forward process tailored for filtering that transforms states to the measurement space, enabling a theoretically grounded formulation of the likelihood score. Based on this, we develop the Measurement-Aware Score-Based Filter (MASF). We evaluate MASF on Lorenz96 and Kolmogorov flow under diverse linear and nonlinear measurement operators, with the latter benchmark reaching state dimensions on the order of $10^5$. MASF shows improved performance over existing ensemble-type Kalman filters and score-based filters. MASF also achieves up to a $20.7\times$ online wall-clock speedup compared with baselines when using amortized pretraining. Our implementation is available at \texttt{https://github.com/tcnllab-oss/masf}.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.34977v2" target="_blank" class="paper-title">Rapid Corrections of Ensemble Forecasts using Radar Imagery - Preemptive Forecasting Using Flow-dependent Covariance Localization</a>
+                        <span class="paper-date">2026-12-18</span>
+                    </div>
+                                        <span class="paper-comment">📝 Revision 1 of QJRMS submission</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The full data-assimilation forecast cycle is computationally expensive. Consequently, observations used to initialize forecasts are often several hours old by the time they are assimilated. To best make use of the most recent observations, we introduce an application of the Ensemble Transform Kalman Filter (ETKF) with flow dependent ensemble covariance localization to create a "preemptive" forecast - an updated forecast generated without rerunning the expensive numerical weather prediction (NWP) model. We present this novel methodology and evaluate it in a challenging and operationally significant application: precipitation nowcasting with weather radar fields. Validation is conducted using data from the Australian radar network and the Bureau of Meteorology's operational convective-scale limited-area model (ACCESS-CE). Both deterministic and ensemble forecasts are evaluated and show statistically significant improvements over the background NWP for the first 2--6 hours of probabilistic precipitation forecasts for 1608 test cases over all seasons.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.29670v1" target="_blank" class="paper-title">geossm: A Python Package for Multivariate Spatio-Temporal Process Modelling</a>
+                        <span class="paper-date">2026-12-17</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Modelling modern spatio-temporal data, such as remote-sensing observations, requires a scalable computational framework that can accommodate complex dependence structures. We develop geossm, a Python package implementing a low-rank Gaussian state-space model (LR-SSM) for multivariate spatio-temporal processes. The package embeds the Stochastic Partial Differential Equation (SPDE) approach in a state-space framework to approximate spatial dependence on a coarse triangulation of the spatial domain, yielding a scalable Kalman filter while preserving the model's physical interpretation. Parameters are estimated by maximum likelihood using the expectation--maximisation (EM) algorithm. The package relies on JAX for numerical computation, automatic differentiation and just-in-time (JIT) compilation, so the same code runs on CPU, GPU or TPU backends. Estimation, goodness of fit and dynamic kriging are demonstrated in two case studies on ground-level air quality in Italy: a univariate $\mathrm{PM}_{10}$ model and a bivariate $\mathrm{PM}_{10}$--$\mathrm{PM}_{2.5}$ model.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2601.01452v5" target="_blank" class="paper-title">Robust and Efficient Zeroth-Order LLM Fine-Tuning via Adaptive Bayesian Subspace Optimizer</a>
+                        <span class="paper-date">2026-12-17</span>
+                    </div>
+                                        <span class="paper-comment">📝 20 pages, 2 figures, 13 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Fine-tuning large language models (LLMs) with zeroth-order (ZO) optimization reduces memory by approximating gradients through function evaluations. However, existing methods suffer from collapse or substantial performance degradation under low-precision training. We introduce BSZO, an adaptive Bayesian Subspace Zeroth-Order Optimizer, which applies Kalman filtering to combine finite-difference information across multiple perturbation directions within a subspace. By treating each finite-difference measurement as a noisy observation, BSZO builds a posterior distribution over the subspace-projected gradient and updates it through Bayesian inference, with a residual-based adaptive mechanism to adapt to noise variations. Theoretically, BSZO reduces the leading iteration term by roughly a factor of $k$ relative to standard ZO methods. Experiments on RoBERTa, Mistral, and OPT models show that BSZO outperforms the baselines across various tasks, achieving up to 6.67% absolute average improvement on OPT-13B while remaining robust under fp16/bf16 precision and keeping memory usage close to inference-only baselines (1.00$\times$--1.08$\times$ of MeZO).</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.26910v1" target="_blank" class="paper-title">Combining Adequate Symmetry Choices with Unscented Equivariant Filtering</a>
+                        <span class="paper-date">2026-12-16</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The performance of an extended Kalman filter depends critically on the choice of coordinates in which the filter is implemented. A poor choice of coordinates leads to linearisation error that gets ``baked into'' the covariance estimate and degrades filter performance. Equivariant filters (EqF) find ``good'' coordinates by exploiting symmetry compatible with the system dynamics (minimising prediction linearisation error), or the measurement equation (minimising measurement update linearisation error), or both. When it is not possible to choose a single symmetry that is compatible with both the system dynamics and the measurement equation, it is of interest to ask which symmetry should be prioritised to maximise performance. In this paper, we show that for a typical filtering problem, with a good system model and noisy measurements, then the symmetry should be chosen to prioritise the measurement geometry. In this case, the prediction step of the filter becomes non-linear and we propose an Unscented Equivariant Filter (UEqF), based on a generalisation of the Lie-Group UKF (LG-UKF) proposed in [1] to homogeneous state spaces, to improve the filter performance. We showcase this approach empirically on an example problem, estimating the position of a 3D point with Euclidean velocity kinematics using polar range measurements. Choosing the standard Euclidean symmetry, one recovers linear prediction dynamics with a nonlinear measurement, while using the spherical symmetry, one has a linear measurement update equation with nonlinear prediction dynamics. The proposed UEqF with spherical symmetry outperforms the standard EKF, the EqF with either Euclidean or spherical symmetry, and the LG-UKF.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.20112v2" target="_blank" class="paper-title">Washout-free synchronization, parameter estimation and uncertainty quantification of echo state networks</a>
+                        <span class="paper-date">2026-12-16</span>
+                    </div>
+                                        <span class="paper-comment">📝 15 pages, 12 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>To forecast a chaotic system, a model must first be synchronized with it from partial, noisy and sparse measurements. Echo state networks (ESNs) forecast chaotic systems for several Lyapunov times, but their synchronization requires a washout, i.e., a phase in which the full state drives the network at every time step. In this paper, we recast the deployment of a trained ESN as sequential state estimation, which requires no washout on the system and leaves the training unchanged. An ensemble square-root Kalman filter corrects the reservoir states of an ensemble, drawn from the training data, whenever data are available. We extend the method to observations that leave a symmetry of the system unresolved, via a Gaussian-mixture analysis; to parametric ESNs, via joint state and parameter estimation; and to parallel ESNs of high-dimensional systems, via localization. On the Lorenz-63 and Lorenz-96 systems, we find that (i) the filter synchronizes one full-state ESN from subsets of its components, which a washout cannot do and where direct replacement of the input can diverge; (ii) with the full state observed, the filter requires fewer data than a washout; (iii) the filter estimates a forcing that is not in the training data, which lengthens the forecast; (iv) localization reduces the ensemble size that a parallel ESN requires; and (v) the ensemble spread indicates, without the true state, when the ESN is synchronized, and can flag a failed synchronization. This work enables the deployment of any trained ESN from partial, sparse and noisy observations.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2511.20418v3" target="_blank" class="paper-title">StableTrack: Stabilizing Multi-Object Tracking on Low-Frequency Detections</a>
+                        <span class="paper-date">2026-12-16</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Multi-object tracking (MOT) requires detecting objects and consistently associating them across video frames. Most existing approaches assume high-frequency detections and perform association directly between consecutive frames, which limits their applicability in resource-constrained scenarios. We propose StableTrack, a MOT framework that reformulates cross-frame association for low-frequency detections. Instead of direct frame-to-frame matching, StableTrack performs association on intermediate frames without detections by projecting tracklets and detections using visual tracking and the Kalman Filter, enabling reliable matching under large temporal gaps. Based on this formulation, we design a robust two-stage matching strategy that leverages both visual and spatial information. We further introduce Bbox-Based Distance (BBD) for candidate filtering and integrate visual tracking to refine Kalman Filter predictions. Our method outperforms current state-of-the-art trackers in the case of low-frequency detections, achieving $11.2\%$ HOTA improvement at $1$ Hz on DanceTrack-val, while keeping up with the best approaches on the standard MOT benchmarks with full-frequency detections. End-to-end pipeline latency is 167.4 ms per iteration, corresponding to a $20.5\times$ reduction in computational cost relative to dense execution at the native frame rate.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.25804v1" target="_blank" class="paper-title">A stable algorithm for smoothness-regularized non-parametric regression</a>
+                        <span class="paper-date">2026-12-16</span>
+                    </div>
+                                        <span class="paper-comment">📝 37 pages, 7 figures</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Smoothing splines are a natural and convenient method for nonparametric regression. Using the representer theorem, the infinite-dimensional optimization problem that penalizes smoothness with respect to integrated squared derivatives, can be reduced to a finite-dimensional problem. Furthermore, the solution is then computable in closed form by solving a linear system. Previous work has suggested using a Kalman-filter-type algorithm as an alternative to the direct solution of the linear system. In this work, we modernize this approach in a few directions. First, we broaden the class of problems that can be solved in this way, encompassing additional data structures beyond simple paths, alternative loss functions beyond squared error, and sparsity-inducing penalties rather than only squared $L^2$. Second, we demonstrate that the standard linear system solvers can be highly unstable on these problems, and that our Kalman filter implementation is much more stable, while still competitive in terms of speed. Finally, we provide a modern implementation of this algorithm, wrapping core C++ code in user-friendly R functions. We demonstrate the effectiveness of our approach through synthetic and real-world datasets.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.25133v1" target="_blank" class="paper-title">Training for Track & Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions</a>
+                        <span class="paper-date">2026-12-15</span>
+                    </div>
+                                        <span class="paper-comment">📝 59 pages, 24 figures, 19 tables. Code: https://github.com/OpenDataDetector/Track-And-Field-Public. Trained models: https://doi.org/10.5281/zenodo.25206338</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Machine learning (ML) track-finders present a promising direction for reconstructing multiple exotic and unconventional track signatures, with one approach. This first requires knowing how well they perform the simpler task of reconstructing conventional tracks, but published results use different datasets, particle selections and definitions of a matched track. We compare graph neural network (GNN) and transformer track-finders with the combinatorial Kalman filter (CKF) tracks of the open ColliderML dataset, on simulated top-quark pair events at a pileup of 200, with one common evaluation. We first establish which published models scale to this high-luminosity environment out of the box. To improve performance, we then explore 37 configurations at a pileup of 0, across graph-based models, object condensation, binned track parameters, MaskFormers and others. We select three representative MaskFormers and train them at a pileup of 200. With a matching that requires a track-particle overlap of at least 90%, the most performant of the configurations achieves 93.31% efficiency, compared with 92.73% for the GNN pipeline and 82.92% for the CKF tracks. At high transverse momentum, the CKF tracks are still the most efficient. We release the code, the trained models and the evaluation.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.23820v1" target="_blank" class="paper-title">Rotation-Aware UAV Thermal Geo-localization with Uncertainty-Guided Heading Search</a>
+                        <span class="paper-date">2026-12-15</span>
+                    </div>
+                                        <span class="paper-comment">📝 18 pages, 16 figures, 10 tables</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Thermal geo-localization enables Unmanned Aerial Vehicles (UAVs) to navigate without a Global Navigation Satellite System (GNSS) during daytime and nighttime. Matching thermal images to a satellite crop requires heading pre-alignment and failure detection. We present RotSTHN, a rotation-aware deep homography estimator whose architecture tolerates heading errors on low-contrast, textureless terrain far beyond those covered by existing methods. We further introduce Rotation-Aware Test-Time Augmentation (RotTTA), which extends this tolerance to arbitrary headings: we define multiple candidate headings, rotate the satellite crop to each of them, keep the least uncertain match, and calibrate the rejection threshold in a data-driven manner. For failure detection, the same uncertainty rejects unreliable matches, and a $χ^2$ test against a Kalman filter's prediction removes the remaining outliers. In replays of nine recorded flights with two different thermal cameras, during the day and at night, accepted matches have a mean error of $5.7$-$27.4$m. When heading errors up to $\pm180^\circ$ and odometry drift up to $3\%$ are injected on four of them, and each estimate determines where the next match searches, the system localizes reliably without losing track. Under these challenging conditions, it achieves a $51$--$93\%$ lower mean error than the state-of-the-art solution at $\pm180^\circ$.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.22502v1" target="_blank" class="paper-title">AMISim: A Circuit-to-System Modeling Framework for Precise and Scalable Analog Matrix Inversion Architectures</a>
+                        <span class="paper-date">2026-12-14</span>
+                    </div>
+                                        <span class="paper-comment">📝 This paper has been accepted to DATE 2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Matrix inversion (INV) is a key primitive in scientific computing, machine learning, and signal processing. Although recent progress has been made toward high-precision and scalable analog matrix inversion, there remains a lack of comprehensive tools for evaluating architectural performance, especially in the presence of hardware non-idealities. We present AMISim, a circuit-to-system modeling framework for high-precision and scalable analog INV architectures. AMISim integrates circuit-level and system-level models to capture the impact of hardware non-idealities on computational accuracy, as well as the influence of parameter configurations on overall system performance. The framework evaluates key metrics including area, latency, and energy from the circuit level to the system level. The framework is validated against SPICE, demonstrating close output agreement and substantial simulation speedups. A Kalman-filter case study evaluated using AMISim further shows that analog INV achieves 12.9x and 3.6x speedups and 24.4x and 3.8x higher energy efficiencies over CPU and GPU solvers, respectively, at comparable solution accuracy. These results demonstrate AMISim's effectiveness for early-stage evaluation of analog INV systems.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.24026v3" target="_blank" class="paper-title">Dynamical Kernel Attention: Unifying Positional Encodings via Robust State Estimation</a>
+                        <span class="paper-date">2026-12-14</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Self-attention weights the past by content and position without quantifying how much distant tokens still inform the present. Casting attention as robust state estimation under stationary linear stochastic dynamics lets each query independently assess the reliability of past observations. Each layer then runs a row-wise robust Kalman filter, unrolling into exact evidence pooling: consistent recent tokens supersede older ones, while rejected tokens neither contribute nor interfere. Unlike stick-breaking attention---its constant-variance limit---gains adapt to retained precision, averaging bursts and resetting after gaps. Assuming conditional independence across past observations yields a fused-attention approximation with bounded evidence and certified memory windows. Both share a proximal update whose prior acts as a null slot for abstention. RoPE, ALiBi, KERPLE, Kalman Linear Attention, and stick-breaking attention all emerge as limiting cases.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.22179v1" target="_blank" class="paper-title">Evaluation of Transformer Empowered Channel Prediction for 5G and Beyond Communication</a>
+                        <span class="paper-date">2026-12-14</span>
+                    </div>
+                                        <span class="paper-comment">📝 7 pages. Accepted version of a paper published at the 2024 IEEE 100th Vehicular Technology Conference (VTC2024-Fall)</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Correctly predicting the channel is crucial for tackling the issue of channel aging in mobile communications, where channels change quickly over time. Current methods for predicting channels mostly rely on processing signals in sequence, meaning the channel for the upcoming frame is predicted one at a time. Consequently, as frames progress, the precision of these predictions tends to decline because errors tend to accumulate during the sequential prediction process. For preliminary research aimed at optimizing unmanned aerial vehicle (UAV) communication channels by integrating intelligent channel predictor to the UAV communication system, this paper evaluates the performance of a channel predictor based on a Transformer mechanism in comparison with traditional serial data processing methods for Rayleigh fading channels in non-line-of-sight cellular communication scenarios. The study explores the effectiveness of machine learning models in predicting channel state Information. The Transformer model, recognized for its ability to handle sequential data and mitigate prediction error propagation, is analyzed for its computational efficiency and predictive accuracy against gated recurrent unit (GRU)-based and Kalman filter-based models. The study highlights the Transformer's superior performance in long-term prediction due to its attention mechanism, offering a promising approach for real-time communication applications.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.21940v1" target="_blank" class="paper-title">Swin-TransKalman: a Kalman-filter decoder for abdominal multi-organ segmentation in CT</a>
+                        <span class="paper-date">2026-12-14</span>
+                    </div>
+                                        <span class="paper-comment">📝 18 pages, 5 figures, 4 tables. Code available at https://github.com/henrychan0719/Swin-TransKalman</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>U-shaped segmentation networks merge encoder skip features into the decoder by concatenation, without estimating how reliable each source is. We propose Swin-TransKalman (Swin-TK), which replaces the five concatenation blocks of the SwinUNETR decoder with Kalman-filter fusion blocks. Each block carries a feature state and a per-voxel, per-channel variance from coarse to fine scales. It treats the skip features as a noisy measurement with a learned noise level and fuses them with the state through a Kalman gain, and the final variance gives an uncertainty map. Both models were trained with the same nnU-Net-style settings (Swin-TK also with deep supervision and an uncertainty loss) and compared by five-fold cross-validation on 50 labelled abdominal computed tomography (CT) scans from FLARE22 (13 organs). Swin-TK increased the mean Dice similarity coefficient (DSC) from 0.8649 to 0.8750 (+1.01 percentage points, 95% confidence interval 0.53 to 1.58, Wilcoxon p = 0.0002) and the mean normalized surface Dice from 0.8917 to 0.9043, with 1% more parameters and similar FLOPs. The DSC was higher in 35 of 50 cases and in all five folds, and the gain persisted with final-epoch checkpoints (+1.47 points, folds 1-4) and against SwinUNETR trained with the same deep supervision (+0.60 points). The uncertainty map detected misclassified voxels with an area under the receiver operating characteristic curve of 0.862, lower than softmax entropy (0.894), and mainly highlighted organ boundaries. Kalman-filter decoder fusion is a promising modification of SwinUNETR for abdominal CT segmentation. Other architectures and datasets remain to be tested.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.21203v1" target="_blank" class="paper-title">Drift-Aware Cooperative Localization on SE(3) for MAV Swarms</a>
+                        <span class="paper-date">2026-12-13</span>
+                    </div>
+                                        <span class="paper-comment">📝 8 pages, 4 figures, 2 tables. Accepted for publication in IEEE Robotics and Automation Letters (RA-L). Video: https://vimeo.com/sfarzan/ral2027 Code: https://github.com/sfarzan/drift-aware-cooperative-localization</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Micro aerial vehicle (MAV) swarms operating in GPS-denied environments require a shared coordinate frame for coordinated flight, formation keeping, and collision avoidance, yet odometry drift can corrupt alignment between vehicles' local frames. This letter presents a drift-aware cooperative localization method that separates constant inter-frame geometry from time-varying translational odometry error. A drift-augmented extended Kalman filter on $\mathrm{SE}(3)\times\mathbb{R}^{3}$ estimates frame transformations and relative position biases, while information-weighted Lie-group consensus establishes a common frame. We characterize the inherent translation-bias ambiguity, establish non-collinearity of reported positions as the condition for local observability of the remaining state, and derive local consensus convergence guarantees. Experiments comprising 45 flights with three Crazyflie nano-quadrotors demonstrate accurate common-frame recovery under sufficient excitation and sustained accuracy with aligned initialization under limited motion. The method reduces drift-induced transform corruption by approximately 15-fold relative to a matched Euclidean baseline, with reductions of 13-27-fold under the tested drift-model mismatches.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.20605v1" target="_blank" class="paper-title">PolicyKF: Learning to Control a Kalman Filter</a>
+                        <span class="paper-date">2026-12-13</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Kalman noted estimation-control duality; learned policies have since reshaped control by mapping sensory evidence to actions. Filtering has not followed: model-driven filters still infer noise under an assumed model family before updating, so reliability hinges on that family and mismatch often forces reselection or retuning. Inspired by legged locomotion, PolicyKF is an interpretable filter-control framework: a small recurrent policy uses dimensionless innovation statistics as sensors, bounded actions on an analytic Kalman filter as actuators, and filter error dynamics as the plant. Backpropagation through the filter uses only reference states in the main loss, without reinforcement learning, amortizing inference into training; runtime needs only nominal noise covariances, without noise-family models or online inference. On a common four-state robust-filtering benchmark, three sizes (widths 16/32/64) use fixed 5213, 13901, and 45101 multiply-accumulates per step, cheaper than 14, 4, and 0 of 20 default variational Bayes recursions; one parameter set beats the retrospective per-family best of 54 baseline configurations on 14 of 15 training families. Both larger sizes beat their per-scenario best on most of eight published benchmarks; beyond training families, PolicyKF beats the per-condition best on most within-trajectory mechanism combinations. For measurement outliers, learned single-step weights are closer to the Bayes reference than classical robust weights; under ambiguity, trade-offs follow the training distribution. Overall, PolicyKF covers more scenarios at similar cost, beats the best retrospective baseline on most composite-noise conditions with one parameter set, and is explainable and predictable via single-step weights and training distributions. Code: https://github.com/yangtaihong59/policykf (public after journal submission).</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.43802v1" target="_blank" class="paper-title">Robust Biomarker Recovery in Pathologically Distorted Non-Linear Cardiovascular Models</a>
+                        <span class="paper-date">2026-12-12</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Whilst patient-specific calibration is fundamental to the clinical utility of cardiovascular models, high-dimensional representations frequently suffer from poor parameter identifiability. We showcase a fixed-window variant of the unscented Kalman filter (FW-UKF), applying it to a problem of clinical interest to estimate physiological parameters and potentially important quantities. Our approach was first tested using an 18-parameter, two-chamber heart and circulation model across 1,000 synthetic pathophysiological profiles. Despite initial parameter perturbations exceeding 100%, the FW-UKF recovered haemodynamic observables such as stroke work, left ventricular systolic and end-diastolic pressures, and left atrial pressure. To simulate physiological variability, the algorithm was further interrogated against 1,050 synthetic patient profiles across seven phenotypic archetypes, utilising a 33-parameter, four-chamber heart and circulation model. Here, substantial distal parameter perturbations were introduced to the pulmonary and systemic circulations to assess the isolation of left-heart dynamics. Using 30 Hz left-heart volumetric magnetic resonance imaging and systolic and diastolic cuff pressures, the algorithm targeted left ventricular elastance biomarkers governing systolic and diastolic function. The FW-UKF maintains biomarker accuracy even when pulmonary circulation parameters are distorted by over 100%. We demonstrated a categorisation accuracy of 97% for left ventricular contractility and 83% for stiffness. By isolating targeted clinical features, this methodology establishes a computational foundation for integrating model-derived elastance into the prognostic stratification of cardiovascular disease. We then show that the contractility result holds with measurement noise in excess of $\mathcal{N}(0, 10)$ (mmHg, ml).</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.03394v2" target="_blank" class="paper-title">Quadrotor External-Wrench Estimation via Physically Structured Residual Learning</a>
+                        <span class="paper-date">2026-12-12</span>
+                    </div>
+                                        <span class="paper-comment">📝 8 pages, 5 figures; updated author affiliations</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Sensorless six-axis external-wrench estimation enables quadrotors to sense physical interactions without dedicated force-torque sensors, providing a signal for collision detection and disturbance rejection. Actuator mismatch and aerodynamic model errors can mimic external loads, and unconstrained learned residuals can absorb genuine loads. We introduce WARP (Wrench Attribution via Residual Physics) to reduce vehicle-model bias and preserve sensitivity to external loads. Its physically structured internal-wrench model combines shared inflow, geometry-constrained per-rotor effectiveness, and motion-dependent aerodynamic wrench corrections. We jointly identify the model and calibration parameters from unloaded flights using a six-axis inverse-dynamics balance loss. An error-state Kalman filter uses the frozen model to estimate external force and moment. In software-in-the-loop simulations, WARP estimates sustained loads with near-unit response slopes (0.940-1.001) across all six axes and yields lower per-axis root-mean-square errors (RMSEs) than a monolithic residual model with the same observer and a matched training budget. In separate sensor-referenced real-flight trials, vector RMSE averaged across recordings is 0.525 N for force and 0.0969 N m for moment at nominal synchronization, corresponding to reductions of 26.1% and 19.0% relative to our implementation of NeMO.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.19001v1" target="_blank" class="paper-title">Monocular-Inertial Multi-Gate State Estimation for Real-Time Autonomous Drone Racing</a>
+                        <span class="paper-date">2026-12-11</span>
+                    </div>
+                                        <span class="paper-comment">📝 32 pages, 7 figures, 8 tables. Submitted to the Journal of Intelligent & Robotic Systems</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Autonomous drone racing requires traversing a known sequence of gates at high speed while localizing onboard without GPS, where small errors rapidly lead to failure. Visual-inertial odometry (VIO), the standard solution, accumulates drift and degrades under motion blur in aggressive flight. Gates at known positions can remove this drift, as each detection provides an absolute, drift-free geometric constraint. Several recent systems still keep VIO alongside the gates, with its cost and blur sensitivity, while gate-only pipelines are limited by how precisely gates are detected and how fully their geometry is used. We present a gate-only real-time system using just a monocular rolling-shutter camera and an inertial measurement unit, with three contributions. First, we introduce a gate-corner detector trained predominantly on synthetic imagery, with domain adaptation to bridge the sim-to-real gap and a keypoint loss for geometric precision. Second, we propose a multi-gate global Perspective-n-Point formulation that fuses the corners of all visible gates into a single, well-conditioned pose. Third, we develop a dual-state Kalman filter that compensates for perception latency and shields the flight controller from the abrupt corrections of sparse updates. On a public high-speed racing dataset, the system achieves decimetre-level accuracy, comparable to the strongest prior monocular approach but without a VIO front-end, whereas inertial and visual-inertial baselines drift by metres. A robustness study shows graceful degradation as detections worsen. Deployed onboard at the Abu Dhabi Autonomous Racing League (A2RL), the system ran in real time and completed full multi-lap races from qualifying to the finals.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.18814v1" target="_blank" class="paper-title">When Does a Learned Residual Help a Physics-Based EKF? A Leak-Free Study on NCLT</a>
+                        <span class="paper-date">2026-12-11</span>
+                    </div>
+                                        <span class="paper-comment">📝 Code: https://github.com/vvrs/ekf-ude</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>A learned residual in a filter's process model is fitted offline to per-step targets but used online, in closed loop, on the filter's own estimates. We study when such a residual helps an Extended Kalman Filter (EKF): a small neural network inside a universal differential equation (UDE) for a robot's speed, evaluated on all 27 sessions of the NCLT dataset. Every fitted component is fitted only on sessions other than the one it is scored on, in leave-one-session-out (LOSO) and chronological-shift evaluations, and the primary test is fixed before the reported runs. The UDE is worse than its own physics model on all 27 LOSO sessions (mean position RMSE 7.90 m to 12.20 m; nominal exact Wilcoxon $p = 1.5\times10^{-8}$), although a synthetic positive control shows that the same pipeline recovers a residual when one exists. Diagnoses point to two contributing factors. Ground-truth oracles find little headroom in speed (+3.8%) against +33.7% in heading, and the trained residual weakens the physics model's damping, so the speed estimate drifts into states where the network extrapolates. An out-of-distribution gate brings the UDE back close to the physics model in LOSO evaluation, but it is still worse on all 11 later sessions.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.18797v1" target="_blank" class="paper-title">What Can Machine Learning Learn About Bitcoin's Next-Day Direction?</a>
+                        <span class="paper-date">2026-12-11</span>
+                    </div>
+                                        <span class="paper-comment">📝 26 pages, 9 figures, 5 tables. Code and data: https://github.com/Shivesh777/MFE230P</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We forecast the sign of Bitcoin's next-24-hour return every hour, using 25 causal price, volatility and order-flow features from Binance spot data. We compare 20 supervised learners from eight families: penalised logistic regression, discriminant analysis, nearest neighbours, linear and kernel SVMs, a single tree, bagged and boosted trees, multilayer perceptrons and a GRU. We also include AR, Kalman-filter, $k$-means and momentum baselines. Every model is tuned with the same budget inside a purged quarterly walk-forward over 2019--2022 (development). The frozen protocol is then run once on 2023--2026 (final out-of-sample). Directional skill is small and fragile. Pooled test AUCs lie between 0.49 and 0.54, accuracy is at most 52%, and no model beats a constant forecast in log loss. The best development model, an RBF SVM (AUC 0.539), falls to 0.503 out of sample. Flexible learners reach in-sample AUCs of 0.7--1.0 yet do no better than a ridge logit or a one-variable momentum rule. Diagnostics locate the problem. Out-of-sample AUC is flat in model complexity once trees are averaged, and validation blocks are too noisy for hyperparameter search to help. Most remaining error comes from a drifting share of up-days that no model forecasts. A weak within-quarter ranking signal is nevertheless real: ridge and extra-trees AUCs each exceed 0.5 in 28 of 32 quarters. An expanding training window raises out-of-sample AUC by 0.02--0.03 by fixing the level. The same features predict 1- and 4-hour direction much better (AUC 0.54--0.56, above 0.5 in every quarter), so the learners work and the 24-hour signal is faint. Funding-rate, ETH and open-interest data add nothing. Features from a neural change-point detector trained on simulated breaks add nothing either, as inputs or inside a meta-labeling gate, where they perform like five columns of random noise.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2609.20138v2" target="_blank" class="paper-title">Fast-varying Natural Frequencies and Damping Ratio Identification for Linear Time-Varying System</a>
+                        <span class="paper-date">2026-12-11</span>
+                    </div>
+                                        <span class="paper-comment">📝 Revised preprint submitted to Mechanical Systems and Signal Processing</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This work proposes a physics-enhanced machine learning approach for the system identification of Linear Time-Varying (LTV) systems under time-varying operating conditions in terms of fast-varying natural frequencies and damping ratios by combining a long short-term memory network with an Extended Kalman Filter (EKF). The proposed approach uses vibration data (displacement and velocity measurements), domain knowledge of modal damping ratios, and a physics-based model that can yield an approximate natural frequencies time-dependency model. The approach is validated using synthetic data generated from a finite element model of a 2-blade offshore wind turbine under realistic environmental and operating conditions. This system displays fast time-varying frequencies due to operating conditions, whose identification is particularly challenging because of the wind and wave loading. The robustness of the proposed approach is assessed under assumed incorrect system information (e.g. damping ratio). The proposed approach is evaluated across different environmental and operating conditions to show its applicability to different operating regimes. The results show the approach can accurately identify the selected fast-varying natural frequency, 1st Fore-Aft (FA-1) mode, with a maximum root mean square error of 0.0012 Hz. The results demonstrate that the model trained on EKF estimates depends on accurate damping values, whereas the model trained on physics-based data exhibits robustness to incorrect damping assumptions. The approach is extended to damping ratio identification for the selected mode by estimating the root mean square error between models trained on EKF estimates and physics-based data. The results show that the approach can yield a good approximation of the FA-1 mode damping ratio using grid search, offering an improvement over covariance-driven stochastic subspace identification.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.18126v1" target="_blank" class="paper-title">Design, Shape Sensing and Control of an AGF-Integrated Hybrid Robotic Cannula for Neurosurgery</a>
+                        <span class="paper-date">2026-12-11</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Minimally invasive neurosurgery, such as intracerebral hemorrhage (ICH) evacuation, demands slender instruments with distal dexterity, yet few continuum surgical robots (CSRs) combine a millimeter-scale diameter with real-time shape feedback and closed-loop shape control. In this paper, a 2.2 mm hybrid robotic cannula (HRC) with a 0.85 mm working channel is presented, combining a pre-curved tube for follow-the-leader (FTL) motion with a cable-driven notched tip for dexterous manipulation. The cannula is designed with contact-aided notches and 45° cable routing to prevent overstrain and bending-back, and is driven by a compact actuation system. An all-grating-fiber (AGF) shape sensor is integrated, with extended Kalman filter-based curvature estimation, shape reconstruction for an off-centered fiber in an initially curved cannula, and sequential calibration. Using the real-time shape feedback, a task-dependent control framework is proposed, comprising a variable-length shape controller for FTL navigation without configuration-space planning and a hybrid tip-position controller with Gaussian process regression (GPR) compensation for distal manipulation. Experiments showed a mean shape-sensing error below 0.7~mm and FTL shape deviations below 3 mm, while GPR compensation reduced the maximum tip-tracking error by 63% and 32% in free space and a brain phantom, respectively. Teleoperated phantom ICH evacuation demonstrated system feasibility.}</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2610.07231v3" target="_blank" class="paper-title">Monocular Navigation Relative to Unknown Spacecraft Using a Transformer-Aided Kalman Filter</a>
+                        <span class="paper-date">2026-12-10</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This work presents a novel learning-based pipeline for pose estimation of uncooperative and unknown spacecraft using only monocular images from a single servicer. The approach combines a transformer-based neural network with a Multi-State Constraint Kalman Filter (MSCKF) to estimate the pose (i.e., position and orientation of the target spacecraft relative to the camera) throughout rendezvous and proximity operations. Unlike existing vision-based methods that require prior knowledge of the target shape or inertia properties, or rely on additional sensing modalities such as depth, lidar, or stereo, the proposed pipeline generalizes to previously unseen spacecraft using a single monocular camera. The transformer network estimates the odometry, the change in pose between images up to scale, from SuperPoint features matched by LightGlue. Because the camera is monocular, the range is not estimated: the filter tracks the relative orbit up to scale, and a separate study shows the range becomes observable with known orbit maneuvers. The method is trained and evaluated on a re-rendered high-resolution version of the SPE3R dataset, which includes synthetic images of 103 spacecraft. Eleven of these spacecraft are held out during training to evaluate the generalization to unseen targets. Monte Carlo simulations are then used to evaluate the navigation pipeline on rendered trajectories of the held out spacecraft. The network is further evaluated on the SHIRT trajectories with rendered and hardware-in-the-loop images, where it retains a 4-6 fold advantage in the median translation direction error over a classical baseline. The results demonstrate that learned vision pipelines as a front-end for Kalman filters provide median errors of 2.5° in attitude and 0.9% of range in the scale-normalized ROE when navigating about unknown targets.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2408.09096v4" target="_blank" class="paper-title">Dynamic linear regression models for forecasting time series with semi long memory errors</a>
+                        <span class="paper-date">2026-12-09</span>
+                    </div>
+                                        <span class="paper-comment">📝 Revised version with additional simulations, sensitivity analyses, and a GitHub repository containing code and data</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Dynamic linear regression models forecast the values of a time series based on a linear combination of a set of exogenous time series while incorporating a time series process for the error term. This error process is often assumed to follow a stationary autoregressive integrated moving average (ARIMA) model, or its seasonal variants, which are unable to capture a long-range dependence structure (long memory) of the error process. We propose a novel dynamic linear regression model with semi-long memory errors and show, through controlled simulations and empirical applications, that the error-process specification can substantially affect the posterior distribution of the regression coefficients and the corresponding predictive distribution, while potentially improving forecasting accuracy. We develop a Markov chain Monte Carlo method to fit general dynamic linear regression models based on a frequency domain approach that enables fast, asymptotically exact Bayesian inference for large datasets. We demonstrate that our approximate algorithm is faster than the traditional time domain approaches, such as the Kalman filter and the multivariate Gaussian likelihood, while producing a highly accurate approximation to the posterior. The method is illustrated in simulated examples and two energy forecasting applications. We show that accounting for semi-long memory can improve forecasting accuracy, particularly when the data exhibit complex long-range dependence. Moreover, the proposed model outperforms a neural-network-based forecasting procedure across most forecast horizons.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2606.03702v2" target="_blank" class="paper-title">Sequential Hierarchical Bayes Inference and Benchmarked Domain Estimation for Repeated Surveys</a>
+                        <span class="paper-date">2026-12-09</span>
+                    </div>
+                                        <span class="paper-comment">📝 66 pages, plus 32-page supplement</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Statistical offices that run rotating panel surveys publish monthly levels and movements, nationally and for domains such as states, and allocate the sample so that each published estimate meets a precision target. We consider this choice when the domain estimates are made by a model and the national estimates by the composite estimator. The model is an area-level model for the direct estimates of several variables jointly, using the full design covariance of their sampling errors across variables and months; each stratum has a level, a month effect common to all strata, and a deviation that follows a first-order autoregression. It is fitted by Markov chain Monte Carlo once a year on a 13-month window, updated each month by an exact Kalman filter, and benchmarked to the national estimates. The sample is allocated to strata so that the published estimate furthest from its precision target is as close to it as possible. The standard error of each estimate is predicted before the sample is drawn, for the estimator that will be used to publish it: the model for domain estimates and the composite estimator for national estimates. The settings of the priors are chosen on simulated populations so that the intervals have their nominal coverage over repeated populations and samples, and then checked on new replicates. In a 37-month simulation built from the 2021 Australian Census, the 95 per cent intervals cover the true values about 95 per cent of the time, for levels and movements in every domain. Compared with the composite estimator used with the allocation that is optimal for it, the proposed strategy lowers the root mean squared error of the domain estimates by about a fifth for levels and a third for monthly movements. Most of the gain comes from the estimator rather than the allocation, and whether the strategy also saves budget depends on which precision targets bind.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2603.15471v3" target="_blank" class="paper-title">On the Derivation of Tightly-Coupled LiDAR-Inertial Odometry with VoxelMap</a>
+                        <span class="paper-date">2026-12-08</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>This note presents a concise mathematical formulation of tightly-coupled LiDAR-Inertial Odometry within an iterated error-state Kalman filter framework using a VoxelMap representation. Rather than proposing a new algorithm, it provides a clear and self-contained derivation that unifies the geometric modeling and probabilistic state estimation through consistent notation and explicit formulations. The document is intended to serve both as a technical reference and as an accessible entry point for a foundational understanding of the system architecture and estimation principles.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.12256v1" target="_blank" class="paper-title">Inferring GNSS Spoofing Parameters from Estimator Residual Sequences</a>
+                        <span class="paper-date">2026-12-08</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Estimator residuals are widely used for Global Navigation Satellite Systems spoofing detection and integrity monitoring in autonomous and connected vehicle localization, yet their capacity to support estimation of the parameters governing the underlying spoofing process remains unexplored. This paper formulates parameter recovery as an estimator-induced inverse problem using finite residual trajectories from nonlinear recursive estimators. Recoverability is examined through global trajectory distinguishability and Jacobian-based local identifiability and conditioning. Spoofing parameters are estimated through direct model-based inversion using covariance-weighted nonlinear least squares and supervised learning using conventional regression and temporal neural networks. Experiments on KITTI-derived spoofed trajectories using Unscented Kalman Filter residuals demonstrate recovery of step-bias and ramp-rate parameters. Temporal neural networks generally improve recovery over conventional regression, while incorporating residual statistics and estimator covariance information further improves most learning-based methods. Sensitivity experiments show that increasing measurement uncertainty degrades recovery, while shifts in the observation window relative to spoofing onset affect recovery depending on the spoofing profile and the portion of the residual trajectory retained. These findings establish estimator residuals as informative signals for spoofing-parameter inference beyond conventional anomaly detection.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.11383v1" target="_blank" class="paper-title">AVCache: Cross-Modal-Aware Diffusion Caching for Fast Audio-Video Generation</a>
+                        <span class="paper-date">2026-12-07</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted to AAAI 2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Audio-video diffusion transformers (AV-DiTs) generate video with synchronized audio, but sampling takes dozens of costly dual-stream passes. Training-free caching assumes a single modality, whereas an AV-DiT's streams interact at every block: caching one feeds stale features into the other. We present AVCache, exploiting the streams' compute asymmetry: audio, with negligible step latency, is computed every step, while caching targets the video stream. On skip steps, cached per-layer video-to-audio (V2A) attention residuals keep audio visually conditioned. Skips are gated by combining an online Kalman-filter estimate of video drift with Cross-Modal Coupling Invariance, our finding that cross-modal influence, relative to a modality's own change, depends only on the timestep and is calibrated once. At compute steps, AVCache periodically recomputes only AV-critical tokens, located via V2A attention, and fast-changing tokens. Experiments on LTX-2 and Ovi show substantial acceleration with negligible degradation in video quality, audio quality, and audio-visual alignment.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2611.23215v2" target="_blank" class="paper-title">Feedback-Linearised Trajectory Tracking via Model-Informed Robust Geometric DDPC</a>
+                        <span class="paper-date">2026-12-07</span>
+                    </div>
+                                        <span class="paper-comment">📝 This manuscript has been submitted to the 9th Annual Learning for Dynamics & Control Conference, taking place in Stockholm, Sweden, in June 2027</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Model mismatch and measurement noise can substantially degrade trajectory tracking with model predictive control (MPC). This paper studies model-informed geometric robust data-driven predictive control (DDPC) for fully actuated manipulators. A nominal mechanical model maps virtual acceleration commands into joint torques using Kalman-filtered state estimates. To account for residual dynamics arising from imperfect feedback-linearisation, we fit a low-dimensional subspace to recorded virtual inputs and estimated positions. We relate the residuals in these trajectories to the chordal distance between the fitted subspace and the ideal double-integrator behaviour. The controller minimises the worst-case weighted deviation from the recorded history and desired trajectory over an open Grassmannian ball centred at the fitted subspace. Simulations on a planar 2R manipulator under gravity compare the proposed method with nominal double-integrator MPC and direct regularised data-enabled predictive control (DeePC). The results show that subspace fitting improves tracking under model mismatch, with further gains from geometric robustification.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.10100v1" target="_blank" class="paper-title">Kalman-Based Policy Optimization Algorithms: Theory, Convergence, and Empirical Comparisons</a>
+                        <span class="paper-date">2026-12-06</span>
+                    </div>
+                    
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>The Kalman filter has recently been shown to be equivalent to the online natural gradient descent, a second-order optimization method that leverages curvature information to accelerate learning. Despite this connection, existing work on Kalman-based second-order optimization in reinforcement learning has been restricted to value-function training, leaving policy optimization with Kalman filtering largely unexplored. In this paper, we study two distinct formulations of Kalman-based policy optimization: \textbf{KOALA} and \textbf{Kalman Policy Gradient (KPG)}. We systematically compare these two formulations from theoretical, convergence, and empirical perspectives. On the theoretical side, we prove that the KPG formulation recovers the online natural policy gradient method, whereas the KOALA formulation does not. On the convergence side, we establish global convergence guarantees for both methods, with KPG achieving a sample complexity of $\mathcal{O}(\varepsilon^{-3})$ and KOALA requiring $\mathcal{O}(\varepsilon^{-4})$ to reach an $\varepsilon$-global optimality gap (up to function approximation bias). On the empirical side, we evaluate both algorithms on a diverse set of MuJoCo continuous-control benchmarks. Our results show that KPG outperforms KOALA on 7 out of 8 tasks and achieves competitive performance against strong first- and second-order baselines, including TRPO, PPO, Online-NPG, and K-FAC. Together, our theoretical, convergence, and empirical findings establish KPG as a principled and effective Kalman-based formulation for policy optimization, compared with KOALA.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.09158v1" target="_blank" class="paper-title">SEER: State-Estimated Event-Triggered Replanning for Frozen Robot Foundation Models</a>
+                        <span class="paper-date">2026-12-05</span>
+                    </div>
+                                        <span class="paper-comment">📝 18 pages, 17 figures, 10 tables. Main paper with supplementary material</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>Robot foundation models, such as vision-language planners and vision-language-action (VLA) policies, are increasingly deployed on robots without further training. Building upon these models, hierarchical systems decompose a long-horizon instruction into subgoals with the planner and execute each subgoal with the policy. However, these systems query the planner at a fixed interval, and this periodic replanning is both wasteful and unreliable. In our analysis, 98.8% of the planner inferences repeat the current subgoal, and 74% of the subgoal switches happen before the subgoal is completed. By contrast, the physical state of the scene changes only when the robot makes progress, and a subgoal is completed exactly when its goal predicate over the object states holds. In light of these observations, we propose SEER, a training-free State-Estimated Event-triggered Replanning framework that lets the physical state decide when the frozen models are queried. SEER is composed of three components built on one Kalman-filter estimate of the object states: (1) an event trigger that queries the planner only when a goal predicate changes or the observed motion deviates from the prediction, (2) an episodic memory that records the predicate changes, and (3) a safety filter that checks every action chunk against constraints added at runtime. To ensure the reliability of SEER, we further confine subgoal transitions to events confirmed by the planner, and calibrate the safety margin with conformal prediction. These constraints bound the false discovery rate of predicate-triggered transitions and the violation rate of the safety filter. Experiments across three benchmarks, three planners and six policies demonstrate that SEER nearly doubles success on long-horizon and memory tasks, never enters a keep-out region added at runtime, and further cuts planner inferences by 5 to 11x on every benchmark.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2605.16644v2" target="_blank" class="paper-title">The Score Kalman Filter</a>
+                        <span class="paper-date">2026-12-05</span>
+                    </div>
+                                        <span class="paper-comment">📝 Accepted to NeurIPS 2026 (spotlight)</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>A central obstacle in nonlinear Bayesian filtering is representing the belief distribution. Moment-based filters address this by propagating polynomial moments and reconstructing a density from them. Recent work completes the predict-update loop via the maximum-entropy (MaxEnt) principle, but each step requires the partition function and its gradient, both $n$-dimensional integrals that become costly to evaluate as the state dimension grows. We avoid the partition function entirely by combining score matching with Stein's identity. In our setting, score matching reduces the density fit to a single linear solve whose coefficients are assembled directly from the propagated moments. The same parameters then drive Stein's identity to close the moment hierarchy during prediction and to recover posterior moments after each Bayesian update, keeping the full predict-update loop free of partition function evaluation. The resulting Score Kalman Filter (SKF) performs every step through linear algebra and reduces to the classical information-form Kalman filter for linear-Gaussian systems with exact prediction and analytic moment recovery at quadratic order. In experiments on coupled oscillators, the SKF had lower mean tracking RMSE than the EKF, UKF, EnKF, and particle-filter baselines for state dimensions up to $n=20$.</p>
+                    </details>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-header">
+                        <a href="https://arxiv.org/abs/2612.08793v1" target="_blank" class="paper-title">LIVIO: A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization</a>
+                        <span class="paper-date">2026-12-05</span>
+                    </div>
+                                        <span class="paper-comment">📝 Published in IEEE Sensors Journal</span>
+                    
+                                        <details class="paper-abstract">
+                        <summary>Show abstract</summary>
+                        <p>We propose a synergistic lidar-visual-inertial state estimation system, LIVIO, which achieves high-accuracy and robust localization results. LIVIO is composed of two sub-systems: a lidar-inertial system (LIS) based on Iterated Error-State Kalman Filter and a visual-inertial system (VIS) based on nonlinear optimization. In the prediction stage of LIS, a midpoint integration approach is used to obtain the discrete states and covariance propagation, significantly enhancing pose estimation accuracy. For the update stage, LIS employs normal distribution transform registration coupled with sub-maps for efficient map matching, resulting in lower time consumption. On the other hand, to improve the localization accuracy, VIS strategically integrates LIS odometry as a prior constraint in its factor graph. Another key innovation of ours lies in the novel feature velocity factor, establishing a geometric constraint between the 3D velocity in the camera frame and its corresponding projected 2D velocity on the normalized image plane. This formulation effectively bounds localization drift through physical motion consistency. Finally, we validate our proposed LIVIO on both public and collected datasets. Our method achieves relative pose errors below 0.253 m and time consumption under 60 ms across all datasets, outperforming state-of-the-art localization systems in nearly all evaluated scenarios. The experimental results demonstrate that LIVIO is accurate, robust, real-time, and highly applicable.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>👤 <strong>Hongkun Luo (罗宏昆)</strong> · <a href="https://luohongkun.top/scholar/" target="_blank" style="color:var(--accent)">Academic Page</a> · <a href="https://github.com/luohongk" target="_blank" style="color:var(--accent)">GitHub</a></p>
+            <p style="margin-top:8px">🤖 Generated automatically from <a href="https://arxiv.org" style="color:var(--accent)">arXiv</a> · <a href="https://github.com/luohongk/Embodied-AI-Daily" style="color:var(--accent)">GitHub Repo</a></p>
+            <p style="margin-top:4px">Last update: 2027-01-02 (Beijing Time)</p>
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        /* ── Mobile menu ── */
+        function toggleMenu() {
+            var overlay = document.getElementById('mobileNav');
+            var btn = document.getElementById('menuToggle');
+            var open = overlay.classList.toggle('open');
+            btn.textContent = open ? '✕' : '☰';
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+        function closeMenu() {
+            var overlay = document.getElementById('mobileNav');
+            var btn = document.getElementById('menuToggle');
+            overlay.classList.remove('open');
+            btn.textContent = '☰';
+            document.body.style.overflow = '';
+        }
+
+        /* ── Lazy AI-summary renderer ── */
+        // Render markdown + re-typeset MathJax only when a summary is opened.
+        // Math spans ($...$, $$...$$, \(...\), \[...\]) are stashed as
+        // placeholders before marked runs so Markdown never mangles LaTeX.
+        function renderAISummary(details) {
+            if (!details.dataset.lazy) return;   // already rendered
+            var rawMd = details.dataset.md || '';
+
+            // Decode HTML entities we encoded in Python.
+            // Order matters: &amp; must be last (it re-encodes other entities).
+            rawMd = rawMd
+                .replace(/&#10;/g, '\n')
+                .replace(/&quot;/g, '"')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&amp;/g, '&');
+
+            // 1. Stash math spans.
+            var store = [];
+            function stash(m) { store.push(m); return '\x02MATH' + (store.length - 1) + 'END\x03'; }
+            var protected_ = rawMd
+                .replace(/\$\$[\s\S]+?\$\$/g, stash)
+                .replace(/\\\[[\s\S]+?\\\]/g, stash)
+                .replace(/\$[^$\n]+?\$/g, stash)
+                .replace(/\\\([\s\S]+?\\\)/g, stash);
+
+            // 2. Render markdown.
+            var html = (typeof marked !== 'undefined')
+                ? marked.parse(protected_)
+                : '<pre>' + protected_.replace(/</g, '&lt;') + '</pre>';
+
+            // 3. Restore math spans verbatim.
+            store.forEach(function(expr, i) {
+                html = html.split('\x02MATH' + i + 'END\x03').join(expr);
+            });
+
+            // 4. Inject into DOM.
+            var container = details.querySelector('.ai-content');
+            if (container) container.innerHTML = html;
+
+            // 5. Ask MathJax to typeset just this element.
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([container]).catch(function(e) {
+                    console.warn('MathJax typeset error:', e);
+                });
+            }
+
+            // Mark done so we never re-render.
+            delete details.dataset.lazy;
+            delete details.dataset.md;
+        }
+
+        // Wire up all existing .ai-summary elements.
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('details.ai-summary[data-lazy]').forEach(function(det) {
+                det.addEventListener('toggle', function () {
+                    if (det.open) renderAISummary(det);
+                }, { once: true });
+            });
+        });
+    </script>
+</body>
+</html>
